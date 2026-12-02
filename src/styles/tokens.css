@@ -1,0 +1,53 @@
+:root {
+  /* Royal Khmer Color Palette */
+  --navy-obsidian: #070f1d;
+  --navy-deep: #0b1528;
+  --navy-royal: #12213c;
+  --navy-soft: #1b3155;
+  --navy-glass: rgba(11, 21, 40, 0.78);
+
+  --gold-royal: #d4af37;
+  --gold-champagne: #e6c97a;
+  --gold-light: #f5e6b8;
+  --gold-deep: #9c761f;
+  --gold-antique: #b89130;
+  --gold-shimmer: linear-gradient(
+    115deg,
+    #a98127 0%,
+    #d4af37 28%,
+    #f9ebbd 50%,
+    #d4af37 72%,
+    #9c761f 100%
+  );
+
+  --ivory-pure: #fffdf9;
+  --ivory: #faf6ee;
+  --cream-silk: #f2eadc;
+  --cream-warm: #e8dcc6;
+
+  --ink-dark: #1f1a14;
+  --ink-body: #3e352a;
+  --ink-muted: #6c6050;
+
+  /* Typography */
+  --font-kh-display: 'Moul', 'Noto Serif Khmer', serif;
+  --font-kh-serif: 'Noto Serif Khmer', 'Kantumruy Pro', serif;
+  --font-kh-sans: 'Kantumruy Pro', 'Noto Serif Khmer', sans-serif;
+  --font-en-display: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-en-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Elevation & Shadows */
+  --shadow-royal: 0 24px 60px rgba(7, 15, 29, 0.22);
+  --shadow-gold-glow: 0 10px 36px rgba(212, 175, 55, 0.28);
+  --shadow-card: 0 14px 40px rgba(15, 23, 42, 0.08);
+  --border-gold-soft: 1px solid rgba(212, 175, 55, 0.35);
+  --border-gold-strong: 1px solid rgba(212, 175, 55, 0.65);
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-arch: 180px 180px 18px 18px;
+  --container-max: 1140px;
+}

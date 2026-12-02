@@ -1,0 +1,324 @@
+/**
+ * Centralized Royal Khmer Wedding Configuration
+ * ---------------------------------------------------------------------------
+ * Update any names, dates, venue coordinates, schedule items, photos, music,
+ * or RSVP backend settings here without touching component source files.
+ */
+
+export const weddingConfig = {
+  // 1. Wedding Identity & Dates
+  meta: {
+    titleEn: 'SAVE THE DATE',
+    titleKm: 'សិរីមង្គលអាពាហ៍ពិពាហ៍',
+    subtitleKm: 'សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស',
+    hashtag: '#OudomChantrea2027',
+    monogram: 'O & C',
+    monogramKm: 'ឧ & ច',
+  },
+
+  // ISO-8601 date in Cambodia time (ICT, UTC+07:00)
+  dateTime: {
+    iso: '2027-02-14T07:00:00+07:00',
+    endIso: '2027-02-14T22:00:00+07:00',
+    displayDateEn: 'Sunday, February 14, 2027',
+    displayDateShortEn: '14 . 02 . 2027',
+    displayDateKm: 'ថ្ងៃអាទិត្យ ទី១៤ ខែកុម្ភៈ ឆ្នាំ២០២៧',
+    displayLunarKm: 'ត្រូវនឹងថ្ងៃ ៩កើត ខែមាឃ ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០',
+    displayTimeEn: '07:00 AM – 10:00 PM',
+    displayTimeKm: 'វេលាម៉ោង ៧:០០ ព្រឹក – ១០:០០ យប់',
+    timezone: 'Asia/Phnom_Penh',
+  },
+
+  // 2. Couple & Parents Information
+  couple: {
+    groom: {
+      nameEn: 'Oudom Sovannarith',
+      shortNameEn: 'Oudom',
+      nameKm: 'ឧត្តម សុវណ្ណារិទ្ធ',
+      shortNameKm: 'សុវណ្ណារិទ្ធ',
+      roleEn: 'The Groom',
+      roleKm: 'កូនប្រុសនាម',
+      birthOrderKm: 'ជាបុត្រាពៅ នៃ',
+      fatherTitleKm: 'លោកឧកញ៉ា',
+      fatherNameKm: 'សុវណ្ណ វិបុល',
+      fatherNameEn: 'Oknha Sovann Vibol',
+      motherTitleKm: 'លោកជំទាវ',
+      motherNameKm: 'រស្មី ម៉ាលីស',
+      motherNameEn: 'Lok Chumteav Raksmey Malis',
+      bioKm: 'ប្រកបដោយសីលធម៌ ការគោរពប្រពៃណី និងសេចក្ដីស្រឡាញ់ដ៏ស្មោះស្ម័គ្រ។',
+      bioEn: 'Devoted to heritage, grace, and a lifelong journey built on kindness and honor.',
+    },
+    bride: {
+      nameEn: 'Chantrea Kesormala',
+      shortNameEn: 'Chantrea',
+      nameKm: 'ចន្ទ្រា កេសរមាលា',
+      shortNameKm: 'កេសរមាលា',
+      roleEn: 'The Bride',
+      roleKm: 'កូនស្រីនាម',
+      birthOrderKm: 'ជាបុត្រីច្បង នៃ',
+      fatherTitleKm: 'ឯកឧត្តម',
+      fatherNameKm: 'កេសរ ចាន់ដារ៉ា',
+      fatherNameEn: 'H.E. Kesor Chandara',
+      motherTitleKm: 'លោកជំទាវ',
+      motherNameKm: 'សុខា បុប្ផាទេវី',
+      motherNameEn: 'Lok Chumteav Sokha Bophadevi',
+      bioKm: 'ប្រកបដោយភាពទន់ភ្លន់ សុភាពរាបសារ និងស្នាមញញឹមដ៏កក់ក្ដៅ។',
+      bioEn: 'Radiating warmth, timeless Khmer elegance, and boundless devotion.',
+    },
+  },
+
+  // 3. Cover & Welcome Messages
+  messages: {
+    coverGreetingKm:
+      'សូមគោរពអញ្ជើញ សម្តេច ទ្រង់ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាងកញ្ញា អញ្ជើញចូលរួមក្នុងពិធីសិរីមង្គលអាពាហ៍ពិពាហ៍ របស់យើងខ្ញុំទាំងពីរ។',
+    coverButtonKm: 'បើកសំបុត្រអញ្ជើញ',
+    coverButtonEn: 'Open Royal Invitation',
+    welcomeTitleKm: 'សារលិខិតគោរពអញ្ជើញ',
+    welcomeTitleEn: 'With Honour & Joy',
+    welcomeBodyKm:
+      'ក្នុងនាមមាតាបិតាទាំងសងខាង និងគូស្វាមីភរិយាថ្មី យើងខ្ញុំមានកិត្តិយសដ៏ឧត្តុង្គឧត្តម សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសទាំងអស់ អញ្ជើញចូលរួមជាអធិបតី និងប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល វិបុលសុខ មហាប្រសើរ ដល់គូស្វាមីភរិយាថ្មី ក្នុងថ្ងៃមង្គលការប្រពៃណីជាតិខ្មែរ។',
+    welcomeBodyEn:
+      'Together with our beloved families, we joyfully invite you to witness our sacred Khmer union, celebrate timeless traditions, and share an evening of blessings, music, and warmth.',
+    blessingQuoteKm: '«សូមឲ្យចំណងអាពាហ៍ពិពាហ៍នេះ រឹងមាំដូចថ្មដា និងផ្អែមល្ហែមជារៀងរហូត»',
+    blessingQuoteEn: '"Two souls united under golden blessings, walking forward as one forever."',
+  },
+
+  // 4. Visual Assets (gracefully handled with fallback styling if missing)
+  images: {
+    coverBackground: '/images/cover-bg.jpg',
+    couplePortrait: '/images/couple-portrait.jpg',
+    venueBanner: '/images/venue-hall.jpg',
+    gallery: [
+      {
+        id: 'royal-portrait',
+        src: '/images/couple-portrait.jpg',
+        titleKm: 'សម្លៀកបំពាក់ប្រពៃណីរាជវង្ស',
+        titleEn: 'Royal Khmer Silk Portrait',
+        captionKm: 'គ្រងឈុតសម្លៀកបំពាក់ប្រពៃណីខ្មែរពណ៌មាសឆ្អិន',
+        aspect: 'portrait',
+      },
+      {
+        id: 'prewedding-colonnade',
+        src: '/images/gallery-prewedding.jpg',
+        titleKm: 'ដំណើរនៃក្តីស្រឡាញ់',
+        titleEn: 'Golden Hour Colonnade',
+        captionKm: 'ពន្លឺថ្ងៃលិចជាមួយស្នាមញញឹមនៃអនាគតរួមគ្នា',
+        aspect: 'portrait',
+      },
+      {
+        id: 'sacred-ceremony',
+        src: '/images/gallery-ceremony.jpg',
+        titleKm: 'ពិធីបួងសួងសិរីមង្គល',
+        titleEn: 'Sacred Blessing Offerings',
+        captionKm: 'ផ្កាម្លិះ ផ្កាឈូក និងគ្រឿងសក្ការៈប្រពៃណី',
+        aspect: 'landscape',
+      },
+      {
+        id: 'wedding-rings',
+        src: '/images/gallery-rings.jpg',
+        titleKm: 'ចិញ្ចៀនសច្ចាប្រណិធាន',
+        titleEn: 'Vows Etched in Gold',
+        captionKm: 'សក្ខីភាពនៃសេចក្តីស្មោះស្ម័គ្រអស់មួយជីវិត',
+        aspect: 'landscape',
+      },
+      {
+        id: 'grand-ballroom',
+        src: '/images/venue-hall.jpg',
+        titleKm: 'មហាសាលមង្គលការ',
+        titleEn: 'The Grand Royal Pavilion',
+        captionKm: 'សាលរៀបចំពិធីដ៏ប្រណីតជាមួយផ្កាអ័រគីដេពណ៌ស',
+        aspect: 'landscape',
+      },
+      {
+        id: 'twilight-pavilion',
+        src: '/images/cover-bg.jpg',
+        titleKm: 'រាត្រីដ៏រ៉ូមែនទិក',
+        titleEn: 'Twilight Lantern Sanctuary',
+        captionKm: 'បរិយាកាសពន្លឺភ្លើងទៀន និងផ្កាម្លិះក្រអូបឈ្ងុយ',
+        aspect: 'landscape',
+      },
+    ],
+  },
+
+  // 5. Wedding Schedule (Morning Traditional Ceremonies & Evening Gala)
+  schedule: [
+    {
+      id: 'procession',
+      timeEn: '07:00 AM',
+      timeKm: 'ម៉ោង ៧:០០ ព្រឹក',
+      titleKm: 'ពិធីហែជំនូន (កំណត់)',
+      titleEn: 'Groom’s Royal Procession (Hae Chamnoun)',
+      descriptionKm:
+        'ជួបជុំភ្ញៀវកិត្តិយស និងហែជំនូនចូលរោងជ័យតាមប្រពៃណីខ្មែរ រួមជាមួយភ្លេងពិណពាទ្យដ៏ពីរោះ។',
+      descriptionEn:
+        'Gathering of honored guests and traditional procession bearing ceremonial offerings accompanied by Pinpeat ensemble.',
+      icon: 'crown',
+    },
+    {
+      id: 'monk-blessing',
+      timeEn: '08:30 AM',
+      timeKm: 'ម៉ោង ៨:៣០ ព្រឹក',
+      titleKm: 'ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត',
+      titleEn: 'Monks’ Sacred Blessing',
+      descriptionKm:
+        'និមន្តព្រះសង្ឃសូត្រមន្តប្រសិទ្ធពរជ័យ និងស្រោចទឹកមន្តដើម្បីភាពត្រជាក់ត្រជុំដល់គូស្វាមីភរិយា។',
+      descriptionEn:
+        'Sacred chanting and holy water blessing bestowed by venerable monks for harmony and prosperity.',
+      icon: 'lotus',
+    },
+    {
+      id: 'hair-cutting',
+      timeEn: '09:45 AM',
+      timeKm: 'ម៉ោង ៩:៤៥ ព្រឹក',
+      titleKm: 'ពិធីកាត់សក់បង្កក់សិរី',
+      titleEn: 'Symbolic Hair Cleansing Ceremony',
+      descriptionKm:
+        'ពិធីកាត់សក់និមិត្តរូប ដើម្បីចាប់ផ្តើមជីវិតថ្មីប្រកបដោយសុភមង្គល និងសិរីសួស្តី។',
+      descriptionEn:
+        'A joyful ritual symbolizing purification and a fresh chapter of unity blessed by elders.',
+      icon: 'sparkles',
+    },
+    {
+      id: 'knot-tying',
+      timeEn: '11:00 AM',
+      timeKm: 'ម៉ោង ១១:០០ ព្រឹក',
+      titleKm: 'ពិធីបង្វិលពពិល និងចងដៃ',
+      titleEn: 'Pithi Piphiti & Wrist-Tying (Chong Dai)',
+      descriptionKm:
+        'ភ្ញៀវកិត្តិយស និងសាច់ញាតិចងអំបោះសសិរីមង្គល ជូនពរជ័យដល់កូនប្រុសកូនស្រី។',
+      descriptionEn:
+        'Passing the seven sacred candle circles followed by elders and guests tying blessed silk threads around the couple’s wrists.',
+      icon: 'heart',
+    },
+    {
+      id: 'reception',
+      timeEn: '05:30 PM',
+      timeKm: 'ម៉ោង ៥:៣០ ល្ងាច',
+      titleKm: 'ពិធីទទួលភ្ញៀវកិត្តិយស និងថតរូបអនុស្សាវរីយ៍',
+      titleEn: 'Cocktail Reception & Red Carpet Portraits',
+      descriptionKm:
+        'ស្វាគមន៍ភ្ញៀវកិត្តិយសប្រកបដោយភាពកក់ក្ដៅ អមដោយតន្ត្រីបុរាណ និងសម័យ។',
+      descriptionEn:
+        'Warm welcome at the Grand Ballroom foyer with jasmine garlands, signature refreshments, and portrait moments.',
+      icon: 'camera',
+    },
+    {
+      id: 'banquet',
+      timeEn: '06:30 PM',
+      timeKm: 'ម៉ោង ៦:៣០ ល្ងាច',
+      titleKm: 'ពិធីពិសាភោជនាហារពេលល្ងាច',
+      titleEn: 'Royal Wedding Banquet & Celebration',
+      descriptionKm:
+        'អញ្ជើញពិសាភោជនាហារដ៏ឈ្ងុយឆ្ងាញ់ កាត់នំអាពាហ៍ពិពាហ៍ និងរាំលេងកម្សាន្តជាភាតរភាព។',
+      descriptionEn:
+        'Gala dinner, ceremonial champagne toast, cake cutting, and evening dancing beneath crystal chandeliers.',
+      icon: 'utensils',
+    },
+  ],
+
+  // 6. Wedding Venue & Google Maps
+  venue: {
+    nameKm: 'មជ្ឈមណ្ឌលសន្និបាត និងពិធីមង្គលការ កោះពេជ្រ (អគារ A–B)',
+    nameEn: 'Koh Pich Grand Royal Ballroom — Hall A & B',
+    addressKm: 'មហាវិថីសុភមង្គល កោះពេជ្រ សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ',
+    addressEn: 'Sopheak Mongkol Blvd, Diamond Island (Koh Pich), Chamkar Mon, Phnom Penh, Cambodia',
+    coordinates: {
+      lat: 11.5515,
+      lng: 104.9412,
+    },
+    googleMapsDirectionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=11.5515,104.9412',
+    googleMapsPlaceUrl:
+      'https://maps.google.com/?q=Koh+Pich+Phnom+Penh+Cambodia',
+    googleMapsEmbedUrl:
+      'https://www.google.com/maps?q=11.5515,104.9412&hl=en&z=15&output=embed',
+    parkingNoteKm: 'មានចំណតរថយន្តធំទូលាយ និងសេវាទទួលភ្ញៀវពិសេស (Valet Parking) ជូនភ្ញៀវកិត្តិយស។',
+    parkingNoteEn: 'Complimentary valet and private guest parking available at Gate 2.',
+  },
+
+  // 7. Dress Code Palette
+  dressCode: {
+    titleKm: 'សម្លៀកបំពាក់ និងពណ៌ណែនាំ',
+    titleEn: 'Royal Attire & Suggested Palette',
+    subtitleKm: 'សូមអញ្ជើញចូលរួមក្នុងឈុតសម្លៀកបំពាក់ប្រពៃណីខ្មែរ ឬឈុតរាត្រីស្រមោលស',
+    subtitleEn: 'Traditional Khmer Silk Attire or Formal Evening Wear in our signature hues',
+    swatches: [
+      {
+        nameKm: 'មាសរាជវង្ស',
+        nameEn: 'Royal Gold',
+        hex: '#D4AF37',
+        gradient: 'linear-gradient(135deg, #F3E2A9 0%, #D4AF37 52%, #9E7B23 100%)',
+      },
+      {
+        nameKm: 'សំពត់សូត្រសំប៉ាញ',
+        nameEn: 'Champagne Silk',
+        hex: '#E8D6B3',
+        gradient: 'linear-gradient(135deg, #FBF4E4 0%, #E8D6B3 55%, #C9B080 100%)',
+      },
+      {
+        nameKm: 'ខៀវរាជនាវី',
+        nameEn: 'Imperial Navy',
+        hex: '#10203B',
+        gradient: 'linear-gradient(135deg, #1E3762 0%, #10203B 55%, #07101F 100%)',
+      },
+      {
+        nameKm: 'ភ្លុកដំរី',
+        nameEn: 'Warm Ivory',
+        hex: '#F6EFE2',
+        gradient: 'linear-gradient(135deg, #FFFFFF 0%, #F6EFE2 60%, #E5D9C3 100%)',
+      },
+      {
+        nameKm: 'បៃតងត្បូងមរកត',
+        nameEn: 'Emerald Jade',
+        hex: '#1F4E46',
+        gradient: 'linear-gradient(135deg, #2E6E63 0%, #1F4E46 55%, #12332D 100%)',
+      },
+    ],
+  },
+
+  // 8. Background Music Settings
+  // mode: 'audio' uses localAudioSrc (reliable out-of-the-box) | 'youtube' uses YouTube IFrame API with youtubeVideoId
+  music: {
+    mode: 'audio',
+    localAudioSrc: '/audio/wedding-melody.wav',
+    youtubeVideoId: '', // e.g., 'jfKfPfyJRdk' if switching mode to 'youtube'
+    trackTitleKm: 'ភ្លេងមង្គលសិរីសួស្តី',
+    trackTitleEn: 'Royal Khmer Harp Serenade',
+    defaultVolume: 0.55,
+  },
+
+  // 9. RSVP Settings (ready for future backend API integration)
+  rsvp: {
+    maxGuestsPerInvite: 6,
+    deadlineKm: 'សូមមេត្តាបញ្ជាក់ការចូលរួមមុនថ្ងៃទី ០១ ខែកុម្ភៈ ឆ្នាំ២០២៧',
+    deadlineEn: 'Kindly respond before February 1, 2027',
+    storageKey: 'royal_khmer_wedding_rsvp_v1',
+    // Set apiEndpoint to your REST endpoint (e.g. 'https://api.example.com/rsvp') to enable live POST
+    apiEndpoint: '',
+    defaultWishes: [
+      {
+        id: 'wish-1',
+        name: 'សម្បត្តិ & រចនា (Sambath & Rachana)',
+        attendance: 'attending',
+        guests: 2,
+        message: 'សូមជូនពរគូស្វាមីភរិយាថ្មី មានសុភមង្គល ស្រឡាញ់គ្នាដល់ចាស់កោងខ្នង!',
+        createdAt: '2026-12-01T10:30:00Z',
+      },
+      {
+        id: 'wish-2',
+        name: 'ប៊ុនណា វិរៈ (Bunna Vireak)',
+        attendance: 'attending',
+        guests: 1,
+        message: 'Wishing Oudom & Chantrea a lifetime filled with grace, laughter, and golden memories.',
+        createdAt: '2026-12-01T15:12:00Z',
+      },
+    ],
+  },
+
+  // 10. Social & Contact Links (Footer)
+  socialLinks: [
+    { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
+    { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+    { label: 'Telegram', href: 'https://t.me', icon: 'send' },
+  ],
+};

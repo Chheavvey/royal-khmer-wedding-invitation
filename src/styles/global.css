@@ -1,0 +1,263 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-kh-sans);
+  background-color: var(--ivory);
+  color: var(--ink-dark);
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom Khmer Silk Grain Overlay */
+.silk-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(18, 33, 60, 0.04) 0%, transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.015) 0px,
+      rgba(212, 175, 55, 0.015) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.navy-royal-surface {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
+    radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, var(--navy-obsidian) 0%, var(--navy-deep) 55%, var(--navy-royal) 100%);
+  color: var(--ivory);
+}
+
+/* Typography Helpers */
+.kh-display {
+  font-family: var(--font-kh-display);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+
+.kh-serif {
+  font-family: var(--font-kh-serif);
+  line-height: 1.9;
+}
+
+.kh-body {
+  font-family: var(--font-kh-sans);
+  line-height: 1.85;
+}
+
+.en-display {
+  font-family: var(--font-en-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.en-serif {
+  font-family: var(--font-en-serif);
+  line-height: 1.35;
+}
+
+.gold-gradient-text {
+  background: var(--gold-shimmer);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmerFlow 6s linear infinite;
+}
+
+/* Container & Section Rhythm */
+.section-shell {
+  position: relative;
+  padding: clamp(3.5rem, 7vw, 6.25rem) clamp(1rem, 4vw, 2rem);
+  overflow: hidden;
+}
+
+.section-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-en-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.navy-royal-surface .section-heading .eyebrow {
+  color: var(--gold-champagne);
+}
+
+.section-heading h2 {
+  font-family: var(--font-kh-display);
+  font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+  line-height: 1.9;
+  color: var(--navy-deep);
+  margin-bottom: 0.2rem;
+}
+
+.navy-royal-surface .section-heading h2 {
+  color: var(--gold-light);
+}
+
+.section-heading .en-subtitle {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--ink-muted);
+}
+
+.navy-royal-surface .section-heading .en-subtitle {
+  color: rgba(245, 230, 184, 0.8);
+}
+
+/* Luxury Royal Buttons */
+.btn-royal-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.95rem 2.1rem;
+  min-height: 50px;
+  border-radius: 999px;
+  background: var(--gold-shimmer);
+  background-size: 200% auto;
+  color: var(--navy-obsidian);
+  font-weight: 600;
+  font-size: 0.98rem;
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-position 0.5s ease;
+  overflow: hidden;
+}
+
+.btn-royal-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.48) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+}
+
+.btn-royal-gold:hover {
+  transform: translateY(-2px);
+  background-position: right center;
+  box-shadow: 0 16px 42px rgba(212, 175, 55, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.btn-royal-gold:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-royal-gold:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-royal-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.75rem;
+  min-height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-royal);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--navy-deep);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: all 0.3s ease;
+}
+
+.navy-royal-surface .btn-royal-outline {
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.btn-royal-outline:hover {
+  background: var(--gold-royal);
+  color: var(--navy-obsidian);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-deep), var(--gold-royal));
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
