@@ -1,0 +1,80 @@
+.couple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2.8vw, 2rem);
+  align-items: stretch;
+}
+
+.couple-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.15rem, 3.2vw, 2.4rem) clamp(0.65rem, 2.5vw, 1.9rem);
+  border-radius: clamp(16px, 2.5vw, 24px);
+  background: linear-gradient(180deg, #fffdf9 0%, #f5ede0 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 18px 46px rgba(11, 21, 40, 0.08);
+  text-align: center;
+}
+
+.couple-card__corner {
+  position: absolute;
+  top: 8px;
+  pointer-events: none;
+}
+
+.couple-card__corner--left {
+  left: 8px;
+}
+
+.couple-card__corner--right {
+  right: 8px;
+}
+
+.couple-card__role {
+  display: inline-block;
+  font-size: clamp(0.58rem, 1.4vw, 0.72rem);
+  font-weight: 700;
+  color: var(--gold-deep);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  margin-bottom: 0.7rem;
+}
+
+.couple-card__name-km {
+  font-size: clamp(0.95rem, 2.6vw, 1.65rem);
+  color: var(--navy-deep);
+  line-height: 1.85;
+}
+
+.couple-card__name-en {
+  font-size: clamp(0.92rem, 2.3vw, 1.68rem);
+  font-weight: 600;
+  color: var(--gold-deep);
+  margin-top: 0.12rem;
+  word-break: break-word;
+}
+
+.couple-card__bio-km {
+  font-size: clamp(0.75rem, 1.7vw, 0.9rem);
+  color: var(--ink-body);
+  line-height: 1.75;
+}
+
+.couple-card__bio-en {
+  font-size: clamp(0.82rem, 1.7vw, 1.02rem);
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 520px) {
+  .couple-card__corner svg {
+    width: 26px;
+    height: 26px;
+  }
+}

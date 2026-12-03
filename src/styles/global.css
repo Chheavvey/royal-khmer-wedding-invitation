@@ -96,6 +96,8 @@ a {
 .en-serif {
   font-family: var(--font-en-serif);
   line-height: 1.35;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
 }
 
 .gold-gradient-text {

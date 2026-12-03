@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KhmerLotusCrest } from './KhmerOrnaments';
+import { Sparkles } from 'lucide-react';
 
 /**
  * Graceful image container with loading shimmer and royal fallback if image path is missing.
@@ -53,7 +53,7 @@ export function LuxuryImage({
             gap: '0.65rem',
           }}
         >
-          <KhmerLotusCrest size={48} />
+          <Sparkles size={28} color="#D4AF37" />
           <span className="en-serif" style={{ fontSize: '1rem', opacity: 0.85 }}>
             {fallbackLabel || alt}
           </span>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUp, Facebook, Instagram, MailOpen, Send } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
-import { KhmerDivider, KhmerLotusCrest } from '../common/KhmerOrnaments';
+import { KhmerDivider } from '../common/KhmerOrnaments';
 
 const socialIconMap = {
   facebook: Facebook,
@@ -28,10 +28,6 @@ export function FooterSection() {
       }}
     >
       <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-        <div style={{ display: 'grid', placeItems: 'center', marginBottom: '0.85rem' }}>
-          <KhmerLotusCrest size={52} />
-        </div>
-
         <p className="en-display" style={{ fontSize: '0.75rem', color: 'var(--gold-champagne)' }}>
           Forever Begins
         </p>

@@ -2,6 +2,7 @@ import { weddingConfig } from '../../config/weddingConfig';
 import { useCountdown } from '../../hooks/useCountdown';
 import { KhmerDivider } from '../common/KhmerOrnaments';
 import { SectionReveal } from '../common/SectionReveal';
+import './CountdownSection.css';
 
 export function CountdownSection() {
   const { dateTime } = weddingConfig;
@@ -56,27 +57,10 @@ export function CountdownSection() {
             </div>
           </SectionReveal>
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))',
-              gap: 'clamp(0.75rem, 2.5vw, 1.35rem)',
-            }}
-          >
+          <div className="countdown-grid">
             {units.map((unit, idx) => (
-              <SectionReveal key={unit.labelEn} delay={idx * 0.08}>
-                <div
-                  style={{
-                    position: 'relative',
-                    padding: 'clamp(1.35rem, 3vw, 2rem) 1rem',
-                    borderRadius: '20px',
-                    background: 'linear-gradient(160deg, #122240 0%, #091224 100%)',
-                    border: '1.5px solid rgba(212, 175, 55, 0.52)',
-                    boxShadow: '0 18px 40px rgba(11, 21, 40, 0.16), inset 0 1px 0 rgba(245, 230, 184, 0.25)',
-                    textAlign: 'center',
-                    overflow: 'hidden',
-                  }}
-                >
+              <SectionReveal key={unit.labelEn} delay={idx * 0.08} style={{ height: '100%' }}>
+                <div className="countdown-card">
                   {/* Top gold gleam */}
                   <div
                     aria-hidden="true"
@@ -89,38 +73,11 @@ export function CountdownSection() {
                       background: 'linear-gradient(90deg, transparent, #F5E6B8, transparent)',
                     }}
                   />
-                  <div
-                    className="en-serif gold-gradient-text"
-                    style={{
-                      fontSize: 'clamp(2.35rem, 5.5vw, 3.35rem)',
-                      fontWeight: 700,
-                      lineHeight: 1.05,
-                      fontVariantNumeric: 'tabular-nums',
-                    }}
-                  >
+                  <div className="gold-gradient-text countdown-card__value">
                     {String(unit.value).padStart(2, '0')}
                   </div>
-                  <div
-                    className="kh-serif"
-                    style={{
-                      marginTop: '0.55rem',
-                      fontSize: '0.96rem',
-                      color: 'var(--gold-light)',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {unit.labelKm}
-                  </div>
-                  <div
-                    className="en-display"
-                    style={{
-                      fontSize: '0.68rem',
-                      color: 'rgba(230, 201, 122, 0.72)',
-                      marginTop: '0.15rem',
-                    }}
-                  >
-                    {unit.labelEn}
-                  </div>
+                  <div className="kh-serif countdown-card__label-km">{unit.labelKm}</div>
+                  <div className="en-display countdown-card__label-en">{unit.labelEn}</div>
                 </div>
               </SectionReveal>
             ))}

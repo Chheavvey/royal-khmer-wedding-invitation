@@ -1,127 +1,99 @@
 import { Heart } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
-import { KbachCorner, KhmerDivider, KhmerLotusCrest } from '../common/KhmerOrnaments';
+import { KbachCorner, KhmerDivider } from '../common/KhmerOrnaments';
 import { LuxuryImage } from '../common/LuxuryImage';
 import { SectionReveal } from '../common/SectionReveal';
+import './CoupleSection.css';
 
-function CoupleCard({ person, align = 'left' }) {
+function CoupleCard({ person }) {
+  const hasFather = Boolean(person.fatherNameKm || person.fatherNameEn);
+  const hasMother = Boolean(person.motherNameKm || person.motherNameEn);
+  const hasParents = hasFather || hasMother;
+
   return (
-    <div
-      style={{
-        position: 'relative',
-        padding: 'clamp(1.75rem, 3.8vw, 2.5rem) clamp(1.25rem, 3vw, 2rem)',
-        borderRadius: '24px',
-        background: 'linear-gradient(180deg, #FFFDF9 0%, #F5EDE0 100%)',
-        border: '1.5px solid rgba(212, 175, 55, 0.5)',
-        boxShadow: '0 18px 46px rgba(11, 21, 40, 0.08)',
-        textAlign: 'center',
-      }}
-    >
-      <div style={{ position: 'absolute', top: 8, left: 8 }}>
+    <div className="couple-card">
+      <div className="couple-card__corner couple-card__corner--left">
         <KbachCorner position="top-left" size={42} />
       </div>
-      <div style={{ position: 'absolute', top: 8, right: 8 }}>
+      <div className="couple-card__corner couple-card__corner--right">
         <KbachCorner position="top-right" size={42} />
       </div>
 
-      <span
-        className="en-display"
-        style={{
-          display: 'inline-block',
-          fontSize: '0.72rem',
-          fontWeight: 700,
-          color: 'var(--gold-deep)',
-          padding: '0.28rem 0.95rem',
-          borderRadius: '999px',
-          border: '1px solid rgba(212, 175, 55, 0.45)',
-          background: 'rgba(212, 175, 55, 0.08)',
-          marginBottom: '0.85rem',
-        }}
-      >
-        {person.roleEn} • {person.roleKm}
-      </span>
+      <div>
+        <span className="en-display couple-card__role">
+          {person.roleEn} • {person.roleKm}
+        </span>
 
-      <h3
-        className="kh-display"
-        style={{
-          fontSize: 'clamp(1.25rem, 2.8vw, 1.65rem)',
-          color: 'var(--navy-deep)',
-        }}
-      >
-        {person.nameKm}
-      </h3>
-      <p
-        className="en-serif"
-        style={{
-          fontSize: 'clamp(1.35rem, 2.6vw, 1.72rem)',
-          fontWeight: 600,
-          color: 'var(--gold-deep)',
-          marginTop: '0.15rem',
-        }}
-      >
-        {person.nameEn}
-      </p>
+        <h3 className="kh-display couple-card__name-km">{person.nameKm}</h3>
+        <p className="en-serif couple-card__name-en">{person.nameEn}</p>
 
-      <KhmerDivider maxWidth={200} />
+        <KhmerDivider maxWidth={180} />
 
-      {/* Parents Information */}
-      <p
-        className="kh-serif"
-        style={{
-          fontSize: '0.88rem',
-          color: 'var(--ink-muted)',
-          marginBottom: '0.45rem',
-        }}
-      >
-        {person.birthOrderKm}
-      </p>
+        {hasParents && (
+          <>
+            {person.birthOrderKm && (
+              <p
+                className="kh-serif"
+                style={{
+                  fontSize: '0.88rem',
+                  color: 'var(--ink-muted)',
+                  marginBottom: '0.45rem',
+                }}
+              >
+                {person.birthOrderKm}
+              </p>
+            )}
 
-      <div
-        style={{
-          padding: '0.85rem 1rem',
-          borderRadius: '14px',
-          background: 'rgba(11, 21, 40, 0.035)',
-          border: '1px solid rgba(212, 175, 55, 0.25)',
-          marginBottom: '1rem',
-        }}
-      >
-        <p className="kh-serif" style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
-          {person.fatherTitleKm} {person.fatherNameKm}
-        </p>
-        <p className="en-serif" style={{ fontSize: '0.98rem', color: 'var(--ink-muted)' }}>
-          {person.fatherNameEn}
-        </p>
-        <div
-          style={{
-            width: '36px',
-            height: '1px',
-            background: 'rgba(212, 175, 55, 0.5)',
-            margin: '0.45rem auto',
-          }}
-        />
-        <p className="kh-serif" style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
-          {person.motherTitleKm} {person.motherNameKm}
-        </p>
-        <p className="en-serif" style={{ fontSize: '0.98rem', color: 'var(--ink-muted)' }}>
-          {person.motherNameEn}
-        </p>
+            <div
+              style={{
+                padding: '0.75rem 0.85rem',
+                borderRadius: '14px',
+                background: 'rgba(11, 21, 40, 0.035)',
+                border: '1px solid rgba(212, 175, 55, 0.25)',
+                marginBottom: '0.9rem',
+              }}
+            >
+              {hasFather && (
+                <>
+                  <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
+                    {person.fatherTitleKm} {person.fatherNameKm}
+                  </p>
+                  <p className="en-serif" style={{ fontSize: '0.94rem', color: 'var(--ink-muted)' }}>
+                    {person.fatherNameEn}
+                  </p>
+                </>
+              )}
+
+              {hasFather && hasMother && (
+                <div
+                  style={{
+                    width: '36px',
+                    height: '1px',
+                    background: 'rgba(212, 175, 55, 0.5)',
+                    margin: '0.45rem auto',
+                  }}
+                />
+              )}
+
+              {hasMother && (
+                <>
+                  <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
+                    {person.motherTitleKm} {person.motherNameKm}
+                  </p>
+                  <p className="en-serif" style={{ fontSize: '0.94rem', color: 'var(--ink-muted)' }}>
+                    {person.motherNameEn}
+                  </p>
+                </>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
-      <p className="kh-body" style={{ fontSize: '0.9rem', color: 'var(--ink-body)' }}>
-        {person.bioKm}
-      </p>
-      <p
-        className="en-serif"
-        style={{
-          fontSize: '1.02rem',
-          fontStyle: 'italic',
-          color: 'var(--ink-muted)',
-          marginTop: '0.25rem',
-          textAlign: align === 'center' ? 'center' : 'center',
-        }}
-      >
-        {person.bioEn}
-      </p>
+      <div>
+        {person.bioKm && <p className="kh-body couple-card__bio-km">{person.bioKm}</p>}
+        {person.bioEn && <p className="en-serif couple-card__bio-en">{person.bioEn}</p>}
+      </div>
     </div>
   );
 }
@@ -175,20 +147,13 @@ export function CoupleSection() {
           </div>
         </SectionReveal>
 
-        {/* Groom & Bride Cards with Central Crest */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: 'clamp(1.25rem, 3vw, 2rem)',
-            alignItems: 'stretch',
-          }}
-        >
-          <SectionReveal delay={0.12}>
+        {/* Groom & Bride Cards Side-by-Side on One Row */}
+        <div className="couple-grid">
+          <SectionReveal delay={0.12} style={{ height: '100%' }}>
             <CoupleCard person={couple.groom} />
           </SectionReveal>
 
-          <SectionReveal delay={0.2}>
+          <SectionReveal delay={0.2} style={{ height: '100%' }}>
             <CoupleCard person={couple.bride} />
           </SectionReveal>
         </div>
@@ -204,9 +169,7 @@ export function CoupleSection() {
               color: 'var(--gold-deep)',
             }}
           >
-            <KhmerLotusCrest size={34} />
             <Heart size={18} fill="#D4AF37" color="#D4AF37" />
-            <KhmerLotusCrest size={34} />
           </div>
         </SectionReveal>
       </div>

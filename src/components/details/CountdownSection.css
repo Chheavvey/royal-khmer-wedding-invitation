@@ -1,0 +1,41 @@
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.45rem, 2vw, 1.35rem);
+}
+
+.countdown-card {
+  position: relative;
+  padding: clamp(0.95rem, 2.8vw, 2rem) clamp(0.35rem, 1.5vw, 1rem);
+  border-radius: clamp(14px, 2.5vw, 20px);
+  background: linear-gradient(160deg, #122240 0%, #091224 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.52);
+  box-shadow: 0 18px 40px rgba(11, 21, 40, 0.16), inset 0 1px 0 rgba(245, 230, 184, 0.25);
+  text-align: center;
+  overflow: hidden;
+  height: 100%;
+}
+
+.countdown-card__value {
+  font-family: var(--font-en-display);
+  font-size: clamp(1.45rem, 4.6vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+.countdown-card__label-km {
+  margin-top: clamp(0.32rem, 1.2vw, 0.55rem);
+  font-size: clamp(0.75rem, 2vw, 0.96rem);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.countdown-card__label-en {
+  font-size: clamp(0.54rem, 1.4vw, 0.68rem);
+  letter-spacing: clamp(0.06em, 0.2vw, 0.16em);
+  color: rgba(230, 201, 122, 0.72);
+  margin-top: 0.12rem;
+}

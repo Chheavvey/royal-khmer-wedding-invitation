@@ -6,7 +6,6 @@ import {
   JasmineGarland,
   KbachCorner,
   KhmerDivider,
-  KhmerLotusCrest,
 } from '../common/KhmerOrnaments';
 
 export function WelcomeSection() {
@@ -99,10 +98,6 @@ export function WelcomeSection() {
           </div>
           <div style={{ position: 'absolute', bottom: 10, right: 10 }}>
             <KbachCorner position="bottom-right" size={62} />
-          </div>
-
-          <div style={{ display: 'grid', placeItems: 'center', marginBottom: '0.65rem' }}>
-            <KhmerLotusCrest size={58} />
           </div>
 
           <p

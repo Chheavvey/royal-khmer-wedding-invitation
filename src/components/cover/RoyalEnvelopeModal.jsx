@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { weddingConfig } from '../../config/weddingConfig';
-import { KbachCorner, KhmerLotusCrest } from '../common/KhmerOrnaments';
+import { KbachCorner } from '../common/KhmerOrnaments';
 
 /**
  * Multi-stage 3D Royal Khmer Envelope Opening Sequence:
@@ -144,7 +144,6 @@ export function RoyalEnvelopeModal({ isOpen, onComplete }) {
                 <KbachCorner position="top-right" size={34} />
               </div>
 
-              <KhmerLotusCrest size={38} />
               <p
                 className="en-display"
                 style={{
