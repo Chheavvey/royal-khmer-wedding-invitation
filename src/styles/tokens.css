@@ -1,15 +1,19 @@
 :root {
-  /* Royal Khmer Color Palette */
-  --navy-obsidian: #070f1d;
-  --navy-deep: #0b1528;
-  --navy-royal: #12213c;
-  --navy-soft: #1b3155;
-  --navy-glass: rgba(11, 21, 40, 0.78);
+  /* Royal Khmer ស៊ីលៀប (#A8C535 Olive-Chartreuse) + Champagne Gold Palette */
+  --navy-obsidian: #1e2609;
+  --navy-deep: #2d390e;
+  --navy-royal: #415216;
+  --navy-soft: #5b7220;
+  --navy-glass: rgba(45, 57, 14, 0.86);
+
+  --siliep-base: #a8c535;
+  --siliep-mid: #7d9622;
+  --siliep-soft: #cfe088;
 
   --gold-royal: #d4af37;
   --gold-champagne: #e6c97a;
   --gold-light: #f5e6b8;
-  --gold-deep: #9c761f;
+  --gold-deep: #8f6b17;
   --gold-antique: #b89130;
   --gold-shimmer: linear-gradient(
     115deg,
@@ -19,15 +23,23 @@
     #d4af37 72%,
     #9c761f 100%
   );
+  --champagne-shimmer: linear-gradient(
+    115deg,
+    #f1e3b5 0%,
+    #dfd09b 26%,
+    #fffef7 50%,
+    #f1e3b5 74%,
+    #e5d39b 100%
+  );
 
-  --ivory-pure: #fffdf9;
-  --ivory: #faf6ee;
-  --cream-silk: #f2eadc;
-  --cream-warm: #e8dcc6;
+  --ivory-pure: #fcfdf8;
+  --ivory: #f7faee;
+  --cream-silk: #eff4df;
+  --cream-warm: #e2ebc8;
 
-  --ink-dark: #1f1a14;
-  --ink-body: #3e352a;
-  --ink-muted: #6c6050;
+  --ink-dark: #1e2609;
+  --ink-body: #344014;
+  --ink-muted: #5a6a2a;
 
   /* Typography */
   --font-kh-display: 'Moul', 'Noto Serif Khmer', serif;
@@ -38,9 +50,9 @@
   --font-en-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Elevation & Shadows */
-  --shadow-royal: 0 24px 60px rgba(7, 15, 29, 0.22);
-  --shadow-gold-glow: 0 10px 36px rgba(212, 175, 55, 0.28);
-  --shadow-card: 0 14px 40px rgba(15, 23, 42, 0.08);
+  --shadow-royal: 0 24px 60px rgba(30, 38, 9, 0.24);
+  --shadow-gold-glow: 0 10px 36px rgba(168, 197, 53, 0.28);
+  --shadow-card: 0 14px 40px rgba(45, 57, 14, 0.09);
   --border-gold-soft: 1px solid rgba(212, 175, 55, 0.35);
   --border-gold-strong: 1px solid rgba(212, 175, 55, 0.65);
 

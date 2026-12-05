@@ -64,9 +64,13 @@ export function GallerySection() {
       <div className="section-inner">
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">Captured Moments</span>
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              អនុស្សាវរីយ៍ដ៏ផ្អែមល្ហែម
+            </span>
             <h2>កម្រងរូបភាពអនុស្សាវរីយ៍</h2>
-            <p className="en-subtitle">Timeless portraits of love, tradition, and celebration</p>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
+              កម្រងរូបភាពនៃក្ដីស្រឡាញ់ ប្រពៃណី និងស្នាមញញឹមដ៏កក់ក្ដៅ
+            </p>
             <KhmerDivider maxWidth={280} />
           </div>
         </SectionReveal>
@@ -84,7 +88,7 @@ export function GallerySection() {
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                aria-label={`View ${item.titleEn}`}
+                aria-label={`មើលរូបភាព ${item.titleKm}`}
                 style={{
                   position: 'relative',
                   width: '100%',
@@ -112,12 +116,12 @@ export function GallerySection() {
                     aspectRatio: '4 / 5',
                     borderRadius: '14px',
                     overflow: 'hidden',
-                    backgroundColor: '#0A1426',
+                    backgroundColor: '#28330C',
                   }}
                 >
                   <LuxuryImage
                     src={item.src}
-                    alt={item.titleEn}
+                    alt={item.titleKm}
                     style={{ width: '100%', height: '100%' }}
                     imgStyle={{ objectPosition: 'center top' }}
                   />
@@ -128,7 +132,7 @@ export function GallerySection() {
                       position: 'absolute',
                       inset: 0,
                       background:
-                        'linear-gradient(180deg, transparent 48%, rgba(7, 15, 29, 0.88) 100%)',
+                        'linear-gradient(180deg, transparent 48%, rgba(30, 38, 9, 0.88) 100%)',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'flex-end',
@@ -143,7 +147,7 @@ export function GallerySection() {
                         width: '34px',
                         height: '34px',
                         borderRadius: '50%',
-                        background: 'rgba(11, 21, 40, 0.72)',
+                        background: 'rgba(45, 57, 14, 0.78)',
                         border: '1px solid rgba(212, 175, 55, 0.55)',
                         color: '#F5E6B8',
                         display: 'grid',
@@ -152,11 +156,11 @@ export function GallerySection() {
                     >
                       <Expand size={15} />
                     </span>
-                    <span className="kh-serif" style={{ fontSize: '0.95rem', color: 'var(--gold-light)', fontWeight: 600 }}>
+                    <span className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--gold-light)', fontWeight: 600 }}>
                       {item.titleKm}
                     </span>
-                    <span className="en-serif" style={{ fontSize: '1.05rem', color: 'var(--ivory)' }}>
-                      {item.titleEn}
+                    <span className="kh-body" style={{ fontSize: '0.8rem', color: 'rgba(250, 246, 238, 0.8)' }}>
+                      {item.captionKm}
                     </span>
                   </div>
                 </div>
@@ -184,7 +188,7 @@ export function GallerySection() {
               position: 'fixed',
               inset: 0,
               zIndex: 140,
-              background: 'rgba(5, 10, 20, 0.94)',
+              background: 'rgba(30, 38, 9, 0.94)',
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
               display: 'flex',
@@ -216,7 +220,7 @@ export function GallerySection() {
                   padding: '0.35rem 0.9rem',
                   borderRadius: '999px',
                   border: '1px solid rgba(212, 175, 55, 0.45)',
-                  background: 'rgba(11, 21, 40, 0.72)',
+                  background: 'rgba(45, 57, 14, 0.78)',
                 }}
               >
                 {activeIndex + 1} / {gallery.length}
@@ -230,7 +234,7 @@ export function GallerySection() {
                   width: '44px',
                   height: '44px',
                   borderRadius: '50%',
-                  background: 'rgba(18, 33, 60, 0.88)',
+                  background: 'rgba(54, 70, 17, 0.9)',
                   border: '1px solid rgba(212, 175, 55, 0.6)',
                   color: '#F5E6B8',
                   display: 'grid',
@@ -262,7 +266,7 @@ export function GallerySection() {
                   width: '46px',
                   height: '46px',
                   borderRadius: '50%',
-                  background: 'rgba(18, 33, 60, 0.85)',
+                  background: 'rgba(54, 70, 17, 0.88)',
                   border: '1px solid rgba(212, 175, 55, 0.55)',
                   color: '#F5E6B8',
                   display: 'grid',
@@ -290,7 +294,7 @@ export function GallerySection() {
                 >
                   <img
                     src={activePhoto.src}
-                    alt={activePhoto.titleEn}
+                    alt={activePhoto.titleKm}
                     style={{
                       maxHeight: '72dvh',
                       maxWidth: '100%',
@@ -302,13 +306,10 @@ export function GallerySection() {
                     }}
                   />
                   <figcaption style={{ textAlign: 'center', marginTop: '0.95rem' }}>
-                    <p className="kh-serif" style={{ fontSize: '1.05rem', color: '#F5E6B8', fontWeight: 600 }}>
+                    <p className="kh-serif" style={{ fontSize: '1.08rem', color: '#F5E6B8', fontWeight: 600 }}>
                       {activePhoto.titleKm}
                     </p>
-                    <p className="en-serif" style={{ fontSize: '1.15rem', color: '#FFFDF9' }}>
-                      {activePhoto.titleEn}
-                    </p>
-                    <p className="kh-body" style={{ fontSize: '0.84rem', color: 'rgba(230,201,122,0.8)' }}>
+                    <p className="kh-body" style={{ fontSize: '0.88rem', color: 'rgba(230,201,122,0.86)' }}>
                       {activePhoto.captionKm}
                     </p>
                   </figcaption>
@@ -323,7 +324,7 @@ export function GallerySection() {
                   width: '46px',
                   height: '46px',
                   borderRadius: '50%',
-                  background: 'rgba(18, 33, 60, 0.85)',
+                  background: 'rgba(54, 70, 17, 0.88)',
                   border: '1px solid rgba(212, 175, 55, 0.55)',
                   color: '#F5E6B8',
                   display: 'grid',

@@ -20,7 +20,7 @@ export function LuxuryImage({
       style={{
         position: 'relative',
         overflow: 'hidden',
-        background: 'linear-gradient(145deg, #101e36 0%, #1c3156 100%)',
+        background: 'linear-gradient(145deg, #2d390e 0%, #4b5f19 100%)',
         ...style,
       }}
     >
@@ -31,7 +31,7 @@ export function LuxuryImage({
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(110deg, rgba(18,33,60,0.9) 25%, rgba(212,175,55,0.16) 50%, rgba(18,33,60,0.9) 75%)',
+              'linear-gradient(110deg, rgba(45,57,14,0.9) 25%, rgba(168,197,53,0.22) 50%, rgba(45,57,14,0.9) 75%)',
             backgroundSize: '200% 100%',
             animation: 'goldShimmerFlow 2.2s linear infinite',
           }}

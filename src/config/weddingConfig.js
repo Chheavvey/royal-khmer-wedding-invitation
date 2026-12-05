@@ -11,7 +11,7 @@ export const weddingConfig = {
     titleEn: 'SAVE THE DATE',
     titleKm: 'សិរីមង្គលអាពាហ៍ពិពាហ៍',
     subtitleKm: 'សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស',
-    hashtag: '#OudomChantrea2027',
+    hashtag: '#ឈាវវៃកញ្ជនា២០២៧',
     monogram: 'C & K',
     monogramKm: 'ឈ & ក',
   },
@@ -22,7 +22,7 @@ export const weddingConfig = {
     endIso: '2027-01-20T22:00:00+07:00',
     displayDateEn: 'Wednesday, January 20, 2027',
     displayDateShortEn: '20 . 01 . 2027',
-    displayDateKm: 'ថ្ងៃពុធ ២០ ខែមករា ឆ្នាំ២០២៧',
+    displayDateKm: 'ថ្ងៃពុធ ទី២០ ខែមករា ឆ្នាំ២០២៧',
     displayLunarKm: 'ត្រូវនឹងថ្ងៃ ១៣កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០',
     displayTimeEn: '07:00 AM – 10:00 PM',
     displayTimeKm: 'វេលាម៉ោង ៧:០០ ព្រឹក – ១០:០០ យប់',
@@ -73,10 +73,11 @@ export const weddingConfig = {
       'សូមគោរពអញ្ជើញ សម្តេច ទ្រង់ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាងកញ្ញា អញ្ជើញចូលរួមក្នុងពិធីសិរីមង្គលអាពាហ៍ពិពាហ៍ របស់យើងខ្ញុំទាំងពីរ។',
     coverButtonKm: 'បើកសំបុត្រអញ្ជើញ',
     coverButtonEn: 'Open Royal Invitation',
-    welcomeTitleKm: 'សារលិខិតគោរពអញ្ជើញ',
+    welcomeTitleKm: 'សូមគោរពអញ្ជើញ',
     welcomeTitleEn: 'With Honour & Joy',
     welcomeBodyKm:
-      'ក្នុងនាមមាតាបិតាទាំងសងខាង និងគូស្វាមីភរិយាថ្មី យើងខ្ញុំមានកិត្តិយសដ៏ឧត្តុង្គឧត្តម សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសទាំងអស់ អញ្ជើញចូលរួមជាអធិបតី និងប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល វិបុលសុខ មហាប្រសើរ ដល់គូស្វាមីភរិយាថ្មី ក្នុងថ្ងៃមង្គលការប្រពៃណីជាតិខ្មែរ។',
+      'សម្តេច ទ្រង់ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល វិបុលសុខ មហាប្រសើរ ក្នុងពិធីសិរីមង្គល អាពាហ៍ពិពាហ៍ របស់កូនប្រុស កូនស្រី យើងខ្ញុំ',
+    welcomeClosingKm: 'ដោយមេត្រីភាព សូមអរគុណ!',
     welcomeBodyEn:
       'Together with our beloved families, we joyfully invite you to witness our sacred Khmer union, celebrate timeless traditions, and share an evening of blessings, music, and warmth.',
     blessingQuoteKm: '«សូមឲ្យចំណងអាពាហ៍ពិពាហ៍នេះ រឹងមាំដូចថ្មដា និងផ្អែមល្ហែមជារៀងរហូត»',
@@ -86,6 +87,7 @@ export const weddingConfig = {
   // 4. Visual Assets (gracefully handled with fallback styling if missing)
   images: {
     coverBackground: '/images/cover-bg.jpg',
+    coverHeroImage: '/images/cover-couple.jpg',
     couplePortrait: '/images/VEN78453 copy 2.jpg',
     venueBanner: '/images/venue-hall.jpg',
     gallery: [
@@ -232,7 +234,7 @@ export const weddingConfig = {
       'https://maps.google.com/?q=Koh+Pich+Phnom+Penh+Cambodia',
     googleMapsEmbedUrl:
       'https://www.google.com/maps?q=11.5515,104.9412&hl=en&z=15&output=embed',
-    parkingNoteKm: 'មានចំណតរថយន្តធំទូលាយ និងសេវាទទួលភ្ញៀវពិសេស (Valet Parking) ជូនភ្ញៀវកិត្តិយស។',
+    parkingNoteKm: 'មានចំណតរថយន្តធំទូលាយ និងសេវាទទួលភ្ញៀវពិសេសជូនភ្ញៀវកិត្តិយស។',
     parkingNoteEn: 'Complimentary valet and private guest parking available at Gate 2.',
   },
 
@@ -256,10 +258,10 @@ export const weddingConfig = {
         gradient: 'linear-gradient(135deg, #FBF4E4 0%, #E8D6B3 55%, #C9B080 100%)',
       },
       {
-        nameKm: 'ខៀវរាជនាវី',
-        nameEn: 'Imperial Navy',
-        hex: '#10203B',
-        gradient: 'linear-gradient(135deg, #1E3762 0%, #10203B 55%, #07101F 100%)',
+        nameKm: 'ស៊ីលៀបរាជវង្ស',
+        nameEn: 'Royal Siliep Green',
+        hex: '#A8C535',
+        gradient: 'linear-gradient(135deg, #D0E47A 0%, #A8C535 55%, #6F861D 100%)',
       },
       {
         nameKm: 'ភ្លុកដំរី',
@@ -282,7 +284,7 @@ export const weddingConfig = {
     mode: 'audio',
     localAudioSrc: '/audio/OLICA - ភ្ជាប់និស្ស័យ - NISAI (ft. KZ) Long & Chan (Official Lyric Video).mp3',
     youtubeVideoId: '', // e.g., 'jfKfPfyJRdk' if switching mode to 'youtube'
-    trackTitleKm: 'ភ្លេងមង្គលសិរីសួស្តី',
+    trackTitleKm: 'ភ្ជាប់និស្ស័យ — ភ្លេងមង្គលការ',
     trackTitleEn: 'Royal Khmer Harp Serenade',
     defaultVolume: 0.55,
   },
@@ -290,15 +292,15 @@ export const weddingConfig = {
   // 9. RSVP Settings (ready for future backend API integration)
   rsvp: {
     maxGuestsPerInvite: 6,
-    deadlineKm: 'សូមមេត្តាបញ្ជាក់ការចូលរួមមុនថ្ងៃទី ០១ ខែកុម្ភៈ ឆ្នាំ២០២៧',
+    deadlineKm: 'សូមមេត្តាបញ្ជាក់ការចូលរួមមុនថ្ងៃទី ១០ ខែមករា ឆ្នាំ២០២៧',
     deadlineEn: 'Kindly respond before February 1, 2027',
-    storageKey: 'royal_khmer_wedding_rsvp_v1',
+    storageKey: 'royal_khmer_wedding_rsvp_v2',
     // Set apiEndpoint to your REST endpoint (e.g. 'https://api.example.com/rsvp') to enable live POST
     apiEndpoint: '',
     defaultWishes: [
       {
         id: 'wish-1',
-        name: 'សម្បត្តិ & រចនា (Sambath & Rachana)',
+        name: 'សម្បត្តិ និង រចនា',
         attendance: 'attending',
         guests: 2,
         message: 'សូមជូនពរគូស្វាមីភរិយាថ្មី មានសុភមង្គល ស្រឡាញ់គ្នាដល់ចាស់កោងខ្នង!',
@@ -306,10 +308,10 @@ export const weddingConfig = {
       },
       {
         id: 'wish-2',
-        name: 'ប៊ុនណា វិរៈ (Bunna Vireak)',
+        name: 'ប៊ុនណា វិរៈ',
         attendance: 'attending',
         guests: 1,
-        message: 'Wishing Oudom & Chantrea a lifetime filled with grace, laughter, and golden memories.',
+        message: 'សូមប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល ដល់ ឈាវវៃ និង កញ្ជនា ឲ្យមានសុភមង្គលជារៀងរហូត!',
         createdAt: '2026-12-01T15:12:00Z',
       },
     ],
@@ -317,8 +319,8 @@ export const weddingConfig = {
 
   // 10. Social & Contact Links (Footer)
   socialLinks: [
-    { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
-    { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
-    { label: 'Telegram', href: 'https://t.me', icon: 'send' },
+    { label: 'ហ្វេសប៊ុក', href: 'https://facebook.com', icon: 'facebook' },
+    { label: 'អ៊ីនស្តាក្រាម', href: 'https://instagram.com', icon: 'instagram' },
+    { label: 'តេឡេក្រាម', href: 'https://t.me', icon: 'send' },
   ],
 };

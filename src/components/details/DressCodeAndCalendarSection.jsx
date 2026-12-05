@@ -18,20 +18,13 @@ export function DressCodeAndCalendarSection() {
         {/* Dress Code Palette */}
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">
-              <Shirt size={14} /> Dress Code
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              <Shirt size={14} /> ពណ៌សម្លៀកបំពាក់
             </span>
             <h2>{dressCode.titleKm}</h2>
-            <p className="en-subtitle">{dressCode.titleEn}</p>
             <KhmerDivider maxWidth={280} />
             <p className="kh-body" style={{ color: 'var(--ink-body)', maxWidth: '620px', margin: '0 auto' }}>
               {dressCode.subtitleKm}
-            </p>
-            <p
-              className="en-serif"
-              style={{ color: 'var(--ink-muted)', fontSize: '1.08rem', fontStyle: 'italic' }}
-            >
-              {dressCode.subtitleEn}
             </p>
           </div>
         </SectionReveal>
@@ -46,7 +39,7 @@ export function DressCodeAndCalendarSection() {
           }}
         >
           {dressCode.swatches.map((swatch, idx) => (
-            <SectionReveal key={swatch.nameEn} delay={idx * 0.07}>
+            <SectionReveal key={swatch.nameKm} delay={idx * 0.07}>
               <div
                 style={{
                   width: '150px',
@@ -54,7 +47,7 @@ export function DressCodeAndCalendarSection() {
                   borderRadius: '20px',
                   background: '#FFFDF9',
                   border: '1px solid rgba(212, 175, 55, 0.38)',
-                  boxShadow: '0 10px 28px rgba(11, 21, 40, 0.06)',
+                  boxShadow: '0 10px 28px rgba(45, 57, 14, 0.08)',
                   textAlign: 'center',
                 }}
               >
@@ -66,7 +59,7 @@ export function DressCodeAndCalendarSection() {
                     borderRadius: '50%',
                     padding: '4px',
                     border: '1.5px solid #D4AF37',
-                    boxShadow: '0 8px 20px rgba(11, 21, 40, 0.14)',
+                    boxShadow: '0 8px 20px rgba(45, 57, 14, 0.14)',
                   }}
                 >
                   <div
@@ -79,11 +72,8 @@ export function DressCodeAndCalendarSection() {
                     }}
                   />
                 </div>
-                <p className="kh-serif" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
+                <p className="kh-serif" style={{ fontSize: '0.94rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
                   {swatch.nameKm}
-                </p>
-                <p className="en-serif" style={{ fontSize: '1.02rem', color: 'var(--gold-deep)', fontWeight: 600 }}>
-                  {swatch.nameEn}
                 </p>
               </div>
             </SectionReveal>
@@ -98,7 +88,7 @@ export function DressCodeAndCalendarSection() {
               position: 'relative',
               padding: 'clamp(2rem, 4.5vw, 3rem) clamp(1.25rem, 4vw, 2.75rem)',
               borderRadius: '24px',
-              background: 'linear-gradient(155deg, #12213C 0%, #091224 100%)',
+              background: 'linear-gradient(155deg, #5A701E 0%, #2D390E 100%)',
               border: '1.5px solid rgba(212, 175, 55, 0.55)',
               boxShadow: 'var(--shadow-royal)',
               color: 'var(--ivory)',
@@ -114,10 +104,10 @@ export function DressCodeAndCalendarSection() {
             </div>
 
             <span
-              className="en-display"
-              style={{ fontSize: '0.74rem', color: 'var(--gold-champagne)', letterSpacing: '0.24em' }}
+              className="kh-serif"
+              style={{ fontSize: '0.86rem', color: 'var(--gold-champagne)' }}
             >
-              Save The Date
+              កត់ត្រាថ្ងៃមង្គលការ
             </span>
             <h3
               className="kh-display"
@@ -130,15 +120,15 @@ export function DressCodeAndCalendarSection() {
               កត់ត្រាទុកក្នុងប្រតិទិនរបស់អ្នក
             </h3>
             <p
-              className="en-serif"
+              className="kh-serif"
               style={{
-                fontSize: '1.15rem',
-                color: 'rgba(245, 230, 184, 0.85)',
-                marginTop: '0.25rem',
+                fontSize: '1.02rem',
+                color: 'rgba(245, 230, 184, 0.88)',
+                marginTop: '0.35rem',
                 marginBottom: '1.5rem',
               }}
             >
-              {dateTime.displayDateEn} • {dateTime.displayTimeEn}
+              {dateTime.displayDateKm} • {dateTime.displayTimeKm}
             </p>
 
             <div
@@ -157,7 +147,7 @@ export function DressCodeAndCalendarSection() {
               >
                 <CalendarPlus size={18} />
                 <span className="kh-body" style={{ fontWeight: 700 }}>
-                  បន្ថែមទៅ Google Calendar
+                  បន្ថែមទៅប្រតិទិនហ្គូហ្គល
                 </span>
               </a>
 
@@ -168,7 +158,7 @@ export function DressCodeAndCalendarSection() {
                 style={{ color: '#F5E6B8' }}
               >
                 <Download size={17} />
-                <span>Download .ICS Event</span>
+                <span className="kh-body">ទាញយកឯកសារប្រតិទិន</span>
               </button>
             </div>
           </div>

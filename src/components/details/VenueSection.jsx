@@ -16,9 +16,13 @@ export function VenueSection() {
       <div className="section-inner">
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">The Royal Venue</span>
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              ទីកន្លែងរៀបចំកម្មវិធី
+            </span>
             <h2>ទីតាំងប្រារព្ធពិធី</h2>
-            <p className="en-subtitle">Where our families and honored guests gather in celebration</p>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--ink-muted)' }}>
+              កន្លែងជួបជុំភ្ញៀវកិត្តិយស និងក្រុមគ្រួសារទាំងសងខាងប្រកបដោយក្ដីសោមនស្ស
+            </p>
             <KhmerDivider maxWidth={280} />
           </div>
         </SectionReveal>
@@ -41,7 +45,7 @@ export function VenueSection() {
                 flexDirection: 'column',
                 borderRadius: '24px',
                 overflow: 'hidden',
-                background: 'linear-gradient(180deg, #FFFDF9 0%, #F4ECE0 100%)',
+                background: 'linear-gradient(180deg, #FCFDF8 0%, #EFF4DF 100%)',
                 border: '1.5px solid rgba(212, 175, 55, 0.52)',
                 boxShadow: 'var(--shadow-card)',
               }}
@@ -49,7 +53,7 @@ export function VenueSection() {
               <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
                 <LuxuryImage
                   src={images.venueBanner}
-                  alt={venue.nameEn}
+                  alt={venue.nameKm}
                   style={{ width: '100%', height: '100%' }}
                 />
               </div>
@@ -70,20 +74,19 @@ export function VenueSection() {
 
                 <div>
                   <div
+                    className="kh-serif"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.45rem',
                       color: 'var(--gold-deep)',
-                      fontSize: '0.78rem',
+                      fontSize: '0.84rem',
                       fontWeight: 700,
-                      letterSpacing: '0.16em',
-                      textTransform: 'uppercase',
                       marginBottom: '0.5rem',
                     }}
                   >
                     <MapPin size={15} />
-                    <span>Phnom Penh, Cambodia</span>
+                    <span>រាជធានីភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា</span>
                   </div>
 
                   <h3
@@ -92,34 +95,14 @@ export function VenueSection() {
                       fontSize: 'clamp(1.1rem, 2.5vw, 1.35rem)',
                       color: 'var(--navy-deep)',
                       fontWeight: 700,
+                      marginBottom: '0.65rem',
                     }}
                   >
                     {venue.nameKm}
                   </h3>
-                  <p
-                    className="en-serif"
-                    style={{
-                      fontSize: '1.22rem',
-                      fontWeight: 600,
-                      color: 'var(--gold-deep)',
-                      marginBottom: '0.85rem',
-                    }}
-                  >
-                    {venue.nameEn}
-                  </p>
 
-                  <p className="kh-body" style={{ fontSize: '0.94rem', color: 'var(--ink-body)' }}>
+                  <p className="kh-body" style={{ fontSize: '0.95rem', color: 'var(--ink-body)' }}>
                     {venue.addressKm}
-                  </p>
-                  <p
-                    style={{
-                      fontSize: '0.86rem',
-                      fontFamily: 'var(--font-en-sans)',
-                      color: 'var(--ink-muted)',
-                      marginTop: '0.25rem',
-                    }}
-                  >
-                    {venue.addressEn}
                   </p>
 
                   <div
@@ -132,15 +115,12 @@ export function VenueSection() {
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '0.6rem',
-                      fontSize: '0.84rem',
+                      fontSize: '0.86rem',
                       color: 'var(--ink-body)',
                     }}
                   >
                     <Car size={18} color="#9C761F" style={{ flexShrink: 0, marginTop: '3px' }} />
-                    <div>
-                      <p className="kh-body">{venue.parkingNoteKm}</p>
-                      <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>{venue.parkingNoteEn}</p>
-                    </div>
+                    <p className="kh-body">{venue.parkingNoteKm}</p>
                   </div>
                 </div>
 
@@ -161,7 +141,7 @@ export function VenueSection() {
                   >
                     <Navigation size={17} />
                     <span className="kh-body" style={{ fontWeight: 700 }}>
-                      បង្ហាញផ្លូវ • Get Directions
+                      បង្ហាញផ្លូវតាមផែនទី
                     </span>
                   </a>
                   <a
@@ -171,7 +151,7 @@ export function VenueSection() {
                     className="btn-royal-outline"
                   >
                     <ExternalLink size={16} />
-                    <span>Google Maps</span>
+                    <span className="kh-body">បើកផែនទីធំ</span>
                   </a>
                 </div>
               </div>
@@ -198,11 +178,11 @@ export function VenueSection() {
                   minHeight: '344px',
                   borderRadius: '18px',
                   overflow: 'hidden',
-                  background: '#101F3A',
+                  background: '#28330C',
                 }}
               >
                 <iframe
-                  title={`Map of ${venue.nameEn}`}
+                  title={`ផែនទី ${venue.nameKm}`}
                   src={venue.googleMapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

@@ -8,9 +8,9 @@
   position: relative;
   padding: clamp(0.95rem, 2.8vw, 2rem) clamp(0.35rem, 1.5vw, 1rem);
   border-radius: clamp(14px, 2.5vw, 20px);
-  background: linear-gradient(160deg, #122240 0%, #091224 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.52);
-  box-shadow: 0 18px 40px rgba(11, 21, 40, 0.16), inset 0 1px 0 rgba(245, 230, 184, 0.25);
+  background: linear-gradient(160deg, #5c721f 0%, #313e0f 100%);
+  border: 1.5px solid rgba(168, 197, 53, 0.72);
+  box-shadow: 0 18px 40px rgba(45, 57, 14, 0.18), inset 0 1px 0 rgba(207, 224, 136, 0.35);
   text-align: center;
   overflow: hidden;
   height: 100%;

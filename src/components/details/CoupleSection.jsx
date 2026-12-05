@@ -6,8 +6,8 @@ import { SectionReveal } from '../common/SectionReveal';
 import './CoupleSection.css';
 
 function CoupleCard({ person }) {
-  const hasFather = Boolean(person.fatherNameKm || person.fatherNameEn);
-  const hasMother = Boolean(person.motherNameKm || person.motherNameEn);
+  const hasFather = Boolean(person.fatherNameKm);
+  const hasMother = Boolean(person.motherNameKm);
   const hasParents = hasFather || hasMother;
 
   return (
@@ -20,12 +20,11 @@ function CoupleCard({ person }) {
       </div>
 
       <div>
-        <span className="en-display couple-card__role">
-          {person.roleEn} • {person.roleKm}
+        <span className="kh-serif couple-card__role" style={{ letterSpacing: '0.02em', textTransform: 'none' }}>
+          {person.roleKm}
         </span>
 
         <h3 className="kh-display couple-card__name-km">{person.nameKm}</h3>
-        <p className="en-serif couple-card__name-en">{person.nameEn}</p>
 
         <KhmerDivider maxWidth={180} />
 
@@ -48,20 +47,15 @@ function CoupleCard({ person }) {
               style={{
                 padding: '0.75rem 0.85rem',
                 borderRadius: '14px',
-                background: 'rgba(11, 21, 40, 0.035)',
+                background: 'rgba(168, 197, 53, 0.1)',
                 border: '1px solid rgba(212, 175, 55, 0.25)',
                 marginBottom: '0.9rem',
               }}
             >
               {hasFather && (
-                <>
-                  <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
-                    {person.fatherTitleKm} {person.fatherNameKm}
-                  </p>
-                  <p className="en-serif" style={{ fontSize: '0.94rem', color: 'var(--ink-muted)' }}>
-                    {person.fatherNameEn}
-                  </p>
-                </>
+                <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
+                  {person.fatherTitleKm} {person.fatherNameKm}
+                </p>
               )}
 
               {hasFather && hasMother && (
@@ -76,14 +70,9 @@ function CoupleCard({ person }) {
               )}
 
               {hasMother && (
-                <>
-                  <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
-                    {person.motherTitleKm} {person.motherNameKm}
-                  </p>
-                  <p className="en-serif" style={{ fontSize: '0.94rem', color: 'var(--ink-muted)' }}>
-                    {person.motherNameEn}
-                  </p>
-                </>
+                <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
+                  {person.motherTitleKm} {person.motherNameKm}
+                </p>
               )}
             </div>
           </>
@@ -92,7 +81,6 @@ function CoupleCard({ person }) {
 
       <div>
         {person.bioKm && <p className="kh-body couple-card__bio-km">{person.bioKm}</p>}
-        {person.bioEn && <p className="en-serif couple-card__bio-en">{person.bioEn}</p>}
       </div>
     </div>
   );
@@ -110,9 +98,13 @@ export function CoupleSection() {
       <div className="section-inner">
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">Two Families Become One</span>
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              សិរីមង្គលគូស្វាមីភរិយា
+            </span>
             <h2>គូស្វាមីភរិយា និងគ្រួសារទាំងសងខាង</h2>
-            <p className="en-subtitle">Honoring our beloved parents and royal heritage</p>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--ink-muted)' }}>
+              ភ្ជាប់និស្ស័យស្នេហាដ៏បរិសុទ្ធក្រោមពរជ័យពីមាតាបិតា និងញាតិមិត្ត
+            </p>
             <KhmerDivider maxWidth={280} />
           </div>
         </SectionReveal>
@@ -126,7 +118,7 @@ export function CoupleSection() {
               padding: '8px',
               borderRadius: '180px 180px 26px 26px',
               background: 'linear-gradient(155deg, #F5E6B8 0%, #D4AF37 50%, #9C761F 100%)',
-              boxShadow: '0 22px 54px rgba(11, 21, 40, 0.18)',
+              boxShadow: '0 22px 54px rgba(45, 57, 14, 0.18)',
             }}
           >
             <div
@@ -139,7 +131,7 @@ export function CoupleSection() {
             >
               <LuxuryImage
                 src={images.couplePortrait}
-                alt={`${couple.groom.nameEn} and ${couple.bride.nameEn}`}
+                alt={`${couple.groom.nameKm} និង ${couple.bride.nameKm}`}
                 style={{ width: '100%', height: '100%' }}
                 imgStyle={{ objectPosition: 'center top' }}
               />

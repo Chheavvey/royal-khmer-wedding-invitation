@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MailOpen, Sparkles } from 'lucide-react';
+import { MailOpen } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { useMusic } from '../context/MusicContext';
 import { FloatingPetals } from '../components/common/FloatingPetals';
@@ -25,7 +25,7 @@ export function CoverPage() {
   const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
 
   const { meta, couple, dateTime, messages, images } = weddingConfig;
-  const heroBgSrc = images.couplePortrait || images.coverBackground;
+  const heroBgSrc = images.coverHeroImage || images.couplePortrait || images.coverBackground;
 
   const handleOpenInvitation = () => {
     startMusic();
@@ -42,7 +42,7 @@ export function CoverPage() {
       <div className="cover-bg-layer" aria-hidden="true">
         <img
           src={heroBgSrc}
-          alt={`${couple.groom.nameEn} and ${couple.bride.nameEn}`}
+          alt={`${couple.groom.nameKm} និង ${couple.bride.nameKm}`}
           className="cover-bg-image animate-ken-burns"
         />
       </div>
@@ -57,7 +57,7 @@ export function CoverPage() {
 
       {/* Main Royal Ornamental Open-Window Invitation Frame */}
       <motion.section
-        aria-label="Wedding Invitation Cover"
+        aria-label="ក្របសំបុត្រអញ្ជើញ"
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{
           opacity: isOpeningEnvelope ? 0 : 1,
@@ -82,10 +82,10 @@ export function CoverPage() {
         {/* Top Title */}
         <div className="cover-top-header">
           <motion.h1
-            {...textReveal(0.28)}
+            {...textReveal(0.22)}
             className="kh-display"
             style={{
-              fontSize: 'clamp(1.2rem, 3.6vw, 1.75rem)',
+              fontSize: 'clamp(1.25rem, 3.8vw, 1.85rem)',
               color: 'var(--gold-light)',
               marginTop: '0.2rem',
             }}
@@ -93,15 +93,15 @@ export function CoverPage() {
             {meta.titleKm}
           </motion.h1>
           <motion.p
-            {...textReveal(0.2)}
-            className="en-display gold-gradient-text"
+            {...textReveal(0.3)}
+            className="kh-serif"
             style={{
-              fontSize: 'clamp(0.8rem, 2.2vw, 0.98rem)',
-              fontWeight: 700,
-              marginTop: '0.4rem',
+              fontSize: 'clamp(0.86rem, 2.2vw, 1rem)',
+              color: 'var(--gold-champagne)',
+              marginTop: '0.15rem',
             }}
           >
-            {meta.titleEn}
+            {meta.subtitleKm}
           </motion.p>
         </div>
 
@@ -112,27 +112,17 @@ export function CoverPage() {
         <div className="cover-bottom-content">
           <motion.div {...textReveal(0.45)}>
             <div
-              className="kh-display gold-gradient-text"
+              className="kh-display champagne-shimmer-text"
               style={{
-                fontSize: 'clamp(1.22rem, 3.5vw, 1.72rem)',
-                lineHeight: 1.85,
+                fontSize: 'clamp(1.3rem, 3.8vw, 1.85rem)',
+                lineHeight: 1.9,
+                color: '#FFFFFF',
+              textShadow: '0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2)',
               }}
             >
-              {couple.groom.nameKm} <span style={{ fontSize: '0.88em', margin: '0 0.25rem' }}>♥</span>{' '}
+              {couple.groom.nameKm}{' '}
+              <span style={{ fontSize: '0.98em', margin: '0 0.28rem', WebkitTextFillColor: '#f1d0d0' }}>♥</span>{' '}
               {couple.bride.nameKm}
-            </div>
-            <div
-              className="en-serif"
-              style={{
-                fontSize: 'clamp(1.25rem, 3.2vw, 1.85rem)',
-                fontWeight: 600,
-                color: 'var(--ivory)',
-                letterSpacing: '0.03em',
-              }}
-            >
-              {couple.groom.nameEn}{' '}
-              <span style={{ color: 'var(--gold-royal)', fontStyle: 'italic' }}>&amp;</span>{' '}
-              {couple.bride.nameEn}
             </div>
           </motion.div>
 
@@ -140,14 +130,11 @@ export function CoverPage() {
 
           {/* Wedding Date Pill */}
           <motion.div {...textReveal(0.55)} className="cover-date-badge">
-            <span className="kh-serif" style={{ fontSize: '0.92rem', color: 'var(--gold-light)' }}>
+            <span className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--gold-light)' }}>
               {dateTime.displayDateKm}
             </span>
-            <span
-              className="en-display"
-              style={{ fontSize: '0.7rem', color: 'var(--gold-champagne)', letterSpacing: '0.18em' }}
-            >
-              {dateTime.displayDateEn}
+            <span className="kh-body" style={{ fontSize: '0.78rem', color: 'var(--gold-champagne)' }}>
+              {dateTime.displayTimeKm}
             </span>
           </motion.div>
 
@@ -162,26 +149,11 @@ export function CoverPage() {
               type="button"
               onClick={handleOpenInvitation}
               className="btn-royal-gold"
-              aria-label="Open Royal Wedding Invitation"
+              aria-label="បើកសំបុត្រអញ្ជើញ"
             >
               <MailOpen size={19} strokeWidth={2.2} />
               <span className="kh-body" style={{ fontWeight: 700, fontSize: '1rem' }}>
                 {messages.coverButtonKm}
-              </span>
-              <span
-                className="en-sans"
-                style={{
-                  fontSize: '0.75rem',
-                  opacity: 0.8,
-                  borderLeft: '1px solid rgba(7,15,29,0.28)',
-                  paddingLeft: '0.6rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.25rem',
-                }}
-              >
-                <Sparkles size={13} />
-                Open
               </span>
             </button>
           </motion.div>

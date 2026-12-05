@@ -9,13 +9,10 @@
 
 @keyframes slowKenBurns {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.08) translate3d(-1%, -1%, 0);
+    transform: scale3d(1, 1, 1);
   }
   100% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale3d(1.06, 1.06, 1);
   }
 }
 
@@ -105,7 +102,10 @@
 }
 
 .animate-ken-burns {
-  animation: slowKenBurns 26s ease-in-out infinite;
+  animation: slowKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-origin: center 32%;
 }
 
 .animate-float-gentle {

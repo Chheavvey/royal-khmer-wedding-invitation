@@ -19,9 +19,9 @@ export function buildGoogleCalendarUrl(config) {
   const { couple, dateTime, venue, messages } = config;
   const start = toCalendarUtcStamp(dateTime.iso);
   const end = toCalendarUtcStamp(dateTime.endIso);
-  const title = `សិរីមង្គលអាពាហ៍ពិពាហ៍ | ${couple.groom.nameEn} & ${couple.bride.nameEn}`;
-  const details = `${messages.welcomeBodyKm}\n\n${messages.welcomeBodyEn}\n\n${dateTime.displayDateEn} (${dateTime.displayTimeEn})`;
-  const location = `${venue.nameEn}, ${venue.addressEn}`;
+  const title = `សិរីមង្គលអាពាហ៍ពិពាហ៍ | ${couple.groom.nameKm} និង ${couple.bride.nameKm}`;
+  const details = `${messages.welcomeBodyKm}\n\n${dateTime.displayDateKm} (${dateTime.displayTimeKm})`;
+  const location = `${venue.nameKm}, ${venue.addressKm}`;
 
   const params = new URLSearchParams({
     action: 'TEMPLATE',
@@ -39,11 +39,12 @@ export function downloadWeddingIcs(config) {
   const start = toCalendarUtcStamp(dateTime.iso);
   const end = toCalendarUtcStamp(dateTime.endIso);
   const nowStamp = toCalendarUtcStamp(new Date().toISOString());
-  const uid = `wedding-${meta.hashtag.replace(/[^a-zA-Z0-9]/g, '')}@royal-khmer-invitation`;
+  const cleanId = meta.hashtag.replace(/[^a-zA-Z0-9]/g, '') || '2027';
+  const uid = `wedding-${cleanId}@royal-khmer-invitation`;
 
-  const title = `Royal Khmer Wedding: ${couple.groom.nameEn} & ${couple.bride.nameEn}`;
-  const description = `${couple.groom.nameKm} & ${couple.bride.nameKm}\n${messages.welcomeBodyEn}\nDirections: ${venue.googleMapsDirectionsUrl}`;
-  const location = `${venue.nameEn}, ${venue.addressEn}`;
+  const title = `សិរីមង្គលអាពាហ៍ពិពាហ៍ | ${couple.groom.nameKm} និង ${couple.bride.nameKm}`;
+  const description = `${couple.groom.nameKm} និង ${couple.bride.nameKm}\n${messages.welcomeBodyKm}\nផែនទី: ${venue.googleMapsDirectionsUrl}`;
+  const location = `${venue.nameKm}, ${venue.addressKm}`;
 
   const icsLines = [
     'BEGIN:VCALENDAR',

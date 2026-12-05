@@ -51,11 +51,11 @@ a {
 .silk-texture {
   background-image:
     radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(18, 33, 60, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(168, 197, 53, 0.09) 0%, transparent 48%),
     repeating-linear-gradient(
       45deg,
-      rgba(212, 175, 55, 0.015) 0px,
-      rgba(212, 175, 55, 0.015) 1px,
+      rgba(168, 197, 53, 0.02) 0px,
+      rgba(168, 197, 53, 0.02) 1px,
       transparent 1px,
       transparent 12px
     );
@@ -63,9 +63,9 @@ a {
 
 .navy-royal-surface {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
-    radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
-    linear-gradient(180deg, var(--navy-obsidian) 0%, var(--navy-deep) 55%, var(--navy-royal) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(168, 197, 53, 0.16) 0%, transparent 58%),
+    radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, #212a0a 0%, #2e3b0f 52%, #3a4a13 100%);
   color: var(--ivory);
 }
 
@@ -107,6 +107,16 @@ a {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: goldShimmerFlow 6s linear infinite;
+}
+
+.champagne-shimmer-text {
+  background: var(--champagne-shimmer);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.48));
+  animation: goldShimmerFlow 4.8s linear infinite;
 }
 
 /* Container & Section Rhythm */

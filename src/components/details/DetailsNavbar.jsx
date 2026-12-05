@@ -6,11 +6,11 @@ import { weddingConfig } from '../../config/weddingConfig';
 import './DetailsNavbar.css';
 
 const navLinks = [
-  { href: '#couple', label: 'Couple', labelKm: 'គូស្វាមីភរិយា' },
-  { href: '#schedule', label: 'Schedule', labelKm: 'កម្មវិធីពិធី' },
-  { href: '#venue', label: 'Venue', labelKm: 'ទីតាំងប្រារព្ធពិធី' },
-  { href: '#gallery', label: 'Gallery', labelKm: 'កម្រងរូបភាព' },
-  { href: '#rsvp', label: 'RSVP', labelKm: 'បញ្ជាក់ការចូលរួម' },
+  { href: '#couple', labelKm: 'គូស្វាមីភរិយា' },
+  { href: '#schedule', labelKm: 'កម្មវិធីពិធី' },
+  { href: '#venue', labelKm: 'ទីតាំង' },
+  { href: '#gallery', labelKm: 'រូបភាព' },
+  { href: '#rsvp', labelKm: 'បញ្ជាក់ការចូលរួម' },
 ];
 
 export function DetailsNavbar() {
@@ -19,29 +19,29 @@ export function DetailsNavbar() {
 
   return (
     <header className="details-navbar">
-      <nav aria-label="Wedding sections" className="details-navbar__inner">
-        <a href="#welcome" className="en-display gold-gradient-text details-navbar__brand">
-          {meta.monogram}
+      <nav aria-label="ម៉ឺនុយធៀបការ" className="details-navbar__inner">
+        <a href="#welcome" className="kh-serif gold-gradient-text details-navbar__brand">
+          {meta.monogramKm}
         </a>
 
         <div className="details-navbar__links">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="details-navbar__link">
-              {link.label}
+            <a key={link.href} href={link.href} className="kh-body details-navbar__link">
+              {link.labelKm}
             </a>
           ))}
         </div>
 
         <div className="details-navbar__actions">
-          <Link to="/" aria-label="Return to cover page" className="details-navbar__cover-btn">
+          <Link to="/" aria-label="ត្រឡប់ទៅទំព័រមុខ" className="kh-body details-navbar__cover-btn">
             <MailOpen size={13} />
-            <span>Cover</span>
+            <span>ទំព័រមុខ</span>
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? 'បិទម៉ឺនុយ' : 'បើកម៉ឺនុយ'}
             aria-expanded={mobileOpen}
             className="details-navbar__menu-btn"
           >
@@ -66,11 +66,8 @@ export function DetailsNavbar() {
                 onClick={() => setMobileOpen(false)}
                 className="details-navbar__drawer-link"
               >
-                <span className="kh-serif" style={{ fontSize: '0.94rem' }}>
+                <span className="kh-serif" style={{ fontSize: '0.96rem' }}>
                   {link.labelKm}
-                </span>
-                <span className="en-display" style={{ fontSize: '0.72rem', color: 'var(--gold-champagne)' }}>
-                  {link.label}
                 </span>
               </a>
             ))}

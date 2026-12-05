@@ -9,10 +9,10 @@ export function CountdownSection() {
   const { days, hours, minutes, seconds, isCompleted } = useCountdown(dateTime.iso);
 
   const units = [
-    { value: days, labelKm: 'ថ្ងៃ', labelEn: 'Days' },
-    { value: hours, labelKm: 'ម៉ោង', labelEn: 'Hours' },
-    { value: minutes, labelKm: 'នាទី', labelEn: 'Minutes' },
-    { value: seconds, labelKm: 'វិនាទី', labelEn: 'Seconds' },
+    { value: days, labelKm: 'ថ្ងៃ' },
+    { value: hours, labelKm: 'ម៉ោង' },
+    { value: minutes, labelKm: 'នាទី' },
+    { value: seconds, labelKm: 'វិនាទី' },
   ];
 
   return (
@@ -28,9 +28,13 @@ export function CountdownSection() {
       <div className="section-inner" style={{ maxWidth: '920px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">Counting Down to Forever</span>
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              ពេលវេលាដ៏វិសេសវិសាល
+            </span>
             <h2>រាប់ថយក្រោយឆ្ពោះទៅកាន់ថ្ងៃមង្គល</h2>
-            <p className="en-subtitle">Every heartbeat brings us closer to our sacred day</p>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--ink-muted)' }}>
+              គ្រប់វិនាទីកាន់តែខិតជិតថ្ងៃសិរីមង្គលរបស់យើងខ្ញុំទាំងពីរ
+            </p>
             <KhmerDivider maxWidth={260} />
           </div>
         </SectionReveal>
@@ -51,17 +55,16 @@ export function CountdownSection() {
               <p className="kh-display" style={{ fontSize: '1.4rem' }}>
                 ថ្ងៃមង្គលការបានមកដល់ហើយ!
               </p>
-              <p className="en-serif" style={{ fontSize: '1.25rem', marginTop: '0.35rem' }}>
-                Today We Celebrate Forever Together
+              <p className="kh-serif" style={{ fontSize: '1.05rem', marginTop: '0.45rem' }}>
+                សូមស្វាគមន៍ភ្ញៀវកិត្តិយសទាំងអស់មកកាន់ថ្ងៃមង្គលរបស់យើងខ្ញុំ
               </p>
             </div>
           </SectionReveal>
         ) : (
           <div className="countdown-grid">
             {units.map((unit, idx) => (
-              <SectionReveal key={unit.labelEn} delay={idx * 0.08} style={{ height: '100%' }}>
+              <SectionReveal key={unit.labelKm} delay={idx * 0.08} style={{ height: '100%' }}>
                 <div className="countdown-card">
-                  {/* Top gold gleam */}
                   <div
                     aria-hidden="true"
                     style={{
@@ -77,7 +80,6 @@ export function CountdownSection() {
                     {String(unit.value).padStart(2, '0')}
                   </div>
                   <div className="kh-serif countdown-card__label-km">{unit.labelKm}</div>
-                  <div className="en-display countdown-card__label-en">{unit.labelEn}</div>
                 </div>
               </SectionReveal>
             ))}

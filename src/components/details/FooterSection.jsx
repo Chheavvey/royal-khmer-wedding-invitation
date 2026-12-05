@@ -20,7 +20,7 @@ export function FooterSection() {
     <footer
       style={{
         position: 'relative',
-        background: 'linear-gradient(180deg, #070F1D 0%, #040913 100%)',
+        background: 'linear-gradient(180deg, #28330C 0%, #192007 100%)',
         color: 'var(--ivory)',
         padding: 'clamp(3.2rem, 6vw, 4.75rem) 1.25rem clamp(5rem, 7vw, 4rem)',
         textAlign: 'center',
@@ -28,26 +28,26 @@ export function FooterSection() {
       }}
     >
       <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-        <p className="en-display" style={{ fontSize: '0.75rem', color: 'var(--gold-champagne)' }}>
-          Forever Begins
+        <p className="kh-serif" style={{ fontSize: '0.86rem', color: 'var(--gold-champagne)' }}>
+          សិរីមង្គលជារៀងរហូត
         </p>
 
         <h2
-          className="kh-display gold-gradient-text"
+          className="kh-display champagne-shimmer-text"
           style={{
             fontSize: 'clamp(1.28rem, 3.6vw, 1.95rem)',
             marginTop: '0.35rem',
+            color: '#FFFFFF',
+            textShadow: '0 2px 12px rgba(17, 12, 12, 0.45)',
           }}
         >
-          {couple.groom.nameKm} &amp; {couple.bride.nameKm}
+          {couple.groom.nameKm}{' '}
+          <span style={{ fontSize: '0.88em', WebkitTextFillColor: '#F1E3B5' }}>&amp;</span>{' '}
+          {couple.bride.nameKm}
         </h2>
 
-        <p className="en-serif" style={{ fontSize: '1.35rem', color: 'var(--ivory)', marginTop: '0.15rem' }}>
-          {couple.groom.nameEn} &amp; {couple.bride.nameEn}
-        </p>
-
-        <p style={{ fontSize: '0.88rem', color: 'var(--gold-champagne)', marginTop: '0.45rem' }}>
-          {dateTime.displayDateKm} • {dateTime.displayDateEn}
+        <p className="kh-serif" style={{ fontSize: '0.94rem', color: 'var(--gold-champagne)', marginTop: '0.45rem' }}>
+          {dateTime.displayDateKm} • {dateTime.displayTimeKm}
         </p>
 
         <KhmerDivider maxWidth={260} />
@@ -56,23 +56,22 @@ export function FooterSection() {
           className="kh-body"
           style={{
             fontSize: '0.94rem',
-            color: 'rgba(250, 246, 238, 0.82)',
+            color: 'rgba(250, 246, 238, 0.85)',
             maxWidth: '520px',
-            margin: '0 auto 0.35rem',
+            margin: '0 auto 0.45rem',
           }}
         >
           វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយស និងសុភមង្គលដ៏ធំធេងបំផុតសម្រាប់គ្រួសារយើងខ្ញុំទាំងពីរ។
         </p>
         <p
-          className="en-serif"
+          className="kh-serif"
           style={{
-            fontSize: '1.08rem',
-            fontStyle: 'italic',
-            color: 'rgba(230, 201, 122, 0.78)',
+            fontSize: '0.94rem',
+            color: 'rgba(230, 201, 122, 0.85)',
             marginBottom: '1.6rem',
           }}
         >
-          {messages.blessingQuoteEn}
+          {messages.blessingQuoteKm}
         </p>
 
         {/* Social Media Links */}
@@ -91,7 +90,7 @@ export function FooterSection() {
                   height: '44px',
                   borderRadius: '50%',
                   border: '1px solid rgba(212, 175, 55, 0.45)',
-                  background: 'rgba(18, 33, 60, 0.65)',
+                  background: 'rgba(54, 70, 17, 0.65)',
                   color: '#F5E6B8',
                   display: 'grid',
                   placeItems: 'center',
@@ -120,7 +119,7 @@ export function FooterSection() {
             style={{ color: '#F5E6B8', padding: '0.6rem 1.25rem', minHeight: '42px', fontSize: '0.84rem' }}
           >
             <MailOpen size={15} />
-            <span>Revisit Cover</span>
+            <span className="kh-body">ត្រឡប់ទៅទំព័រមុខ</span>
           </Link>
           <button
             type="button"
@@ -129,12 +128,12 @@ export function FooterSection() {
             style={{ color: '#F5E6B8', padding: '0.6rem 1.25rem', minHeight: '42px', fontSize: '0.84rem' }}
           >
             <ArrowUp size={15} />
-            <span>Back to Top</span>
+            <span className="kh-body">ឡើងទៅខាងលើ</span>
           </button>
         </div>
 
-        <p style={{ fontSize: '0.74rem', color: 'rgba(230, 201, 122, 0.55)', fontFamily: 'var(--font-en-sans)' }}>
-          {meta.hashtag} • Crafted with Royal Khmer Heritage &amp; Love
+        <p className="kh-body" style={{ fontSize: '0.78rem', color: 'rgba(230, 201, 122, 0.65)' }}>
+          {meta.hashtag} • រៀបចំដោយក្ដីស្រឡាញ់ និងការគោរពប្រពៃណីជាតិខ្មែរ
         </p>
       </div>
     </footer>

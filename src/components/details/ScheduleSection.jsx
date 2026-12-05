@@ -20,9 +20,13 @@ export function ScheduleSection() {
       <div className="section-inner" style={{ maxWidth: '900px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">Ceremony &amp; Celebration</span>
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              លំដាប់កម្មវិធីប្រពៃណី
+            </span>
             <h2>កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
-            <p className="en-subtitle">A curated sequence of sacred morning rituals and evening festivities</p>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
+              កាលវិភាគនៃពិធីប្រពៃណីពេលព្រឹក និងពិធីពិសាភោជនាហារពេលល្ងាច
+            </p>
             <KhmerDivider maxWidth={300} />
           </div>
         </SectionReveal>
@@ -53,9 +57,9 @@ export function ScheduleSection() {
                       position: 'relative',
                       padding: 'clamp(1.25rem, 3vw, 1.85rem)',
                       borderRadius: '20px',
-                      background: 'rgba(18, 33, 60, 0.72)',
-                      border: '1px solid rgba(212, 175, 55, 0.36)',
-                      boxShadow: '0 14px 36px rgba(0, 0, 0, 0.25)',
+                      background: 'rgba(54, 70, 17, 0.78)',
+                      border: '1px solid rgba(168, 197, 53, 0.45)',
+                      boxShadow: '0 14px 36px rgba(30, 38, 9, 0.25)',
                       backdropFilter: 'blur(10px)',
                     }}
                   >
@@ -69,8 +73,8 @@ export function ScheduleSection() {
                         width: '28px',
                         height: '28px',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #F5E6B8 0%, #D4AF37 100%)',
-                        color: '#070F1D',
+                        background: 'linear-gradient(135deg, #D0E47A 0%, #A8C535 100%)',
+                        color: '#1E2609',
                         display: 'grid',
                         placeItems: 'center',
                         boxShadow: '0 0 18px rgba(212, 175, 55, 0.55)',
@@ -90,6 +94,7 @@ export function ScheduleSection() {
                       }}
                     >
                       <span
+                        className="kh-serif"
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -99,14 +104,12 @@ export function ScheduleSection() {
                           background: 'rgba(212, 175, 55, 0.14)',
                           border: '1px solid rgba(212, 175, 55, 0.45)',
                           color: 'var(--gold-light)',
-                          fontSize: '0.82rem',
+                          fontSize: '0.84rem',
                           fontWeight: 600,
                         }}
                       >
                         <Clock size={14} color="#D4AF37" />
                         <span>{item.timeKm}</span>
-                        <span style={{ opacity: 0.65 }}>•</span>
-                        <span className="en-sans">{item.timeEn}</span>
                       </span>
                     </div>
 
@@ -116,41 +119,20 @@ export function ScheduleSection() {
                         fontSize: 'clamp(1.08rem, 2.4vw, 1.32rem)',
                         color: 'var(--gold-light)',
                         fontWeight: 600,
+                        marginBottom: '0.35rem',
                       }}
                     >
                       {item.titleKm}
                     </h3>
-                    <p
-                      className="en-serif"
-                      style={{
-                        fontSize: '1.15rem',
-                        color: 'var(--gold-champagne)',
-                        fontStyle: 'italic',
-                        marginBottom: '0.55rem',
-                      }}
-                    >
-                      {item.titleEn}
-                    </p>
 
                     <p
                       className="kh-body"
                       style={{
                         fontSize: '0.94rem',
-                        color: 'rgba(250, 246, 238, 0.88)',
-                        marginBottom: '0.25rem',
+                        color: 'rgba(250, 246, 238, 0.9)',
                       }}
                     >
                       {item.descriptionKm}
-                    </p>
-                    <p
-                      style={{
-                        fontSize: '0.86rem',
-                        fontFamily: 'var(--font-en-sans)',
-                        color: 'rgba(230, 201, 122, 0.72)',
-                        lineHeight: 1.55,
-                      }}
-                    >
-                      {item.descriptionEn}
                     </p>
                   </article>
                 </SectionReveal>

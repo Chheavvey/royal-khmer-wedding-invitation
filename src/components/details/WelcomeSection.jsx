@@ -1,5 +1,4 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Calendar, Sparkles } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { FloatingPetals } from '../common/FloatingPetals';
 import {
@@ -7,67 +6,64 @@ import {
   KbachCorner,
   KhmerDivider,
 } from '../common/KhmerOrnaments';
+import './WelcomeSection.css';
+
+function formatParentLine(title, name, fallbackLabel) {
+  if (name) return `${title ? `${title} ` : ''}${name}`;
+  return fallbackLabel;
+}
 
 export function WelcomeSection() {
-  const { meta, couple, dateTime, messages, images } = weddingConfig;
+  const { meta, couple, dateTime, venue, messages, images } = weddingConfig;
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 650], [0, 90]);
 
+  const groomFather = formatParentLine(
+    couple.groom.fatherTitleKm,
+    couple.groom.fatherNameKm,
+    'លោក ......'
+  );
+  const groomMother = formatParentLine(
+    couple.groom.motherTitleKm,
+    couple.groom.motherNameKm,
+    'លោកស្រី ......'
+  );
+  const brideFather = formatParentLine(
+    couple.bride.fatherTitleKm,
+    couple.bride.fatherNameKm,
+    'លោក ......'
+  );
+  const brideMother = formatParentLine(
+    couple.bride.motherTitleKm,
+    couple.bride.motherNameKm,
+    'លោកស្រី ......'
+  );
+
   return (
-    <section
-      id="welcome"
-      className="navy-royal-surface"
-      style={{
-        position: 'relative',
-        padding: 'clamp(5.5rem, 10vw, 8.5rem) clamp(1rem, 4vw, 2rem) clamp(4rem, 7vw, 6rem)',
-        overflow: 'hidden',
-      }}
-    >
-      {/* Subtle Parallax Background Photo */}
+    <section id="welcome" className="welcome-section">
+      {/* Previous Luminous Royal Khmer Pavilion Background with Subtle Parallax */}
       <motion.div
         aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: '-8% 0',
-          y: bgY,
-          zIndex: 0,
-        }}
+        className="welcome-bg-parallax"
+        style={{ y: bgY }}
       >
         <img
           src={images.coverBackground}
           alt=""
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: 0.24,
-            filter: 'saturate(1.1) brightness(0.7)',
-          }}
+          className="welcome-bg-img"
         />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, rgba(7,15,29,0.85) 0%, rgba(11,21,40,0.72) 50%, rgba(11,21,40,0.98) 100%)',
-          }}
-        />
+        <div className="welcome-bg-scrim" />
       </motion.div>
 
       <FloatingPetals count={10} includeMotes />
 
       <JasmineGarland
         side="left"
-        className="animate-float-gentle"
-        style={{
-          position: 'absolute',
-          top: '3.2rem',
-          left: 0,
-          width: 'clamp(90px, 14vw, 175px)',
-          opacity: 0.55,
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
+        className="welcome-garland welcome-garland--left animate-float-gentle"
+      />
+      <JasmineGarland
+        side="right"
+        className="welcome-garland welcome-garland--right animate-float-gentle"
       />
 
       <div className="section-inner" style={{ maxWidth: '860px' }}>
@@ -75,171 +71,78 @@ export function WelcomeSection() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: 'relative',
-            padding: 'clamp(2.2rem, 5vw, 4rem) clamp(1.25rem, 4.5vw, 3.25rem)',
-            borderRadius: '28px',
-            background: 'rgba(12, 23, 44, 0.72)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
-            border: '1.5px solid rgba(212, 175, 55, 0.52)',
-            boxShadow: '0 26px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(245, 230, 184, 0.14)',
-            textAlign: 'center',
-          }}
+          className="welcome-card"
         >
-          <div style={{ position: 'absolute', top: 10, left: 10 }}>
-            <KbachCorner position="top-left" size={62} />
+          <div className="welcome-corner welcome-corner--tl">
+            <KbachCorner position="top-left" size={60} />
           </div>
-          <div style={{ position: 'absolute', top: 10, right: 10 }}>
-            <KbachCorner position="top-right" size={62} />
+          <div className="welcome-corner welcome-corner--tr">
+            <KbachCorner position="top-right" size={60} />
           </div>
-          <div style={{ position: 'absolute', bottom: 10, left: 10 }}>
-            <KbachCorner position="bottom-left" size={62} />
+          <div className="welcome-corner welcome-corner--bl">
+            <KbachCorner position="bottom-left" size={60} />
           </div>
-          <div style={{ position: 'absolute', bottom: 10, right: 10 }}>
-            <KbachCorner position="bottom-right" size={62} />
+          <div className="welcome-corner welcome-corner--br">
+            <KbachCorner position="bottom-right" size={60} />
           </div>
 
-          <p
-            className="en-display"
-            style={{
-              fontSize: '0.76rem',
-              letterSpacing: '0.28em',
-              color: 'var(--gold-champagne)',
-              marginBottom: '0.35rem',
-            }}
-          >
-            {messages.welcomeTitleEn}
-          </p>
+          {/* Ceremony Title */}
+          <h1 className="kh-display welcome-card-title">{meta.titleKm}</h1>
 
-          <h1
-            className="kh-display"
-            style={{
-              fontSize: 'clamp(1.25rem, 3.3vw, 1.9rem)',
-              color: 'var(--gold-light)',
-              marginBottom: '0.85rem',
-            }}
-          >
+          {/* Two-Column Parents Row */}
+          <div className="welcome-parents-grid kh-serif">
+            <div>
+              <p>{groomFather}</p>
+              <p>{groomMother}</p>
+            </div>
+            <div>
+              <p>{brideFather}</p>
+              <p>{brideMother}</p>
+            </div>
+          </div>
+
+          {/* Formal Invitation Heading */}
+          <h2 className="kh-display welcome-invite-heading">
             {messages.welcomeTitleKm}
-          </h1>
+          </h2>
 
-          <div
-            className="kh-display gold-gradient-text"
-            style={{
-              fontSize: 'clamp(1.4rem, 4.2vw, 2.35rem)',
-              lineHeight: 1.95,
-            }}
-          >
-            {couple.groom.nameKm} <span style={{ fontSize: '0.85em', margin: '0 0.3rem' }}>&amp;</span>{' '}
-            {couple.bride.nameKm}
+          {/* Formal Invitation Message */}
+          <p className="kh-body welcome-formal-body">{messages.welcomeBodyKm}</p>
+
+          {/* 3-Column Couple Row */}
+          <div className="welcome-couple-row">
+            <div>
+              <p className="kh-serif welcome-couple-role">{couple.groom.roleKm}</p>
+              <p className="kh-display champagne-shimmer-text welcome-couple-name">
+                {couple.groom.nameKm}
+              </p>
+            </div>
+
+            <span className="kh-serif welcome-couple-connector">ជាគូនឹង</span>
+
+            <div>
+              <p className="kh-serif welcome-couple-role">{couple.bride.roleKm}</p>
+              <p className="kh-display champagne-shimmer-text welcome-couple-name">
+                {couple.bride.nameKm}
+              </p>
+            </div>
           </div>
 
-          <p
-            className="en-serif"
-            style={{
-              fontSize: 'clamp(1.35rem, 3.2vw, 2.1rem)',
-              fontWeight: 600,
-              color: 'var(--ivory)',
-              marginTop: '0.15rem',
-            }}
-          >
-            {couple.groom.nameEn}{' '}
-            <span style={{ color: 'var(--gold-royal)', fontStyle: 'italic' }}>&amp;</span>{' '}
-            {couple.bride.nameEn}
-          </p>
+          <KhmerDivider maxWidth={300} />
 
-          <KhmerDivider maxWidth={320} />
-
-          {/* Date Banner */}
-          <div
-            style={{
-              display: 'inline-flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '0.2rem',
-              padding: '0.75rem 1.75rem',
-              borderRadius: '16px',
-              background: 'rgba(212, 175, 55, 0.1)',
-              border: '1px solid rgba(212, 175, 55, 0.42)',
-              marginBottom: '1.5rem',
-            }}
-          >
-            <span
-              className="kh-serif"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                fontSize: 'clamp(0.96rem, 2.5vw, 1.12rem)',
-                color: 'var(--gold-light)',
-                fontWeight: 600,
-              }}
-            >
-              <Calendar size={17} color="#D4AF37" />
-              {dateTime.displayDateKm}
-            </span>
-            <span style={{ fontSize: '0.82rem', color: 'rgba(245, 230, 184, 0.78)' }}>
-              {dateTime.displayLunarKm}
-            </span>
-            <span
-              className="en-display"
-              style={{ fontSize: '0.74rem', color: 'var(--gold-champagne)', marginTop: '0.15rem' }}
-            >
-              {dateTime.displayDateEn} • {dateTime.displayTimeEn}
-            </span>
+          {/* Date, Time & Venue Summary */}
+          <div className="welcome-details-block kh-serif">
+            <p>ដែលនឹងប្រព្រឹត្តទៅតាមកាលបរិច្ឆេទ</p>
+            <p className="welcome-details-strong">{dateTime.displayDateKm}</p>
+            <p>{dateTime.displayLunarKm}</p>
+            <p className="welcome-details-strong">{dateTime.displayTimeKm}</p>
+            <p style={{ marginTop: '0.25rem' }}>ស្ថិតនៅ {venue.nameKm}</p>
+            <p>{venue.addressKm}</p>
           </div>
 
-          {/* Romantic Khmer & English Welcome Text */}
-          <p
-            className="kh-body"
-            style={{
-              maxWidth: '660px',
-              margin: '0 auto 1rem',
-              fontSize: 'clamp(0.95rem, 2.2vw, 1.05rem)',
-              color: 'rgba(250, 246, 238, 0.92)',
-              lineHeight: 2,
-            }}
-          >
-            {messages.welcomeBodyKm}
-          </p>
-
-          <p
-            className="en-serif"
-            style={{
-              maxWidth: '600px',
-              margin: '0 auto 1.4rem',
-              fontSize: 'clamp(1.05rem, 2.2vw, 1.2rem)',
-              fontStyle: 'italic',
-              color: 'rgba(230, 201, 122, 0.88)',
-            }}
-          >
-            {messages.welcomeBodyEn}
-          </p>
-
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              fontSize: '0.84rem',
-              color: 'var(--gold-champagne)',
-              paddingTop: '0.4rem',
-            }}
-          >
-            <Sparkles size={15} />
-            <span className="kh-serif">{messages.blessingQuoteKm}</span>
-            <Sparkles size={15} />
-          </div>
-
-          <p
-            className="en-display"
-            style={{
-              marginTop: '0.6rem',
-              fontSize: '0.72rem',
-              color: 'rgba(212, 175, 55, 0.72)',
-            }}
-          >
-            {meta.hashtag}
+          {/* Closing Salutation */}
+          <p className="kh-serif welcome-closing">
+            {messages.welcomeClosingKm || 'ដោយមេត្រីភាព សូមអរគុណ!'}
           </p>
         </motion.div>
       </div>

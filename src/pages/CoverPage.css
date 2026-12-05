@@ -6,7 +6,7 @@
   align-items: stretch;
   justify-content: center;
   padding: clamp(0.7rem, 2.2vw, 1.5rem);
-  background-color: #14100b;
+  background-color: #1e2609;
   overflow: hidden;
 }
 
@@ -17,6 +17,8 @@
   left: -2.5%;
   right: -2.5%;
   z-index: 0;
+  transform: translateZ(0);
+  overflow: hidden;
 }
 
 .cover-bg-image {
@@ -24,7 +26,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  filter: saturate(1.06) brightness(0.96);
 }
 
 /* Warm cinematic vignette keeping Angkor Wat and the couple's faces crisp */
@@ -35,16 +36,16 @@
   background:
     linear-gradient(
       180deg,
-      rgba(14, 11, 7, 0.5) 0%,
-      rgba(14, 11, 7, 0.04) 20%,
-      rgba(14, 11, 7, 0.04) 56%,
-      rgba(14, 11, 7, 0.66) 80%,
-      rgba(10, 8, 5, 0.9) 100%
+      rgba(36, 46, 11, 0.5) 0%,
+      rgba(36, 46, 11, 0.04) 20%,
+      rgba(36, 46, 11, 0.04) 56%,
+      rgba(45, 57, 14, 0.64) 80%,
+      rgba(30, 38, 9, 0.88) 100%
     ),
     radial-gradient(
       circle at 50% 38%,
       transparent 38%,
-      rgba(10, 8, 5, 0.35) 100%
+      rgba(30, 38, 9, 0.34) 100%
     );
 }
 
@@ -78,11 +79,11 @@
   border-radius: 28px;
   background: linear-gradient(
     180deg,
-    rgba(16, 12, 7, 0.22) 0%,
-    rgba(16, 12, 7, 0) 22%,
-    rgba(16, 12, 7, 0) 58%,
-    rgba(14, 10, 6, 0.54) 80%,
-    rgba(12, 9, 5, 0.74) 100%
+    rgba(45, 57, 14, 0.22) 0%,
+    rgba(45, 57, 14, 0) 22%,
+    rgba(45, 57, 14, 0) 58%,
+    rgba(45, 57, 14, 0.52) 80%,
+    rgba(30, 38, 9, 0.72) 100%
   );
   border: 1.5px solid rgba(212, 175, 55, 0.72);
   box-shadow:
@@ -101,12 +102,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: clamp(1rem, 2.8vh, 1.85rem);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
 }
 
 .cover-photo-window {
   flex: 1 1 auto;
-  min-height: clamp(220px, 34dvh, 340px);
+  min-height: clamp(190px, 30dvh, 300px);
   width: 100%;
   pointer-events: none;
 }
@@ -116,10 +118,9 @@
   max-width: 550px;
   padding: clamp(0.7rem, 2vw, 1.05rem) clamp(0.75rem, 2.2vw, 1.35rem);
   border-radius: 20px;
-  background: rgba(16, 12, 7, 0.4);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: linear-gradient(180deg, rgba(45, 57, 14, 0.72) 0%, rgba(28, 37, 9, 0.88) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 

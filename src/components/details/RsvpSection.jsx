@@ -42,10 +42,10 @@ export function RsvpSection() {
   const validate = () => {
     const nextErrors = {};
     if (!formData.name.trim()) {
-      nextErrors.name = 'សូមបញ្ចូលឈ្មោះរបស់លោកអ្នក / Please enter your name.';
+      nextErrors.name = 'សូមមេត្តាបញ្ចូលឈ្មោះរបស់លោកអ្នកជាមុនសិន។';
     }
     if (formData.attendance === 'attending' && (formData.guests < 1 || formData.guests > rsvp.maxGuestsPerInvite)) {
-      nextErrors.guests = `សូមជ្រើសរើសចំនួនភ្ញៀវចន្លោះ 1 ដល់ ${rsvp.maxGuestsPerInvite}`;
+      nextErrors.guests = `សូមជ្រើសរើសចំនួនភ្ញៀវចន្លោះ ១ ដល់ ${rsvp.maxGuestsPerInvite} នាក់`;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -83,7 +83,7 @@ export function RsvpSection() {
       setSubmittedRecord(payload);
     } catch {
       setErrors({
-        submit: 'មានបញ្ហាក្នុងការបញ្ជូន សូមព្យាយាមម្ដងទៀត។ / Could not submit, please try again.',
+        submit: 'មានបញ្ហាក្នុងការបញ្ជូន សូមព្យាយាមម្ដងទៀត។',
       });
     } finally {
       setIsSubmitting(false);
@@ -100,7 +100,7 @@ export function RsvpSection() {
     width: '100%',
     padding: '0.88rem 1rem',
     borderRadius: '12px',
-    background: 'rgba(7, 15, 29, 0.65)',
+    background: 'rgba(30, 38, 9, 0.65)',
     border: '1px solid rgba(212, 175, 55, 0.42)',
     color: '#FFFDF9',
     fontSize: '0.96rem',
@@ -113,12 +113,16 @@ export function RsvpSection() {
       <div className="section-inner" style={{ maxWidth: '1040px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow">Kindly Reply</span>
-            <h2>ការបញ្ជាក់ការចូលរួម (RSVP)</h2>
-            <p className="en-subtitle">Confirm your presence &amp; leave a golden blessing for the couple</p>
+            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              សូមមេត្តាឆ្លើយតប
+            </span>
+            <h2>ការបញ្ជាក់ការចូលរួម</h2>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.88)' }}>
+              សូមមេត្តាបញ្ជាក់វត្តមាន និងផ្ញើពាក្យជូនពរដ៏មានតម្លៃដល់គូស្វាមីភរិយាថ្មី
+            </p>
             <KhmerDivider maxWidth={280} />
             <p className="kh-body" style={{ fontSize: '0.9rem', color: 'var(--gold-champagne)' }}>
-              {rsvp.deadlineKm} • {rsvp.deadlineEn}
+              {rsvp.deadlineKm}
             </p>
           </div>
         </SectionReveal>
@@ -138,7 +142,7 @@ export function RsvpSection() {
                 position: 'relative',
                 padding: 'clamp(1.5rem, 4vw, 2.5rem)',
                 borderRadius: '24px',
-                background: 'rgba(18, 33, 60, 0.78)',
+                background: 'rgba(54, 70, 17, 0.78)',
                 border: '1.5px solid rgba(212, 175, 55, 0.5)',
                 boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
                 backdropFilter: 'blur(14px)',
@@ -164,7 +168,7 @@ export function RsvpSection() {
                       borderRadius: '50%',
                       margin: '0 auto 1rem',
                       background: 'linear-gradient(135deg, #F5E6B8 0%, #D4AF37 100%)',
-                      color: '#070F1D',
+                      color: '#1E2609',
                       display: 'grid',
                       placeItems: 'center',
                       boxShadow: '0 0 28px rgba(212, 175, 55, 0.45)',
@@ -175,20 +179,20 @@ export function RsvpSection() {
                   <h3 className="kh-display" style={{ fontSize: '1.3rem', color: 'var(--gold-light)' }}>
                     សូមអរគុណចំពោះការឆ្លើយតប!
                   </h3>
-                  <p className="en-serif" style={{ fontSize: '1.25rem', color: '#FFFDF9', marginTop: '0.2rem' }}>
-                    Thank You, {submittedRecord.name}
+                  <p className="kh-serif" style={{ fontSize: '1.12rem', color: '#FFFDF9', marginTop: '0.25rem' }}>
+                    សូមគោរពអរគុណ {submittedRecord.name}
                   </p>
                   <p
                     className="kh-body"
                     style={{
                       marginTop: '0.85rem',
                       fontSize: '0.94rem',
-                      color: 'rgba(250, 246, 238, 0.88)',
+                      color: 'rgba(250, 246, 238, 0.9)',
                     }}
                   >
                     {submittedRecord.attendance === 'attending'
-                      ? `យើងខ្ញុំរីករាយនឹងទទួលស្វាគមន៍លោកអ្នក (ចំនួន ${submittedRecord.guests} នាក់) ក្នុងថ្ងៃមង្គលការ! We look forward to celebrating with you.`
-                      : 'សូមអរគុណសម្រាប់ពាក្យជូនពរដ៏មានតម្លៃរបស់លោកអ្នក។ Thank you for sending your warm blessings.'}
+                      ? `យើងខ្ញុំរីករាយនឹងទទួលស្វាគមន៍លោកអ្នក (ចំនួន ${submittedRecord.guests} នាក់) ក្នុងថ្ងៃមង្គលការរបស់យើងខ្ញុំ!`
+                      : 'សូមអរគុណសម្រាប់ពាក្យជូនពរដ៏មានតម្លៃរបស់លោកអ្នក។'}
                   </p>
 
                   <button
@@ -197,7 +201,7 @@ export function RsvpSection() {
                     className="btn-royal-outline"
                     style={{ marginTop: '1.5rem', color: '#F5E6B8' }}
                   >
-                    Send Another Response
+                    <span className="kh-body">ផ្ញើការឆ្លើយតបម្ដងទៀត</span>
                   </button>
                 </motion.div>
               ) : (
@@ -205,14 +209,15 @@ export function RsvpSection() {
                   <div>
                     <label
                       htmlFor="rsvp-name"
-                      style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.9rem', color: 'var(--gold-light)' }}
+                      className="kh-serif"
+                      style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.92rem', color: 'var(--gold-light)' }}
                     >
-                      ឈ្មោះភ្ញៀវកិត្តិយស • Guest Full Name *
+                      ឈ្មោះភ្ញៀវកិត្តិយស *
                     </label>
                     <input
                       id="rsvp-name"
                       type="text"
-                      placeholder="ឧ. លោក សុខ ដារ៉ា / Mr. Sok Dara"
+                      placeholder="ឧ. លោក សុខ ដារ៉ា និងភរិយា"
                       value={formData.name}
                       onChange={(e) => {
                         setFormData({ ...formData, name: e.target.value });
@@ -221,18 +226,21 @@ export function RsvpSection() {
                       style={inputStyle}
                     />
                     {errors.name && (
-                      <p style={{ color: '#FCA5A5', fontSize: '0.8rem', marginTop: '0.35rem' }}>{errors.name}</p>
+                      <p style={{ color: '#FCA5A5', fontSize: '0.82rem', marginTop: '0.35rem' }}>{errors.name}</p>
                     )}
                   </div>
 
                   <div>
-                    <span style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.9rem', color: 'var(--gold-light)' }}>
-                      ការចូលរួម • Attendance Confirmation *
+                    <span
+                      className="kh-serif"
+                      style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.92rem', color: 'var(--gold-light)' }}
+                    >
+                      ការចូលរួម *
                     </span>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                       {[
-                        { value: 'attending', km: 'រីករាយនឹងចូលរួម', en: 'Joyfully Accepts' },
-                        { value: 'declining', km: 'មិនអាចចូលរួមបាន', en: 'Unable to Attend' },
+                        { value: 'attending', km: 'រីករាយនឹងចូលរួម' },
+                        { value: 'declining', km: 'មិនអាចចូលរួមបាន' },
                       ].map((opt) => {
                         const active = formData.attendance === opt.value;
                         return (
@@ -241,24 +249,21 @@ export function RsvpSection() {
                             type="button"
                             onClick={() => setFormData({ ...formData, attendance: opt.value })}
                             style={{
-                              padding: '0.78rem 0.65rem',
+                              padding: '0.82rem 0.65rem',
                               borderRadius: '12px',
                               border: active
-                                ? '1.5px solid #D4AF37'
+                                ? '1.5px solid #A8C535'
                                 : '1px solid rgba(212, 175, 55, 0.28)',
                               background: active
-                                ? 'rgba(212, 175, 55, 0.2)'
-                                : 'rgba(7, 15, 29, 0.45)',
-                              color: active ? '#F5E6B8' : 'rgba(250, 246, 238, 0.72)',
+                                ? 'rgba(168, 197, 53, 0.24)'
+                                : 'rgba(30, 38, 9, 0.45)',
+                              color: active ? '#F5E6B8' : 'rgba(250, 246, 238, 0.78)',
                               textAlign: 'center',
                               transition: 'all 0.22s ease',
                             }}
                           >
-                            <div className="kh-body" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
+                            <div className="kh-body" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
                               {opt.km}
-                            </div>
-                            <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-en-sans)', opacity: 0.85 }}>
-                              {opt.en}
                             </div>
                           </button>
                         );
@@ -270,10 +275,11 @@ export function RsvpSection() {
                     <div>
                       <label
                         htmlFor="rsvp-guests"
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.45rem', fontSize: '0.9rem', color: 'var(--gold-light)' }}
+                        className="kh-serif"
+                        style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.45rem', fontSize: '0.92rem', color: 'var(--gold-light)' }}
                       >
                         <Users size={15} color="#D4AF37" />
-                        <span>ចំនួនភ្ញៀវចូលរួម • Number of Guests</span>
+                        <span>ចំនួនភ្ញៀវចូលរួម</span>
                       </label>
                       <select
                         id="rsvp-guests"
@@ -282,13 +288,13 @@ export function RsvpSection() {
                         style={{ ...inputStyle, cursor: 'pointer' }}
                       >
                         {Array.from({ length: rsvp.maxGuestsPerInvite }, (_, i) => i + 1).map((num) => (
-                          <option key={num} value={num} style={{ background: '#0B1528', color: '#FAF6EE' }}>
-                            {num} {num === 1 ? 'នាក់ (Guest)' : 'នាក់ (Guests)'}
+                          <option key={num} value={num} style={{ background: '#2D390E', color: '#F7FAEE' }}>
+                            {num} នាក់
                           </option>
                         ))}
                       </select>
                       {errors.guests && (
-                        <p style={{ color: '#FCA5A5', fontSize: '0.8rem', marginTop: '0.35rem' }}>{errors.guests}</p>
+                        <p style={{ color: '#FCA5A5', fontSize: '0.82rem', marginTop: '0.35rem' }}>{errors.guests}</p>
                       )}
                     </div>
                   )}
@@ -296,9 +302,10 @@ export function RsvpSection() {
                   <div>
                     <label
                       htmlFor="rsvp-message"
-                      style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.9rem', color: 'var(--gold-light)' }}
+                      className="kh-serif"
+                      style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.92rem', color: 'var(--gold-light)' }}
                     >
-                      ពាក្យជូនពរ • Blessings &amp; Wishes
+                      ពាក្យជូនពរ
                     </label>
                     <textarea
                       id="rsvp-message"
@@ -329,7 +336,7 @@ export function RsvpSection() {
                       <>
                         <Send size={17} />
                         <span className="kh-body" style={{ fontWeight: 700 }}>
-                          បញ្ជាក់ការចូលរួម • Confirm RSVP
+                          បញ្ជាក់ការចូលរួម
                         </span>
                       </>
                     )}
@@ -345,7 +352,7 @@ export function RsvpSection() {
               style={{
                 padding: 'clamp(1.4rem, 3.5vw, 2rem)',
                 borderRadius: '24px',
-                background: 'rgba(11, 21, 40, 0.68)',
+                background: 'rgba(45, 57, 14, 0.68)',
                 border: '1px solid rgba(212, 175, 55, 0.35)',
               }}
             >
@@ -363,21 +370,22 @@ export function RsvpSection() {
                   <h3 className="kh-serif" style={{ fontSize: '1.1rem', color: 'var(--gold-light)', fontWeight: 600 }}>
                     សារជូនពរពីភ្ញៀវកិត្តិយស
                   </h3>
-                  <p className="en-serif" style={{ fontSize: '0.98rem', color: 'rgba(230,201,122,0.78)' }}>
-                    Golden Wishes Guestbook
+                  <p className="kh-body" style={{ fontSize: '0.84rem', color: 'rgba(230,201,122,0.82)' }}>
+                    កម្រងពាក្យជូនពរមង្គលការ
                   </p>
                 </div>
                 <span
+                  className="kh-body"
                   style={{
                     padding: '0.25rem 0.75rem',
                     borderRadius: '999px',
                     background: 'rgba(212, 175, 55, 0.14)',
                     border: '1px solid rgba(212, 175, 55, 0.38)',
-                    fontSize: '0.76rem',
+                    fontSize: '0.78rem',
                     color: 'var(--gold-light)',
                   }}
                 >
-                  {wishes.length} Wishes
+                  {wishes.length} សារជូនពរ
                 </span>
               </div>
 
@@ -397,7 +405,7 @@ export function RsvpSection() {
                     style={{
                       padding: '1rem 1.1rem',
                       borderRadius: '16px',
-                      background: 'rgba(18, 33, 60, 0.65)',
+                      background: 'rgba(54, 70, 17, 0.65)',
                       border: '1px solid rgba(212, 175, 55, 0.22)',
                     }}
                   >
@@ -410,27 +418,28 @@ export function RsvpSection() {
                         marginBottom: '0.35rem',
                       }}
                     >
-                      <span style={{ fontWeight: 600, color: 'var(--gold-light)', fontSize: '0.92rem' }}>
+                      <span className="kh-serif" style={{ fontWeight: 600, color: 'var(--gold-light)', fontSize: '0.92rem' }}>
                         {wish.name}
                       </span>
                       <span
+                        className="kh-body"
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.25rem',
-                          fontSize: '0.72rem',
-                          color: wish.attendance === 'attending' ? '#A7F3D0' : 'rgba(245, 230, 184, 0.65)',
+                          fontSize: '0.74rem',
+                          color: wish.attendance === 'attending' ? '#A7F3D0' : 'rgba(245, 230, 184, 0.7)',
                         }}
                       >
                         <Heart size={12} fill="currentColor" />
                         {wish.attendance === 'attending'
-                          ? `Attending (${wish.guests})`
-                          : 'Warm Wishes'}
+                          ? `ចូលរួម (${wish.guests} នាក់)`
+                          : 'ផ្ញើពាក្យជូនពរ'}
                       </span>
                     </div>
                     {wish.message && (
-                      <p className="kh-body" style={{ fontSize: '0.88rem', color: 'rgba(250, 246, 238, 0.86)' }}>
-                        “{wish.message}”
+                      <p className="kh-body" style={{ fontSize: '0.88rem', color: 'rgba(250, 246, 238, 0.88)' }}>
+                        «{wish.message}»
                       </p>
                     )}
                   </div>

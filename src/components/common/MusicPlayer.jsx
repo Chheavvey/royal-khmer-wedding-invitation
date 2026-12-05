@@ -8,20 +8,20 @@ import './MusicPlayer.css';
  */
 export function MusicPlayer() {
   const { isPlaying, toggleMusic } = useMusic();
-  const { trackTitleKm, trackTitleEn } = weddingConfig.music;
+  const { trackTitleKm } = weddingConfig.music;
 
   return (
     <div className="music-player-wrap">
       <button
         type="button"
         onClick={toggleMusic}
-        aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
-        title={isPlaying ? 'Pause music' : 'Play music'}
+        aria-label={isPlaying ? 'ផ្អាកភ្លេងមង្គលការ' : 'ចាក់ភ្លេងមង្គលការ'}
+        title={isPlaying ? 'ផ្អាកភ្លេង' : 'ចាក់ភ្លេង'}
         className="music-player-btn"
         style={{
           boxShadow: isPlaying
-            ? '0 10px 30px rgba(7, 15, 29, 0.45), 0 0 20px rgba(212, 175, 55, 0.3)'
-            : '0 10px 28px rgba(7, 15, 29, 0.38)',
+            ? '0 10px 30px rgba(30, 38, 9, 0.45), 0 0 20px rgba(168, 197, 53, 0.42)'
+            : '0 10px 28px rgba(30, 38, 9, 0.38)',
         }}
       >
         {/* Rotating Disc / Play Icon */}
@@ -31,7 +31,7 @@ export function MusicPlayer() {
             height: '34px',
             borderRadius: '50%',
             background: 'linear-gradient(135deg, #F5E6B8 0%, #D4AF37 55%, #9C761F 100%)',
-            color: '#070F1D',
+            color: '#1E2609',
             display: 'grid',
             placeItems: 'center',
             flexShrink: 0,
@@ -57,17 +57,17 @@ export function MusicPlayer() {
             {trackTitleKm}
           </span>
           <span
+            className="kh-body"
             style={{
               fontSize: '0.64rem',
               color: 'rgba(230, 201, 122, 0.78)',
-              fontFamily: 'var(--font-en-sans)',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               maxWidth: '100%',
             }}
           >
-            {isPlaying ? trackTitleEn : 'Tap for Music'}
+            {isPlaying ? 'កំពុងចាក់ភ្លេង...' : 'ចុចដើម្បីស្ដាប់ភ្លេង'}
           </span>
         </span>
 

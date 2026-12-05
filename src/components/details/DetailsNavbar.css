@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   z-index: 80;
-  background: rgba(7, 15, 29, 0.86);
+  background: rgba(40, 51, 12, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(212, 175, 55, 0.35);
@@ -35,11 +35,10 @@
 }
 
 .details-navbar__link {
-  font-family: var(--font-en-display);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(245, 230, 184, 0.88);
+  font-family: var(--font-kh-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(245, 230, 184, 0.9);
   white-space: nowrap;
   padding: 0.35rem 0.45rem;
   transition: color 0.2s ease;
@@ -80,7 +79,7 @@
   height: 38px;
   border-radius: 50%;
   border: 1px solid rgba(212, 175, 55, 0.5);
-  background: rgba(18, 33, 60, 0.85);
+  background: rgba(65, 82, 22, 0.88);
   color: #f5e6b8;
 }
 
@@ -89,7 +88,7 @@
   flex-direction: column;
   padding: 0.65rem 1.15rem 1rem;
   border-top: 1px solid rgba(212, 175, 55, 0.25);
-  background: rgba(7, 15, 29, 0.96);
+  background: rgba(40, 51, 12, 0.96);
   gap: 0.25rem;
 }
 
