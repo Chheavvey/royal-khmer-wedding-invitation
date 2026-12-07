@@ -317,7 +317,21 @@ export const weddingConfig = {
     ],
   },
 
-  // 10. Social & Contact Links (Footer)
+  // 10. Digital Wedding Gift (KHQR / ABA Bank)
+  // Place your real KHQR image in public/images/aba-qr.jpg and update KHR/USD account numbers below.
+  weddingGift: {
+    titleKm: 'ចំណងដៃ',
+    subtitleKm: 'ភ្ញៀវកិត្តិយសអាចផ្ញើចំណងដៃតាមរយៈ QR ខាងក្រោម',
+    bankName: 'ABA Bank',
+    accountName: 'PANN CHHEAV VEY & RA KANHNA',
+    khrAccount: '017 498 190',
+    usdAccount: '012 384 126',
+    qrImage: '/images/aba-qr-only.png',
+    downloadQrImage: '/images/aba-qr.jpg',
+    monogram: 'C&K',
+  },
+
+  // 11. Social & Contact Links (Footer)
   socialLinks: [
     { label: 'ហ្វេសប៊ុក', href: 'https://facebook.com', icon: 'facebook' },
     { label: 'អ៊ីនស្តាក្រាម', href: 'https://instagram.com', icon: 'instagram' },

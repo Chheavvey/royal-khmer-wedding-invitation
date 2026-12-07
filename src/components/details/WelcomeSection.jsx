@@ -173,14 +173,14 @@ export function WelcomeSection() {
             <p>ដែលនឹងប្រព្រឹត្តទៅនៅ</p>
             <p className="welcome-details-strong">{dateTime.displayDateKm}</p>
             <p>{dateTime.displayLunarKm}</p>
-            <p className="welcome-details-strong">{dateTime.displayTimeKm}</p>
+            {/* <p className="welcome-details-strong">{dateTime.displayTimeKm}</p> */}
             <p style={{ marginTop: '0.25rem' }}>ស្ថិតនៅ {venue.nameKm}</p>
             <p>{venue.addressKm}</p>
           </div>
 
           {/* Closing Salutation */}
           <p className="kh-serif welcome-closing">
-            {messages.welcomeClosingKm || 'ដោយមេត្រីភាព សូមអរគុណ!'}
+            {/* {messages.welcomeClosingKm || 'ដោយមេត្រីភាព សូមអរគុណ!'} */}
           </p>
         </motion.div>
       </div>

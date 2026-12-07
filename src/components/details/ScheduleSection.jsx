@@ -114,7 +114,7 @@ export function ScheduleSection() {
                     </div>
 
                     <h3
-                      className="kh-serif"
+                      className="kh-body"
                       style={{
                         fontSize: 'clamp(1.08rem, 2.4vw, 1.32rem)',
                         color: 'var(--gold-light)',
