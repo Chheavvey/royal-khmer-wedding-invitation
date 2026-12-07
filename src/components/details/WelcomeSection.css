@@ -122,10 +122,20 @@
 }
 
 .welcome-parent-name {
-  font-size: clamp(0.74rem, 2.15vw, 1.04rem);
   color: rgba(247, 250, 238, 0.94);
   line-height: 1.95;
   white-space: nowrap;
+}
+
+.welcome-parent-title {
+  font-size: clamp(0.82rem, 2.25vw, 1.06rem);
+  font-weight: 500;
+  color: rgba(245, 230, 184, 0.92);
+}
+
+.welcome-parent-given {
+  font-size: clamp(0.74rem, 2.15vw, 1.04rem);
+  color: rgba(247, 250, 238, 0.96);
 }
 
 .welcome-invite-heading {

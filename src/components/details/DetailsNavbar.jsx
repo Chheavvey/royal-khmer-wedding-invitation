@@ -16,9 +16,9 @@ const navLinks = [
 
 export function DetailsNavbar() {
   const { meta } = weddingConfig;
-  const { guestCode } = useGuest();
+  const { guestSlug } = useGuest();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const coverHref = guestCode ? `/?guest=${encodeURIComponent(guestCode)}` : '/';
+  const coverHref = guestSlug ? `/?guest=${guestSlug}` : '/';
 
   return (
     <header className="details-navbar">

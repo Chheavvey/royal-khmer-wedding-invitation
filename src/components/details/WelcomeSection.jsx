@@ -9,9 +9,33 @@ import {
 } from '../common/KhmerOrnaments';
 import './WelcomeSection.css';
 
-function formatParentLine(title, name, fallbackLabel) {
-  if (name) return `${title ? `${title} ` : ''}${name}`;
-  return fallbackLabel;
+const KHMER_HONORIFIC_REGEX =
+  /^(សម្តេច|ឯកឧត្តម|លោកជំទាវ|អ្នកឧកញ៉ា|លោកឧកញ៉ា|ឧកញ៉ា|លោកស្រី|លោក)\s+(.+)$/;
+
+function parseParentParts(title, name, fallbackTitle) {
+  if (title && name) {
+    return { honorific: title.trim(), givenName: name.trim() };
+  }
+  const raw = (name || '').trim();
+  if (!raw) {
+    return { honorific: fallbackTitle, givenName: '......' };
+  }
+  const match = raw.match(KHMER_HONORIFIC_REGEX);
+  if (match) {
+    return { honorific: match[1], givenName: match[2].trim() };
+  }
+  return { honorific: '', givenName: raw };
+}
+
+function ParentNameLine({ parts }) {
+  return (
+    <p className="welcome-parent-name">
+      {parts.honorific && (
+        <span className="kh-serif welcome-parent-title">{parts.honorific} </span>
+      )}
+      <span className="kh-display welcome-parent-given">{parts.givenName}</span>
+    </p>
+  );
 }
 
 export function WelcomeSection() {
@@ -20,25 +44,25 @@ export function WelcomeSection() {
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 650], [0, 90]);
 
-  const groomFather = formatParentLine(
+  const groomFather = parseParentParts(
     couple.groom.fatherTitleKm,
     couple.groom.fatherNameKm,
-    'លោក ......'
+    'លោក'
   );
-  const groomMother = formatParentLine(
+  const groomMother = parseParentParts(
     couple.groom.motherTitleKm,
     couple.groom.motherNameKm,
-    'លោកស្រី ......'
+    'លោកស្រី'
   );
-  const brideFather = formatParentLine(
+  const brideFather = parseParentParts(
     couple.bride.fatherTitleKm,
     couple.bride.fatherNameKm,
-    'លោក ......'
+    'លោក'
   );
-  const brideMother = formatParentLine(
+  const brideMother = parseParentParts(
     couple.bride.motherTitleKm,
     couple.bride.motherNameKm,
-    'លោកស្រី ......'
+    'លោកស្រី'
   );
 
   return (
@@ -94,12 +118,12 @@ export function WelcomeSection() {
           {/* Two-Column Parents Row */}
           <div className="welcome-parents-grid">
             <div className="welcome-parents-col">
-              <p className="kh-display welcome-parent-name">{groomFather}</p>
-              <p className="kh-display welcome-parent-name">{groomMother}</p>
+              <ParentNameLine parts={groomFather} />
+              <ParentNameLine parts={groomMother} />
             </div>
             <div className="welcome-parents-col">
-              <p className="kh-display welcome-parent-name">{brideFather}</p>
-              <p className="kh-display welcome-parent-name">{brideMother}</p>
+              <ParentNameLine parts={brideFather} />
+              <ParentNameLine parts={brideMother} />
             </div>
           </div>
 
@@ -145,8 +169,8 @@ export function WelcomeSection() {
           <KhmerDivider maxWidth={300} />
 
           {/* Date, Time & Venue Summary */}
-          <div className="welcome-details-block kh-serif">
-            <p>ដែលនឹងប្រព្រឹត្តទៅតាមកាលបរិច្ឆេទ</p>
+          <div className="welcome-details-block kh-body ">
+            <p>ដែលនឹងប្រព្រឹត្តទៅនៅ</p>
             <p className="welcome-details-strong">{dateTime.displayDateKm}</p>
             <p>{dateTime.displayLunarKm}</p>
             <p className="welcome-details-strong">{dateTime.displayTimeKm}</p>

@@ -23,6 +23,7 @@ import {
   updateAdminGuest,
   updateGuestInvitationStatus,
 } from '../../services/apiClient';
+import { buildGuestInvitationPath } from '../../utils/qrUtils';
 import { exportGuestsToCsv, exportGuestsToExcel } from '../../utils/spreadsheetUtils';
 import { GuestFormModal } from '../../components/admin/GuestFormModal';
 import { GuestImportModal } from '../../components/admin/GuestImportModal';
@@ -419,7 +420,7 @@ export function GuestsPage() {
                           <QrCode size={16} />
                         </button>
                         <a
-                          href={`/?guest=${encodeURIComponent(g.guestCode)}`}
+                          href={buildGuestInvitationPath(g)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="cms-icon-btn"

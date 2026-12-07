@@ -120,13 +120,38 @@ export function extractGuestCodeFromQrInput(rawInput = '') {
         ? new URL(trimmed)
         : new URL(trimmed, 'http://localhost');
       const param = url.searchParams.get('guest');
-      if (param) return param.trim().toUpperCase();
+      if (param) return param.trim();
     }
   } catch {
     const match = trimmed.match(/[?&]guest=([^&#\s]+)/i);
-    if (match?.[1]) return decodeURIComponent(match[1]).trim().toUpperCase();
+    if (match?.[1]) return decodeURIComponent(match[1]).trim();
   }
-  return trimmed.toUpperCase();
+  try {
+    return decodeURIComponent(trimmed).trim();
+  } catch {
+    return trimmed;
+  }
+}
+
+async function findGuestRowByIdentifier(txOrQuery, rawInput) {
+  const identifier = extractGuestCodeFromQrInput(rawInput);
+  if (!identifier) return null;
+
+  const hyphenNormalized = identifier.replace(/\s+/g, '-');
+  const spaceNormalized = identifier.replace(/-+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  const res = await txOrQuery(
+    `${GUEST_SELECT_SQL}
+     WHERE UPPER(g.guest_code) = UPPER($1)
+        OR LOWER(TRIM(g.full_name)) = LOWER($1)
+        OR LOWER(TRIM(g.full_name)) = LOWER($2)
+        OR LOWER(REGEXP_REPLACE(TRIM(g.full_name), '\\s+', '-', 'g')) = LOWER($3)
+     ORDER BY CASE WHEN UPPER(g.guest_code) = UPPER($1) THEN 0 ELSE 1 END, g.id ASC
+     LIMIT 1`,
+    [identifier, spaceNormalized, hyphenNormalized]
+  );
+
+  return res.rows[0] || null;
 }
 
 // ============================================================================
@@ -175,21 +200,17 @@ app.get('/api/auth/me', requireAdminAuth, async (_req, res) => {
 
 app.get('/api/public/guests/:code', async (req, res, next) => {
   try {
-    const code = extractGuestCodeFromQrInput(req.params.code);
-    if (!code) {
-      return res.status(400).json({ error: 'លេខកូដភ្ញៀវមិនត្រឹមត្រូវ។' });
+    const identifier = extractGuestCodeFromQrInput(req.params.code);
+    if (!identifier) {
+      return res.status(400).json({ error: 'លេខកូដ ឬឈ្មោះភ្ញៀវមិនត្រឹមត្រូវ។' });
     }
 
-    const guestRes = await query(
-      `${GUEST_SELECT_SQL} WHERE UPPER(g.guest_code) = $1 LIMIT 1`,
-      [code]
-    );
-
-    if (!guestRes.rows[0]) {
+    const row = await findGuestRowByIdentifier(query, identifier);
+    if (!row) {
       return res.status(404).json({ error: 'រកមិនឃើញព័ត៌មានភ្ញៀវកិត្តិយសនេះទេ។' });
     }
 
-    const guest = mapGuestRow(guestRes.rows[0]);
+    const guest = mapGuestRow(row);
     const rsvpRes = await query(
       `SELECT id, respondent_name, attendance, attendees_count, message, submitted_at
        FROM rsvp_responses
@@ -263,12 +284,9 @@ app.post('/api/public/rsvp', async (req, res, next) => {
       let guestId = null;
 
       if (cleaned.guestCode) {
-        const gRes = await txQuery(
-          'SELECT id FROM guests WHERE UPPER(guest_code) = $1 LIMIT 1',
-          [cleaned.guestCode]
-        );
-        if (gRes.rows[0]) {
-          guestId = gRes.rows[0].id;
+        const matchedRow = await findGuestRowByIdentifier(txQuery, cleaned.guestCode);
+        if (matchedRow) {
+          guestId = matchedRow.id;
           await txQuery(
             `UPDATE guests
              SET attendance_status = $1,
@@ -1002,23 +1020,19 @@ app.get('/api/admin/checkins/lookup', requireAdminAuth, async (req, res, next) =
       return res.json({ exactGuest: null, matches: [] });
     }
 
-    const extractedCode = extractGuestCodeFromQrInput(raw);
-    const exactRes = await query(
-      `${GUEST_SELECT_SQL} WHERE UPPER(g.guest_code) = $1 LIMIT 1`,
-      [extractedCode]
-    );
-
-    if (exactRes.rows[0]) {
-      const exactGuest = mapGuestRow(exactRes.rows[0]);
+    const exactRow = await findGuestRowByIdentifier(query, raw);
+    if (exactRow) {
+      const exactGuest = mapGuestRow(exactRow);
       return res.json({ exactGuest, matches: [exactGuest] });
     }
 
+    const searchNormalized = raw.replace(/-+/g, ' ').trim();
     const searchRes = await query(
       `${GUEST_SELECT_SQL}
        WHERE g.full_name ILIKE $1 OR g.phone ILIKE $1 OR g.guest_code ILIKE $1
        ORDER BY g.full_name ASC
        LIMIT 12`,
-      [`%${raw}%`]
+      [`%${searchNormalized}%`]
     );
 
     return res.json({
@@ -1039,11 +1053,7 @@ app.post('/api/admin/checkins', requireAdminAuth, async (req, res, next) => {
       const byId = await query(`${GUEST_SELECT_SQL} WHERE g.id = $1 LIMIT 1`, [Number(guestId)]);
       targetRow = byId.rows[0];
     } else if (guestCode) {
-      const code = extractGuestCodeFromQrInput(guestCode);
-      const byCode = await query(`${GUEST_SELECT_SQL} WHERE UPPER(g.guest_code) = $1 LIMIT 1`, [
-        code,
-      ]);
-      targetRow = byCode.rows[0];
+      targetRow = await findGuestRowByIdentifier(query, guestCode);
     }
 
     if (!targetRow) {

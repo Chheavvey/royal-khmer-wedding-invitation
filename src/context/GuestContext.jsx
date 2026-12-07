@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { fetchPublicGuest } from '../services/apiClient';
+import { formatGuestUrlSlug } from '../utils/qrUtils';
 
 const GuestContext = createContext({
   guestCode: '',
+  guestSlug: '',
   guest: null,
   isLoadingGuest: false,
   refreshGuest: async () => {},
@@ -11,36 +13,35 @@ const GuestContext = createContext({
 
 export function GuestProvider({ children }) {
   const location = useLocation();
-  const [guestCode, setGuestCode] = useState(() => {
+  const [guestParam, setGuestParam] = useState(() => {
     if (typeof window === 'undefined') return '';
     const sp = new URLSearchParams(window.location.search);
-    return (sp.get('guest') || '').trim().toUpperCase();
+    return (sp.get('guest') || '').trim();
   });
   const [guest, setGuest] = useState(null);
   const [isLoadingGuest, setIsLoadingGuest] = useState(false);
 
-  // Sync guestCode whenever URL ?guest= parameter is present
+  // Sync guestParam whenever URL ?guest= parameter is present
   useEffect(() => {
     if (location.pathname.startsWith('/admin')) return;
     const sp = new URLSearchParams(location.search);
-    const paramCode = (sp.get('guest') || '').trim().toUpperCase();
-    if (paramCode) {
-      setGuestCode(paramCode);
+    const paramVal = (sp.get('guest') || '').trim();
+    if (paramVal) {
+      setGuestParam(paramVal);
     } else if (location.pathname === '/' && !location.search) {
-      // Visiting plain root "/" without ?guest clears previous guest preview
-      setGuestCode('');
+      setGuestParam('');
       setGuest(null);
     }
   }, [location.pathname, location.search]);
 
-  const loadGuest = useCallback(async (codeToLoad) => {
-    if (!codeToLoad) {
+  const loadGuest = useCallback(async (identifier) => {
+    if (!identifier) {
       setGuest(null);
       return;
     }
     setIsLoadingGuest(true);
     try {
-      const res = await fetchPublicGuest(codeToLoad);
+      const res = await fetchPublicGuest(identifier);
       setGuest(res.guest || null);
     } catch {
       setGuest(null);
@@ -50,19 +51,23 @@ export function GuestProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    loadGuest(guestCode);
-  }, [guestCode, loadGuest]);
+    loadGuest(guestParam);
+  }, [guestParam, loadGuest]);
 
-  const refreshGuest = useCallback(() => loadGuest(guestCode), [guestCode, loadGuest]);
+  const refreshGuest = useCallback(() => loadGuest(guestParam), [guestParam, loadGuest]);
+
+  const guestSlug = guest ? formatGuestUrlSlug(guest) : formatGuestUrlSlug(guestParam);
+  const guestCode = guest?.guestCode || guestParam;
 
   const value = useMemo(
     () => ({
       guestCode,
+      guestSlug,
       guest,
       isLoadingGuest,
       refreshGuest,
     }),
-    [guestCode, guest, isLoadingGuest, refreshGuest]
+    [guestCode, guestSlug, guest, isLoadingGuest, refreshGuest]
   );
 
   return <GuestContext.Provider value={value}>{children}</GuestContext.Provider>;

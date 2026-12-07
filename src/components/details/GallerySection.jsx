@@ -1,17 +1,167 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { KhmerDivider } from '../common/KhmerOrnaments';
 import { LuxuryImage } from '../common/LuxuryImage';
 import { SectionReveal } from '../common/SectionReveal';
+import './GallerySection.css';
+
+// Asymmetric Polaroid scrapbook presets (rotation angles & subtle ornaments)
+const POLAROID_LAYOUT_PRESETS = [
+  { desktopRotate: -4.5, mobileRotate: -1.8, ornament: 'bow-left' },
+  { desktopRotate: 3.2, mobileRotate: 1.6, ornament: 'tape' },
+  { desktopRotate: -2.4, mobileRotate: -1.5, ornament: 'pin' },
+  { desktopRotate: 4, mobileRotate: 1.8, ornament: 'tape' },
+  { desktopRotate: -3.2, mobileRotate: -1.6, ornament: 'bow-right' },
+  { desktopRotate: 2.8, mobileRotate: 1.5, ornament: 'pin' },
+];
+
+function GoldRibbonBow({ className = '' }) {
+  const gradId = useId();
+  return (
+    <svg
+      viewBox="0 0 64 54"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFF4CC" />
+          <stop offset="48%" stopColor="#D4AF37" />
+          <stop offset="100%" stopColor="#8F6B17" />
+        </linearGradient>
+      </defs>
+      {/* Left & Right Silk Tails */}
+      <path
+        d="M31 24 C25 34 19 42 13 49 L21 47 L28 31"
+        fill={`url(#${gradId})`}
+        stroke="#F9EBBD"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M33 24 C39 34 45 42 51 49 L43 47 L36 31"
+        fill={`url(#${gradId})`}
+        stroke="#F9EBBD"
+        strokeWidth="0.9"
+      />
+      {/* Left & Right Bow Loops */}
+      <path
+        d="M30 22 C18 8 4 12 7 24 C9 32 22 30 30 24 Z"
+        fill={`url(#${gradId})`}
+        stroke="#FFF4CC"
+        strokeWidth="1.1"
+      />
+      <path
+        d="M34 22 C46 8 60 12 57 24 C55 32 42 30 34 24 Z"
+        fill={`url(#${gradId})`}
+        stroke="#FFF4CC"
+        strokeWidth="1.1"
+      />
+      {/* Center Silk Knot */}
+      <ellipse
+        cx="32"
+        cy="23"
+        rx="5.5"
+        ry="5"
+        fill="#F5E6B8"
+        stroke="#9C761F"
+        strokeWidth="1.2"
+      />
+    </svg>
+  );
+}
+
+function KhmerFloralCorner({ className = '' }) {
+  const gradId = useId();
+  return (
+    <svg
+      viewBox="0 0 140 140"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFF2C6" />
+          <stop offset="50%" stopColor="#D4AF37" />
+          <stop offset="100%" stopColor="#9A7318" />
+        </linearGradient>
+      </defs>
+      {/* Flowing Gold Vine */}
+      <path
+        d="M14 126 C18 76 46 32 126 16"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M22 104 C40 94 52 84 62 66"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.1"
+        strokeOpacity="0.8"
+      />
+      {/* Khmer Lotus / Jasmine Petals */}
+      <path
+        d="M44 46 C34 32 36 18 48 16 C54 26 52 38 44 46 Z"
+        fill={`url(#${gradId})`}
+        fillOpacity="0.28"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.2"
+      />
+      <path
+        d="M44 46 C28 42 18 48 18 60 C30 62 40 56 44 46 Z"
+        fill={`url(#${gradId})`}
+        fillOpacity="0.24"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.2"
+      />
+      <path
+        d="M78 30 C72 18 78 8 88 10 C92 20 86 28 78 30 Z"
+        fill={`url(#${gradId})`}
+        fillOpacity="0.22"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.1"
+      />
+      <circle cx="45" cy="45" r="3.4" fill="#F5E6B8" />
+      <circle cx="96" cy="22" r="2.2" fill="#D4AF37" />
+      <circle cx="24" cy="92" r="2.2" fill="#D4AF37" />
+    </svg>
+  );
+}
+
+function GoldStar({ size = 16, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 1.5 L14.4 9.6 L22.5 12 L14.4 14.4 L12 22.5 L9.6 14.4 L1.5 12 L9.6 9.6 Z" />
+    </svg>
+  );
+}
 
 export function GallerySection() {
   const { gallery } = weddingConfig.images;
   const [activeIndex, setActiveIndex] = useState(null);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
   const touchStartX = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const isOpen = activeIndex !== null;
+
+  useEffect(() => {
+    const onResize = () => setIsMobileViewport(window.innerWidth < 640);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const goNext = useCallback(() => {
     setActiveIndex((prev) => (prev === null ? 0 : (prev + 1) % gallery.length));
@@ -60,117 +210,161 @@ export function GallerySection() {
   const activePhoto = activeIndex !== null ? gallery[activeIndex] : null;
 
   return (
-    <section id="gallery" className="section-shell navy-royal-surface">
+    <section
+      id="gallery"
+      className="section-shell navy-royal-surface gallery-polaroid-section"
+    >
       <div className="section-inner">
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+            <span
+              className="eyebrow kh-serif"
+              style={{ letterSpacing: '0.04em', textTransform: 'none' }}
+            >
               អនុស្សាវរីយ៍ដ៏ផ្អែមល្ហែម
             </span>
             <h2>កម្រងរូបភាពអនុស្សាវរីយ៍</h2>
-            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
+            <p
+              className="kh-serif"
+              style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}
+            >
               កម្រងរូបភាពនៃក្ដីស្រឡាញ់ ប្រពៃណី និងស្នាមញញឹមដ៏កក់ក្ដៅ
             </p>
             <KhmerDivider maxWidth={280} />
           </div>
         </SectionReveal>
 
-        {/* Responsive Gallery Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-            gap: 'clamp(1rem, 2.5vw, 1.5rem)',
-          }}
-        >
-          {gallery.map((item, idx) => (
-            <SectionReveal key={item.id} delay={idx * 0.06}>
-              <button
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`មើលរូបភាព ${item.titleKm}`}
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  textAlign: 'left',
-                  padding: '8px',
-                  borderRadius: '20px',
-                  background: 'linear-gradient(155deg, rgba(245,230,184,0.65) 0%, rgba(212,175,55,0.35) 100%)',
-                  boxShadow: '0 18px 40px rgba(0, 0, 0, 0.35)',
-                  transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                  const img = e.currentTarget.querySelector('img');
-                  if (img) img.style.transform = 'scale(1.07)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  const img = e.currentTarget.querySelector('img');
-                  if (img) img.style.transform = 'scale(1)';
-                }}
-              >
-                <div
-                  style={{
-                    position: 'relative',
-                    aspectRatio: '4 / 5',
-                    borderRadius: '14px',
-                    overflow: 'hidden',
-                    backgroundColor: '#28330C',
+        {/* Royal Khmer Polaroid Scrapbook Stage */}
+        <div className="gallery-scrapbook-stage">
+          {/* Flowing Luxury Gold Silk Ribbon Behind the Polaroid Collage */}
+          <svg
+            viewBox="0 0 1100 760"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+            className="gallery-bg-ribbon"
+          >
+            <defs>
+              <linearGradient id="scrapbookSilkRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#D4AF37" stopOpacity="0" />
+                <stop offset="18%" stopColor="#F5E6B8" stopOpacity="0.65" />
+                <stop offset="50%" stopColor="#D4AF37" stopOpacity="0.52" />
+                <stop offset="82%" stopColor="#F5E6B8" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M-30 135 C 210 25, 410 295, 650 165 C 835 65, 975 205, 1130 120"
+              stroke="url(#scrapbookSilkRibbon)"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M-30 144 C 215 36, 412 308, 654 176 C 838 78, 978 216, 1130 132"
+              stroke="url(#scrapbookSilkRibbon)"
+              strokeWidth="1.3"
+              strokeDasharray="6 8"
+            />
+            <path
+              d="M-20 620 C 240 500, 460 725, 740 580 C 910 492, 1020 570, 1130 510"
+              stroke="url(#scrapbookSilkRibbon)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Subtle Floral Ornaments & Twinkling Gold Stars Around Margins */}
+          <KhmerFloralCorner className="gallery-floral-accent gallery-floral-accent--tl" />
+          <KhmerFloralCorner className="gallery-floral-accent gallery-floral-accent--br" />
+
+          <GoldStar size={16} className="gallery-sparkle gallery-sparkle--1" />
+          <GoldStar size={13} className="gallery-sparkle gallery-sparkle--2" />
+          <GoldStar size={15} className="gallery-sparkle gallery-sparkle--3" />
+          <GoldStar size={12} className="gallery-sparkle gallery-sparkle--4" />
+
+          {/* Asymmetric Overlapping Polaroid Frames */}
+          <div className="gallery-scrapbook-grid">
+            {gallery.map((item, idx) => {
+              const preset = POLAROID_LAYOUT_PRESETS[idx % POLAROID_LAYOUT_PRESETS.length];
+              const targetRotate = prefersReducedMotion
+                ? 0
+                : isMobileViewport
+                  ? preset.mobileRotate
+                  : preset.desktopRotate;
+              const startRotate = prefersReducedMotion
+                ? 0
+                : targetRotate + (targetRotate < 0 ? -3.5 : 3.5);
+
+              return (
+                <motion.div
+                  key={item.id}
+                  className={`gallery-polaroid-slot gallery-polaroid-slot--${idx % 6}`}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0, rotate: 0 }
+                      : { opacity: 0, y: 34, rotate: startRotate }
+                  }
+                  whileInView={{ opacity: 1, y: 0, rotate: targetRotate }}
+                  viewport={{ once: true, amount: 0.16 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.72,
+                    delay: prefersReducedMotion ? 0 : (idx % 6) * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <LuxuryImage
-                    src={item.src}
-                    alt={item.titleKm}
-                    style={{ width: '100%', height: '100%' }}
-                    imgStyle={{ objectPosition: 'center top' }}
-                  />
-
-                  {/* Gradient Caption Scrim */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background:
-                        'linear-gradient(180deg, transparent 48%, rgba(30, 38, 9, 0.88) 100%)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'flex-end',
-                      padding: '1.15rem',
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`មើលរូបភាព ${item.titleKm}`}
+                    className="gallery-polaroid-card"
                   >
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: '12px',
-                        right: '12px',
-                        width: '34px',
-                        height: '34px',
-                        borderRadius: '50%',
-                        background: 'rgba(45, 57, 14, 0.78)',
-                        border: '1px solid rgba(212, 175, 55, 0.55)',
-                        color: '#F5E6B8',
-                        display: 'grid',
-                        placeItems: 'center',
-                      }}
-                    >
-                      <Expand size={15} />
-                    </span>
-                    <span className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--gold-light)', fontWeight: 600 }}>
-                      {item.titleKm}
-                    </span>
-                    <span className="kh-body" style={{ fontSize: '0.8rem', color: 'rgba(250, 246, 238, 0.8)' }}>
-                      {item.captionKm}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            </SectionReveal>
-          ))}
+                    {/* Delicate Gold Ornament on Frame Edge (Never Covers Photo) */}
+                    {preset.ornament === 'bow-left' && (
+                      <GoldRibbonBow className="gallery-polaroid-bow gallery-polaroid-bow--left" />
+                    )}
+                    {preset.ornament === 'bow-right' && (
+                      <GoldRibbonBow className="gallery-polaroid-bow" />
+                    )}
+                    {preset.ornament === 'tape' && (
+                      <span aria-hidden="true" className="gallery-polaroid-tape" />
+                    )}
+                    {preset.ornament === 'pin' && (
+                      <span aria-hidden="true" className="gallery-polaroid-pin" />
+                    )}
+
+                    {/* Photo Aperture (Full Uncropped Image) */}
+                    <div className="gallery-polaroid-media">
+                      <LuxuryImage
+                        src={item.src}
+                        alt={item.titleKm}
+                        style={{ width: '100%' }}
+                        imgStyle={{
+                          width: '100%',
+                          height: 'auto',
+                          objectFit: 'contain',
+                          display: 'block',
+                        }}
+                      />
+
+                      <span aria-hidden="true" className="gallery-polaroid-expand">
+                        <Expand size={14} />
+                      </span>
+                    </div>
+
+                    {/* Classic Archival Polaroid Bottom Caption */}
+                    <div className="gallery-polaroid-caption">
+                      <span className="gallery-polaroid-title">{item.titleKm}</span>
+                      <span className="gallery-polaroid-sub">{item.captionKm}</span>
+                    </div>
+                  </button>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Full-Screen Interactive Lightbox */}
+      {/* Full-Screen Interactive Lightbox (Preserved Intact) */}
       <AnimatePresence>
         {isOpen && activePhoto && (
           <motion.div
@@ -306,10 +500,16 @@ export function GallerySection() {
                     }}
                   />
                   <figcaption style={{ textAlign: 'center', marginTop: '0.95rem' }}>
-                    <p className="kh-serif" style={{ fontSize: '1.08rem', color: '#F5E6B8', fontWeight: 600 }}>
+                    <p
+                      className="kh-serif"
+                      style={{ fontSize: '1.08rem', color: '#F5E6B8', fontWeight: 600 }}
+                    >
                       {activePhoto.titleKm}
                     </p>
-                    <p className="kh-body" style={{ fontSize: '0.88rem', color: 'rgba(230,201,122,0.86)' }}>
+                    <p
+                      className="kh-body"
+                      style={{ fontSize: '0.88rem', color: 'rgba(230,201,122,0.86)' }}
+                    >
                       {activePhoto.captionKm}
                     </p>
                   </figcaption>

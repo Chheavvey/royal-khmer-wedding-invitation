@@ -23,7 +23,7 @@ const textReveal = (delay = 0) => ({
 export function CoverPage() {
   const navigate = useNavigate();
   const { startMusic } = useMusic();
-  const { guest, guestCode } = useGuest();
+  const { guest, guestSlug } = useGuest();
   const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
 
   const { meta, couple, dateTime, messages, images } = weddingConfig;
@@ -35,8 +35,8 @@ export function CoverPage() {
   };
 
   const handleEnvelopeComplete = useCallback(() => {
-    navigate(guestCode ? `/invitation?guest=${encodeURIComponent(guestCode)}` : '/invitation');
-  }, [navigate, guestCode]);
+    navigate(guestSlug ? `/invitation?guest=${guestSlug}` : '/invitation');
+  }, [navigate, guestSlug]);
 
   return (
     <main className="cover-page">

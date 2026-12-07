@@ -20,7 +20,7 @@ export function ScheduleSection() {
       <div className="section-inner" style={{ maxWidth: '900px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+            <span className="kh-serif" style={{ letterSpacing: '0.04em', color: 'rgba(245, 230, 184, 0.85)' }}>
               លំដាប់កម្មវិធីប្រពៃណី
             </span>
             <h2>កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍</h2>

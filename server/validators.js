@@ -125,7 +125,7 @@ export function validateRsvpInput(body = {}) {
   const attendeesCount =
     attendance === 'attending' ? Number(body.guests ?? body.attendeesCount ?? 1) : 0;
   const message = String(body.message ?? '').trim();
-  const guestCode = body.guestCode ? String(body.guestCode).trim().toUpperCase() : null;
+  const guestCode = body.guestCode ? String(body.guestCode).trim() : null;
 
   if (!respondentName) {
     errors.push('សូមមេត្តាបញ្ចូលឈ្មោះរបស់លោកអ្នកជាមុនសិន។');

@@ -87,7 +87,7 @@ function formatGuestsForExport(guests) {
           : 'មិនទាន់ឆ្លើយតប (Pending)',
     'វត្តមានថ្ងៃការ (Checked-in)': g.checkedIn ? `មកដល់ (${g.checkedInCount} នាក់)` : 'មិនទាន់មកដល់',
     'កំណត់ចំណាំ (Notes)': g.notes || '',
-    'តំណភ្ជាប់ធៀប (Invitation Link)': buildGuestInvitationUrl(g.guestCode),
+    'តំណភ្ជាប់ធៀប (Invitation Link)': buildGuestInvitationUrl(g),
     'ថ្ងៃបង្កើត (Created Date)': g.createdAt ? new Date(g.createdAt).toLocaleDateString('km-KH') : '',
   }));
 }

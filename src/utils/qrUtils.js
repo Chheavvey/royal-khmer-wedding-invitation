@@ -1,11 +1,28 @@
 import QRCode from 'qrcode';
 import { weddingConfig } from '../config/weddingConfig';
 
-export function buildGuestInvitationUrl(guestCode, customOrigin = '') {
+export function formatGuestUrlSlug(guestOrString) {
+  const raw =
+    typeof guestOrString === 'object' && guestOrString !== null
+      ? guestOrString.fullName || guestOrString.guestCode || ''
+      : String(guestOrString || '');
+  return raw
+    .trim()
+    .replace(/[?#&%/\\]+/g, '')
+    .replace(/\s+/g, '-');
+}
+
+export function buildGuestInvitationPath(guestOrString) {
+  const slug = formatGuestUrlSlug(guestOrString);
+  return slug ? `/?guest=${slug}` : '/';
+}
+
+export function buildGuestInvitationUrl(guestOrString, customOrigin = '') {
   const origin =
     (customOrigin && customOrigin.trim().replace(/\/+$/, '')) ||
     (typeof window !== 'undefined' ? window.location.origin : '');
-  return `${origin}/?guest=${encodeURIComponent(guestCode)}`;
+  const slug = formatGuestUrlSlug(guestOrString);
+  return `${origin}/?guest=${slug}`;
 }
 
 export function buildKhmerShareText(guest, inviteUrl) {

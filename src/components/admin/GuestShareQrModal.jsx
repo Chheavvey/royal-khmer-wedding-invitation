@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   buildFacebookShareUrl,
+  buildGuestInvitationPath,
   buildGuestInvitationUrl,
   buildKhmerShareText,
   buildTelegramShareUrl,
@@ -24,7 +25,7 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
   const [qrUrl, setQrUrl] = useState('');
   const [copiedType, setCopiedType] = useState('');
 
-  const inviteUrl = guest ? buildGuestInvitationUrl(guest.guestCode, customDomain) : '';
+  const inviteUrl = guest ? buildGuestInvitationUrl(guest, customDomain) : '';
 
   useEffect(() => {
     if (!guest || !inviteUrl) return;
@@ -128,7 +129,7 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
             </button>
 
             <a
-              href={`/?guest=${encodeURIComponent(guest.guestCode)}`}
+              href={buildGuestInvitationPath(guest)}
               target="_blank"
               rel="noopener noreferrer"
               className="cms-btn cms-btn--outline"

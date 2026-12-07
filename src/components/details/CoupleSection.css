@@ -109,13 +109,23 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.75rem, 4vw, 3rem);
-  max-width: 540px;
+  justify-items: center;
+  align-items: start;
+  max-width: 580px;
   margin: 0 auto clamp(1.5rem, 3.5vw, 2.2rem);
   font-family: var(--font-en-serif);
-  font-size: clamp(0.98rem, 2.3vw, 1.16rem);
+  font-size: clamp(0.95rem, 2.3vw, 1.18rem);
   font-weight: 500;
   color: rgba(247, 250, 238, 0.94);
-  line-height: 1.8;
+  line-height: 1.85;
+}
+
+.wedding-card-en__parents-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .wedding-card-en__invite {

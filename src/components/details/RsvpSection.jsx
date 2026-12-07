@@ -56,7 +56,7 @@ export function RsvpSection() {
       guests: guest.invitedCount || prev.guests,
     }));
 
-    const inviteUrl = buildGuestInvitationUrl(guest.guestCode);
+    const inviteUrl = buildGuestInvitationUrl(guest);
     generateQrDataUrl(inviteUrl, 220)
       .then(setQrDataUrl)
       .catch(() => setQrDataUrl(''));
@@ -215,7 +215,7 @@ export function RsvpSection() {
                 <button
                   type="button"
                   onClick={() =>
-                    downloadRoyalGuestQrCard(guest, buildGuestInvitationUrl(guest.guestCode))
+                    downloadRoyalGuestQrCard(guest, buildGuestInvitationUrl(guest))
                   }
                   className="btn-royal-outline"
                   style={{

@@ -1,0 +1,447 @@
+/* ==========================================================================
+   Royal Khmer Polaroid Scrapbook Photo Gallery (Scoped to #gallery only)
+   ========================================================================== */
+
+.gallery-polaroid-section {
+  position: relative;
+  overflow-x: clip;
+  border-top: 1px solid rgba(212, 175, 55, 0.24);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+/* Subtle Khmer Diamond-Silk Background Pattern */
+.gallery-polaroid-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(168, 197, 53, 0.12) 0%, transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.03) 0px,
+      rgba(212, 175, 55, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(245, 230, 184, 0.025) 0px,
+      rgba(245, 230, 184, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Scrapbook Canvas Wrapper */
+.gallery-scrapbook-stage {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(0.4rem, 2vw, 1.5rem) clamp(1.5rem, 4vw, 2.75rem);
+}
+
+/* Decorative Flowing Gold Ribbon Behind Collage */
+.gallery-bg-ribbon {
+  position: absolute;
+  inset: -10px -2%;
+  width: 104%;
+  height: calc(100% + 20px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+/* Corner Floral & Star Accents Around Gallery Margins */
+.gallery-floral-accent {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.78;
+}
+
+.gallery-floral-accent--tl {
+  top: -14px;
+  left: -10px;
+  width: clamp(78px, 11vw, 132px);
+}
+
+.gallery-floral-accent--br {
+  bottom: -14px;
+  right: -10px;
+  width: clamp(78px, 11vw, 132px);
+  transform: scale(-1, -1);
+}
+
+.gallery-sparkle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  color: #f5e6b8;
+  opacity: 0.8;
+  animation: galleryStarTwinkle 4.5s ease-in-out infinite;
+}
+
+.gallery-sparkle--1 {
+  top: 4%;
+  right: 9%;
+  animation-delay: 0s;
+}
+
+.gallery-sparkle--2 {
+  top: 46%;
+  left: 1%;
+  animation-delay: 1.4s;
+}
+
+.gallery-sparkle--3 {
+  bottom: 10%;
+  left: 12%;
+  animation-delay: 2.6s;
+}
+
+.gallery-sparkle--4 {
+  top: 52%;
+  right: 2%;
+  animation-delay: 0.8s;
+}
+
+@keyframes galleryStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+/* Desktop Asymmetric 12-Column Scrapbook Grid */
+.gallery-scrapbook-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 0.65rem;
+  row-gap: 1.25rem;
+  align-items: start;
+}
+
+.gallery-polaroid-slot {
+  position: relative;
+  will-change: transform, opacity;
+  transition: z-index 0.1s linear;
+}
+
+.gallery-polaroid-slot:hover,
+.gallery-polaroid-slot:focus-within {
+  z-index: 25 !important;
+}
+
+/* Asymmetric Sizes, Overlaps & Staggered Offsets (Desktop >= 1024px) */
+.gallery-polaroid-slot--0 {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  margin-top: 0.25rem;
+  z-index: 3;
+}
+
+.gallery-polaroid-slot--1 {
+  grid-column: 5 / span 4;
+  grid-row: 1;
+  margin-top: 2.4rem;
+  margin-left: -1.15rem;
+  z-index: 5;
+}
+
+.gallery-polaroid-slot--2 {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  margin-top: 0.65rem;
+  margin-left: -0.75rem;
+  z-index: 4;
+}
+
+.gallery-polaroid-slot--3 {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  margin-top: -1.35rem;
+  margin-left: 0.85rem;
+  z-index: 4;
+}
+
+.gallery-polaroid-slot--4 {
+  grid-column: 5 / span 5;
+  grid-row: 2;
+  margin-top: 0.5rem;
+  margin-left: -1.1rem;
+  z-index: 6;
+}
+
+.gallery-polaroid-slot--5 {
+  grid-column: 9 / span 4;
+  grid-row: 2;
+  margin-top: -1.85rem;
+  margin-left: 0.35rem;
+  z-index: 5;
+}
+
+/* Polaroid Archival Ivory Frame */
+.gallery-polaroid-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px 12px 20px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f7f0df 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow:
+    0 20px 44px rgba(8, 12, 2, 0.52),
+    0 6px 16px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.92),
+    inset 0 0 0 4px rgba(212, 175, 55, 0.26);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  cursor: pointer;
+}
+
+.gallery-polaroid-card:hover,
+.gallery-polaroid-card:focus-visible {
+  transform: translateY(-8px) scale(1.045) rotate(0deg);
+  border-color: #f5e6b8;
+  box-shadow:
+    0 30px 64px rgba(8, 12, 2, 0.65),
+    0 0 28px rgba(212, 175, 55, 0.38),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.96),
+    inset 0 0 0 4px rgba(212, 175, 55, 0.5);
+  outline: none;
+}
+
+/* Polaroid Photo Aperture — Full Uncropped Photo Display */
+.gallery-polaroid-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #28330c;
+  border: 1px solid rgba(156, 118, 31, 0.32);
+}
+
+.gallery-polaroid-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-polaroid-card:hover .gallery-polaroid-media img {
+  transform: scale(1.06);
+}
+
+/* Subtle Expand Pill on Hover */
+.gallery-polaroid-expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(33, 42, 10, 0.78);
+  border: 1px solid rgba(245, 230, 184, 0.72);
+  color: #f5e6b8;
+  display: grid;
+  place-items: center;
+  opacity: 0.82;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.gallery-polaroid-card:hover .gallery-polaroid-expand {
+  opacity: 1;
+  transform: scale(1.08);
+  background: rgba(45, 57, 14, 0.92);
+}
+
+/* Polaroid Bottom Ivory Caption Chin */
+.gallery-polaroid-caption {
+  padding: 0.85rem 0.45rem 0.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+}
+
+.gallery-polaroid-title {
+  font-family: var(--font-kh-serif);
+  font-size: clamp(0.86rem, 1.45vw, 0.98rem);
+  font-weight: 700;
+  color: #2d390e;
+  line-height: 1.6;
+}
+
+.gallery-polaroid-sub {
+  font-family: var(--font-kh-sans);
+  font-size: clamp(0.73rem, 1.2vw, 0.8rem);
+  color: #6d5824;
+  line-height: 1.55;
+}
+
+/* Decorative Gold Silk Washi Tape Strip (Top Edge of Frame) */
+.gallery-polaroid-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 74px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.55) 0%,
+    rgba(249, 235, 189, 0.82) 50%,
+    rgba(196, 155, 42, 0.58) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Decorative Gold Ribbon Bow (Pinned on Corner Outside Photo) */
+.gallery-polaroid-bow {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 52px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.gallery-polaroid-bow--left {
+  right: auto;
+  left: -12px;
+  transform: scaleX(-1);
+}
+
+/* Small Golden Wax Pin */
+.gallery-polaroid-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff7d6 0%, #d4af37 58%, #8b6513 100%);
+  border: 1px solid #f9ebbd;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   Tablet Layout (640px – 1023px): 2-Column Staggered Scrapbook
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .gallery-scrapbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 1.85rem;
+  }
+
+  .gallery-polaroid-slot--0,
+  .gallery-polaroid-slot--1,
+  .gallery-polaroid-slot--2,
+  .gallery-polaroid-slot--3,
+  .gallery-polaroid-slot--4,
+  .gallery-polaroid-slot--5 {
+    grid-column: auto;
+    grid-row: auto;
+    margin: 0;
+  }
+
+  .gallery-polaroid-slot:nth-child(even) {
+    margin-top: 1.75rem;
+  }
+
+  .gallery-bg-ribbon {
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================================================
+   Mobile Layout (< 640px): Clean Vertical Scrapbook, Zero Horizontal Scroll
+   ========================================================================== */
+@media (max-width: 639px) {
+  .gallery-scrapbook-stage {
+    padding: 0.75rem 0.65rem 1.5rem;
+  }
+
+  .gallery-scrapbook-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.9rem;
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .gallery-polaroid-slot:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .gallery-polaroid-card {
+    padding: 10px 10px 18px;
+  }
+
+  .gallery-polaroid-card:hover,
+  .gallery-polaroid-card:focus-visible {
+    transform: translateY(-4px) scale(1.02) rotate(0deg);
+  }
+
+  .gallery-polaroid-bow {
+    width: 42px;
+    height: 36px;
+    top: -13px;
+    right: -6px;
+  }
+
+  .gallery-polaroid-bow--left {
+    right: auto;
+    left: -6px;
+  }
+
+  .gallery-floral-accent--tl,
+  .gallery-floral-accent--br {
+    width: 64px;
+    opacity: 0.55;
+  }
+
+  .gallery-bg-ribbon {
+    opacity: 0.35;
+  }
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-sparkle {
+    animation: none;
+  }
+
+  .gallery-polaroid-card,
+  .gallery-polaroid-media img,
+  .gallery-polaroid-expand {
+    transition: none;
+  }
+
+  .gallery-polaroid-card:hover,
+  .gallery-polaroid-card:focus-visible {
+    transform: none;
+  }
+}

@@ -12,8 +12,8 @@ const socialIconMap = {
 
 export function FooterSection() {
   const { couple, dateTime, messages, meta, socialLinks } = weddingConfig;
-  const { guestCode } = useGuest();
-  const coverHref = guestCode ? `/?guest=${encodeURIComponent(guestCode)}` : '/';
+  const { guestSlug } = useGuest();
+  const coverHref = guestSlug ? `/?guest=${guestSlug}` : '/';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

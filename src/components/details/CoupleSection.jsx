@@ -11,14 +11,22 @@ function toTitleCase(name = '') {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
+function formatEnglishParent(name = '', defaultTitle = 'Mr.') {
+  const trimmed = String(name).trim();
+  if (!trimmed) return `${defaultTitle} ......`;
+  const hasPrefix = /^(mr\.|mrs\.|ms\.|dr\.|h\.e\.|oknha|lok\s+chumteav)/i.test(trimmed);
+  if (hasPrefix) return trimmed;
+  return `${defaultTitle} ${toTitleCase(trimmed)}`;
+}
+
 export function CoupleSection() {
   const { couple, dateTime, venue, images } = weddingConfig;
   const { guest } = useGuest();
 
-  const groomFather = couple.groom.fatherNameEn || 'Mr. ......';
-  const groomMother = couple.groom.motherNameEn || 'Mrs. ......';
-  const brideFather = couple.bride.fatherNameEn || 'Mr. ......';
-  const brideMother = couple.bride.motherNameEn || 'Mrs. ......';
+  const groomFather = formatEnglishParent(couple.groom.fatherNameEn, 'Mr.');
+  const groomMother = formatEnglishParent(couple.groom.motherNameEn, 'Mrs.');
+  const brideFather = formatEnglishParent(couple.bride.fatherNameEn, 'Mr.');
+  const brideMother = formatEnglishParent(couple.bride.motherNameEn, 'Mrs.');
 
   const startTimeShort = (dateTime.displayTimeEn || '7:00 AM')
     .split('–')[0]
@@ -64,11 +72,11 @@ export function CoupleSection() {
 
             {/* Two-Column Parents Row */}
             <div className="wedding-card-en__parents">
-              <div>
+              <div className="wedding-card-en__parents-col">
                 <p>{groomFather}</p>
                 <p>{groomMother}</p>
               </div>
-              <div>
+              <div className="wedding-card-en__parents-col">
                 <p>{brideFather}</p>
                 <p>{brideMother}</p>
               </div>
