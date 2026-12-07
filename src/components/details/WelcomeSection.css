@@ -106,13 +106,26 @@
 .welcome-parents-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.75rem, 3vw, 2.5rem);
-  max-width: 560px;
-  margin: 0 auto 1.25rem;
-  font-size: clamp(0.86rem, 2.2vw, 1rem);
-  font-weight: 600;
+  gap: clamp(0.75rem, 3.5vw, 2.75rem);
+  justify-items: center;
+  align-items: start;
+  max-width: 640px;
+  margin: 0 auto 1.35rem;
+}
+
+.welcome-parents-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.12rem;
+}
+
+.welcome-parent-name {
+  font-size: clamp(0.74rem, 2.15vw, 1.04rem);
   color: rgba(247, 250, 238, 0.94);
-  line-height: 1.9;
+  line-height: 1.95;
+  white-space: nowrap;
 }
 
 .welcome-invite-heading {

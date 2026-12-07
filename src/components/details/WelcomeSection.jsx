@@ -92,14 +92,14 @@ export function WelcomeSection() {
           <h1 className="kh-display welcome-card-title">{meta.titleKm}</h1>
 
           {/* Two-Column Parents Row */}
-          <div className="welcome-parents-grid kh-serif">
-            <div>
-              <p>{groomFather}</p>
-              <p>{groomMother}</p>
+          <div className="welcome-parents-grid">
+            <div className="welcome-parents-col">
+              <p className="kh-display welcome-parent-name">{groomFather}</p>
+              <p className="kh-display welcome-parent-name">{groomMother}</p>
             </div>
-            <div>
-              <p>{brideFather}</p>
-              <p>{brideMother}</p>
+            <div className="welcome-parents-col">
+              <p className="kh-display welcome-parent-name">{brideFather}</p>
+              <p className="kh-display welcome-parent-name">{brideMother}</p>
             </div>
           </div>
 
