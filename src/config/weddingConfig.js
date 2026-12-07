@@ -233,7 +233,7 @@ export const weddingConfig = {
     googleMapsPlaceUrl:
       'https://maps.app.goo.gl/WuKQ2VttRtd2ajSk6',
     googleMapsEmbedUrl:
-      'https://www.google.com/maps?q=11.662561,105.112228&hl=en&z=15&output=embed',
+      'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3907.8!2d105.112228!3d11.662561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDM5JzQ1LjIiTiAxMDXCsDA2JzQ0LjAiRQ!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh',
     parkingNoteKm: 'មានចំណតរថយន្តធំទូលាយ និងសេវាទទួលភ្ញៀវពិសេសជូនភ្ញៀវកិត្តិយស។',
     parkingNoteEn: 'Complimentary valet and private guest parking available at Gate 2.',
   },
@@ -246,34 +246,16 @@ export const weddingConfig = {
     subtitleEn: 'Traditional Khmer Silk Attire or Formal Evening Wear in our signature hues',
     swatches: [
       {
-        nameKm: 'មាសរាជវង្ស',
-        nameEn: 'Royal Gold',
-        hex: '#D4AF37',
-        gradient: 'linear-gradient(135deg, #F3E2A9 0%, #D4AF37 52%, #9E7B23 100%)',
+        nameKm: 'បៃតងអូលីវចាស់',
+        nameEn: 'Deep Olive Green',
+        hex: '#344C15',
+        gradient: 'linear-gradient(135deg, #4B6B20 0%, #344C15 55%, #22320D 100%)',
       },
       {
-        nameKm: 'សំពត់សូត្រសំប៉ាញ',
-        nameEn: 'Champagne Silk',
-        hex: '#E8D6B3',
-        gradient: 'linear-gradient(135deg, #FBF4E4 0%, #E8D6B3 55%, #C9B080 100%)',
-      },
-      {
-        nameKm: 'ស៊ីលៀបរាជវង្ស',
-        nameEn: 'Royal Siliep Green',
-        hex: '#A8C535',
-        gradient: 'linear-gradient(135deg, #D0E47A 0%, #A8C535 55%, #6F861D 100%)',
-      },
-      {
-        nameKm: 'ភ្លុកដំរី',
-        nameEn: 'Warm Ivory',
-        hex: '#F6EFE2',
-        gradient: 'linear-gradient(135deg, #FFFFFF 0%, #F6EFE2 60%, #E5D9C3 100%)',
-      },
-      {
-        nameKm: 'បៃតងត្បូងមរកត',
-        nameEn: 'Emerald Jade',
-        hex: '#1F4E46',
-        gradient: 'linear-gradient(135deg, #2E6E63 0%, #1F4E46 55%, #12332D 100%)',
+        nameKm: 'បៃតងអូលីវ',
+        nameEn: 'Sage Olive Green',
+        hex: '#889E6A',
+        gradient: 'linear-gradient(135deg, #A3B887 0%, #889E6A 55%, #677A4D 100%)',
       },
     ],
   },

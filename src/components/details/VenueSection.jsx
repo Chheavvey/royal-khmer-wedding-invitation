@@ -58,6 +58,7 @@ export function VenueSection() {
                 title={`ផែនទី ${venue.nameKm}`}
                 src={venue.googleMapsEmbedUrl}
                 loading="lazy"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
                 style={{
                   width: '100%',

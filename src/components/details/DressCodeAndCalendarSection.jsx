@@ -376,16 +376,27 @@ export function DressCodeAndCalendarSection() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: '0.75rem',
+                    gap: '0.5rem',
                     padding: '0.65rem 0',
                     borderBottom: '1px dashed rgba(212, 175, 55, 0.35)',
-                    fontSize: 'clamp(0.82rem, 2.2vw, 0.94rem)',
+                    fontSize: 'clamp(0.76rem, 2.5vw, 0.94rem)',
                   }}
                 >
-                  <span className="kh-serif" style={{ color: '#CFE088', flexShrink: 0 }}>
+                  <span
+                    className="kh-serif"
+                    style={{ color: '#CFE088', flexShrink: 0, whiteSpace: 'nowrap' }}
+                  >
                     ឈ្មោះគណនី
                   </span>
-                  <strong style={{ color: '#FFFDF9', textAlign: 'right', letterSpacing: '0.02em' }}>
+                  <strong
+                    style={{
+                      color: '#FFFDF9',
+                      textAlign: 'right',
+                      fontSize: 'clamp(0.68rem, 2.6vw, 0.94rem)',
+                      letterSpacing: '0.01em',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
                     {weddingGift.accountName}
                   </strong>
                 </div>
