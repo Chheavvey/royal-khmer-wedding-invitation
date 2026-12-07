@@ -10,8 +10,11 @@ export function VenueSection() {
   return (
     <section
       id="venue"
-      className="section-shell silk-texture"
-      style={{ backgroundColor: 'var(--ivory)' }}
+      className="section-shell navy-royal-surface silk-texture"
+      style={{
+        borderTop: '1px solid rgba(212, 175, 55, 0.24)',
+        borderBottom: '1px solid rgba(212, 175, 55, 0.24)',
+      }}
     >
       <div className="section-inner">
         <SectionReveal>
@@ -20,7 +23,7 @@ export function VenueSection() {
               ទីកន្លែងរៀបចំកម្មវិធី
             </span>
             <h2>ទីតាំងប្រារព្ធពិធី</h2>
-            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--ink-muted)' }}>
+            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
               កន្លែងជួបជុំភ្ញៀវកិត្តិយស និងក្រុមគ្រួសារទាំងសងខាងប្រកបដោយក្ដីសោមនស្ស
             </p>
             <KhmerDivider maxWidth={280} />
@@ -45,9 +48,10 @@ export function VenueSection() {
                 flexDirection: 'column',
                 borderRadius: '24px',
                 overflow: 'hidden',
-                background: 'linear-gradient(180deg, #FCFDF8 0%, #EFF4DF 100%)',
-                border: '1.5px solid rgba(212, 175, 55, 0.52)',
-                boxShadow: 'var(--shadow-card)',
+                background:
+                  'radial-gradient(circle at 50% 12%, rgba(168, 197, 53, 0.2) 0%, transparent 58%), linear-gradient(168deg, rgba(48, 62, 16, 0.9) 0%, rgba(29, 38, 9, 0.94) 100%)',
+                border: '1.5px solid rgba(212, 175, 55, 0.62)',
+                boxShadow: '0 24px 64px rgba(18, 24, 5, 0.5)',
               }}
             >
               <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
@@ -68,7 +72,7 @@ export function VenueSection() {
                   justifyContent: 'space-between',
                 }}
               >
-                <div style={{ position: 'absolute', bottom: 8, right: 8, opacity: 0.55 }}>
+                <div style={{ position: 'absolute', bottom: 8, right: 8, opacity: 0.7 }}>
                   <KbachCorner position="bottom-right" size={44} />
                 </div>
 
@@ -79,7 +83,7 @@ export function VenueSection() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.45rem',
-                      color: 'var(--gold-deep)',
+                      color: '#CFE088',
                       fontSize: '0.84rem',
                       fontWeight: 700,
                       marginBottom: '0.5rem',
@@ -93,7 +97,7 @@ export function VenueSection() {
                     className="kh-serif"
                     style={{
                       fontSize: 'clamp(1.1rem, 2.5vw, 1.35rem)',
-                      color: 'var(--navy-deep)',
+                      color: 'var(--gold-light)',
                       fontWeight: 700,
                       marginBottom: '0.65rem',
                     }}
@@ -101,7 +105,7 @@ export function VenueSection() {
                     {venue.nameKm}
                   </h3>
 
-                  <p className="kh-body" style={{ fontSize: '0.95rem', color: 'var(--ink-body)' }}>
+                  <p className="kh-body" style={{ fontSize: '0.95rem', color: 'rgba(247, 250, 238, 0.9)' }}>
                     {venue.addressKm}
                   </p>
 
@@ -110,16 +114,16 @@ export function VenueSection() {
                       marginTop: '1rem',
                       padding: '0.75rem 0.95rem',
                       borderRadius: '12px',
-                      background: 'rgba(212, 175, 55, 0.09)',
-                      border: '1px solid rgba(212, 175, 55, 0.3)',
+                      background: 'rgba(168, 197, 53, 0.1)',
+                      border: '1px solid rgba(212, 175, 55, 0.36)',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '0.6rem',
                       fontSize: '0.86rem',
-                      color: 'var(--ink-body)',
+                      color: 'rgba(247, 250, 238, 0.92)',
                     }}
                   >
-                    <Car size={18} color="#9C761F" style={{ flexShrink: 0, marginTop: '3px' }} />
+                    <Car size={18} color="#F5E6B8" style={{ flexShrink: 0, marginTop: '3px' }} />
                     <p className="kh-body">{venue.parkingNoteKm}</p>
                   </div>
                 </div>

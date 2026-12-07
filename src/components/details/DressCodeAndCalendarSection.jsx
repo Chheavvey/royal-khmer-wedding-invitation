@@ -11,8 +11,11 @@ export function DressCodeAndCalendarSection() {
   return (
     <section
       id="dress-code"
-      className="section-shell silk-texture"
-      style={{ backgroundColor: 'var(--cream-silk)' }}
+      className="section-shell navy-royal-surface silk-texture"
+      style={{
+        borderTop: '1px solid rgba(212, 175, 55, 0.24)',
+        borderBottom: '1px solid rgba(212, 175, 55, 0.24)',
+      }}
     >
       <div className="section-inner" style={{ maxWidth: '1040px' }}>
         {/* Dress Code Palette */}
@@ -23,7 +26,10 @@ export function DressCodeAndCalendarSection() {
             </span>
             <h2>{dressCode.titleKm}</h2>
             <KhmerDivider maxWidth={280} />
-            <p className="kh-body" style={{ color: 'var(--ink-body)', maxWidth: '620px', margin: '0 auto' }}>
+            <p
+              className="kh-body"
+              style={{ color: 'rgba(247, 250, 238, 0.88)', maxWidth: '620px', margin: '0 auto' }}
+            >
               {dressCode.subtitleKm}
             </p>
           </div>
@@ -45,9 +51,10 @@ export function DressCodeAndCalendarSection() {
                   width: '150px',
                   padding: '1.15rem 0.85rem',
                   borderRadius: '20px',
-                  background: '#FFFDF9',
-                  border: '1px solid rgba(212, 175, 55, 0.38)',
-                  boxShadow: '0 10px 28px rgba(45, 57, 14, 0.08)',
+                  background:
+                    'radial-gradient(circle at 50% 15%, rgba(168, 197, 53, 0.22) 0%, transparent 65%), linear-gradient(168deg, rgba(48, 62, 16, 0.9) 0%, rgba(29, 38, 9, 0.94) 100%)',
+                  border: '1.5px solid rgba(212, 175, 55, 0.58)',
+                  boxShadow: '0 16px 38px rgba(18, 24, 5, 0.45)',
                   textAlign: 'center',
                 }}
               >
@@ -59,7 +66,7 @@ export function DressCodeAndCalendarSection() {
                     borderRadius: '50%',
                     padding: '4px',
                     border: '1.5px solid #D4AF37',
-                    boxShadow: '0 8px 20px rgba(45, 57, 14, 0.14)',
+                    boxShadow: '0 8px 20px rgba(0, 0, 0, 0.32)',
                   }}
                 >
                   <div
@@ -72,7 +79,7 @@ export function DressCodeAndCalendarSection() {
                     }}
                   />
                 </div>
-                <p className="kh-serif" style={{ fontSize: '0.94rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
+                <p className="kh-serif" style={{ fontSize: '0.94rem', fontWeight: 600, color: 'var(--gold-light)' }}>
                   {swatch.nameKm}
                 </p>
               </div>

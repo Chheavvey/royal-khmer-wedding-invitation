@@ -10,7 +10,7 @@ import { KbachCorner } from '../common/KhmerOrnaments';
  * 3. Gilded ivory invitation card glides upward out of the envelope pocket
  * 4. Cinematic golden light wash transitions into the Wedding Details page
  */
-export function RoyalEnvelopeModal({ isOpen, onComplete }) {
+export function RoyalEnvelopeModal({ isOpen, onComplete, guestName = '' }) {
   const [stage, setStage] = useState('idle');
   const { couple, dateTime, meta } = weddingConfig;
 
@@ -167,6 +167,23 @@ export function RoyalEnvelopeModal({ isOpen, onComplete }) {
               >
                 {couple.groom.shortNameKm} &amp; {couple.bride.shortNameKm}
               </h3>
+              {guestName && (
+                <p
+                  className="kh-serif"
+                  style={{
+                    fontSize: '0.82rem',
+                    color: '#415216',
+                    fontWeight: 700,
+                    marginBottom: '0.15rem',
+                    maxWidth: '100%',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  ជូនចំពោះ៖ {guestName}
+                </p>
+              )}
               <span
                 className="kh-serif"
                 style={{

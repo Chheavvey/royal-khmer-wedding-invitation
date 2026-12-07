@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MailOpen, Menu, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useGuest } from '../../context/GuestContext';
 import './DetailsNavbar.css';
 
 const navLinks = [
@@ -15,7 +16,9 @@ const navLinks = [
 
 export function DetailsNavbar() {
   const { meta } = weddingConfig;
+  const { guestCode } = useGuest();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const coverHref = guestCode ? `/?guest=${encodeURIComponent(guestCode)}` : '/';
 
   return (
     <header className="details-navbar">
@@ -33,7 +36,7 @@ export function DetailsNavbar() {
         </div>
 
         <div className="details-navbar__actions">
-          <Link to="/" aria-label="ត្រឡប់ទៅទំព័រមុខ" className="kh-body details-navbar__cover-btn">
+          <Link to={coverHref} aria-label="ត្រឡប់ទៅទំព័រមុខ" className="kh-body details-navbar__cover-btn">
             <MailOpen size={13} />
             <span>ទំព័រមុខ</span>
           </Link>

@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useGuest } from '../../context/GuestContext';
 import { FloatingPetals } from '../common/FloatingPetals';
 import {
   JasmineGarland,
@@ -15,6 +16,7 @@ function formatParentLine(title, name, fallbackLabel) {
 
 export function WelcomeSection() {
   const { meta, couple, dateTime, venue, messages, images } = weddingConfig;
+  const { guest } = useGuest();
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 650], [0, 90]);
 
@@ -105,6 +107,18 @@ export function WelcomeSection() {
           <h2 className="kh-display welcome-invite-heading">
             {messages.welcomeTitleKm}
           </h2>
+
+          {guest && (
+            <div className="welcome-guest-honorific">
+              <span className="kh-serif welcome-guest-honorific__label">
+                ជូនចំពោះភ្ញៀវកិត្តិយស
+              </span>
+              <p className="kh-serif welcome-guest-honorific__name">{guest.fullName}</p>
+              <span className="kh-body welcome-guest-honorific__meta">
+                លេខកូដធៀប៖ {guest.guestCode} • សម្រាប់ភ្ញៀវចំនួន {guest.invitedCount} នាក់
+              </span>
+            </div>
+          )}
 
           {/* Formal Invitation Message */}
           <p className="kh-body welcome-formal-body">{messages.welcomeBodyKm}</p>

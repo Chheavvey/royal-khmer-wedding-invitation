@@ -27,8 +27,8 @@ export function DetailsPage() {
       <DetailsNavbar />
       <main>
         <WelcomeSection />
-        <CountdownSection />
         <CoupleSection />
+        <CountdownSection />
         <ScheduleSection />
         <VenueSection />
         <GallerySection />

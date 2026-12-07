@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUp, Facebook, Instagram, MailOpen, Send } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useGuest } from '../../context/GuestContext';
 import { KhmerDivider } from '../common/KhmerOrnaments';
 
 const socialIconMap = {
@@ -11,6 +12,8 @@ const socialIconMap = {
 
 export function FooterSection() {
   const { couple, dateTime, messages, meta, socialLinks } = weddingConfig;
+  const { guestCode } = useGuest();
+  const coverHref = guestCode ? `/?guest=${encodeURIComponent(guestCode)}` : '/';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -114,7 +117,7 @@ export function FooterSection() {
           }}
         >
           <Link
-            to="/"
+            to={coverHref}
             className="btn-royal-outline"
             style={{ color: '#F5E6B8', padding: '0.6rem 1.25rem', minHeight: '42px', fontSize: '0.84rem' }}
           >
@@ -133,7 +136,13 @@ export function FooterSection() {
         </div>
 
         <p className="kh-body" style={{ fontSize: '0.78rem', color: 'rgba(230, 201, 122, 0.65)' }}>
-          {meta.hashtag} • រៀបចំដោយក្ដីស្រឡាញ់ និងការគោរពប្រពៃណីជាតិខ្មែរ
+          {meta.hashtag} • រៀបចំដោយក្ដីស្រឡាញ់ និងការគោរពប្រពៃណីជាតិខ្មែរ •{' '}
+          <Link
+            to="/admin"
+            style={{ textDecoration: 'underline', textUnderlineOffset: '3px', opacity: 0.78 }}
+          >
+            គ្រប់គ្រងភ្ញៀវ
+          </Link>
         </p>
       </div>
     </footer>

@@ -1,25 +1,23 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Heart, Loader2, Send, Users } from 'lucide-react';
+import { CheckCircle2, Download, Heart, Loader2, QrCode, Send, Users } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useGuest } from '../../context/GuestContext';
+import { fetchPublicWishes, submitPublicRsvp } from '../../services/apiClient';
+import {
+  buildGuestInvitationUrl,
+  downloadRoyalGuestQrCard,
+  generateQrDataUrl,
+} from '../../utils/qrUtils';
 import { KbachCorner, KhmerDivider } from '../common/KhmerOrnaments';
 import { SectionReveal } from '../common/SectionReveal';
 
 export function RsvpSection() {
   const { rsvp } = weddingConfig;
+  const { guest, guestCode, refreshGuest } = useGuest();
 
-  const [wishes, setWishes] = useState(() => {
-    try {
-      const saved = localStorage.getItem(rsvp.storageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // Fallback to default wishes if storage unavailable
-    }
-    return rsvp.defaultWishes;
-  });
+  const [wishes, setWishes] = useState(rsvp.defaultWishes);
+  const [qrDataUrl, setQrDataUrl] = useState('');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -32,20 +30,50 @@ export function RsvpSection() {
   const [submittedRecord, setSubmittedRecord] = useState(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(rsvp.storageKey, JSON.stringify(wishes));
-    } catch {
-      // Ignore storage quota issues
+    let active = true;
+    fetchPublicWishes()
+      .then((res) => {
+        if (active && Array.isArray(res.wishes) && res.wishes.length > 0) {
+          setWishes(res.wishes);
+        }
+      })
+      .catch(() => {
+        // Keep default wishes if backend temporarily unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!guest) {
+      setQrDataUrl('');
+      return;
     }
-  }, [wishes, rsvp.storageKey]);
+    setFormData((prev) => ({
+      ...prev,
+      name: prev.name || guest.fullName,
+      guests: guest.invitedCount || prev.guests,
+    }));
+
+    const inviteUrl = buildGuestInvitationUrl(guest.guestCode);
+    generateQrDataUrl(inviteUrl, 220)
+      .then(setQrDataUrl)
+      .catch(() => setQrDataUrl(''));
+  }, [guest]);
+
+  const maxSelectableGuests = Math.max(rsvp.maxGuestsPerInvite, guest?.invitedCount || 0);
 
   const validate = () => {
     const nextErrors = {};
     if (!formData.name.trim()) {
       nextErrors.name = 'សូមមេត្តាបញ្ចូលឈ្មោះរបស់លោកអ្នកជាមុនសិន។';
     }
-    if (formData.attendance === 'attending' && (formData.guests < 1 || formData.guests > rsvp.maxGuestsPerInvite)) {
-      nextErrors.guests = `សូមជ្រើសរើសចំនួនភ្ញៀវចន្លោះ ១ ដល់ ${rsvp.maxGuestsPerInvite} នាក់`;
+    if (
+      formData.attendance === 'attending' &&
+      (formData.guests < 1 || formData.guests > maxSelectableGuests)
+    ) {
+      nextErrors.guests = `សូមជ្រើសរើសចំនួនភ្ញៀវចន្លោះ ១ ដល់ ${maxSelectableGuests} នាក់`;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -56,34 +84,26 @@ export function RsvpSection() {
     if (!validate()) return;
 
     setIsSubmitting(true);
-
-    const payload = {
-      id: `rsvp-${Date.now()}`,
-      name: formData.name.trim(),
-      attendance: formData.attendance,
-      guests: formData.attendance === 'attending' ? Number(formData.guests) : 0,
-      message: formData.message.trim(),
-      createdAt: new Date().toISOString(),
-    };
+    setErrors({});
 
     try {
-      // Ready for backend integration: set weddingConfig.rsvp.apiEndpoint to enable live POST
-      if (rsvp.apiEndpoint) {
-        const res = await fetch(rsvp.apiEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error('RSVP submission error');
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 650));
-      }
+      const apiRes = await submitPublicRsvp({
+        guestCode: guestCode || undefined,
+        name: formData.name.trim(),
+        attendance: formData.attendance === 'attending' ? 'attending' : 'not_attending',
+        guests: formData.attendance === 'attending' ? Number(formData.guests) : 0,
+        message: formData.message.trim(),
+      });
 
-      setWishes((prev) => [payload, ...prev]);
-      setSubmittedRecord(payload);
-    } catch {
+      const savedRecord = apiRes.rsvp;
+      setWishes((prev) => [savedRecord, ...prev]);
+      setSubmittedRecord(savedRecord);
+      if (guestCode) {
+        refreshGuest();
+      }
+    } catch (err) {
       setErrors({
-        submit: 'មានបញ្ហាក្នុងការបញ្ជូន សូមព្យាយាមម្ដងទៀត។',
+        submit: err.message || 'មានបញ្ហាក្នុងការបញ្ជូន សូមព្យាយាមម្ដងទៀត។',
       });
     } finally {
       setIsSubmitting(false);
@@ -92,7 +112,12 @@ export function RsvpSection() {
 
   const handleReset = () => {
     setSubmittedRecord(null);
-    setFormData({ name: '', attendance: 'attending', guests: 2, message: '' });
+    setFormData({
+      name: guest?.fullName || '',
+      attendance: 'attending',
+      guests: guest?.invitedCount || 2,
+      message: '',
+    });
     setErrors({});
   };
 
@@ -126,6 +151,88 @@ export function RsvpSection() {
             </p>
           </div>
         </SectionReveal>
+
+        {guest && qrDataUrl && (
+          <SectionReveal delay={0.06}>
+            <div
+              style={{
+                maxWidth: '640px',
+                margin: '0 auto 2rem',
+                padding: 'clamp(1.25rem, 3.2vw, 1.85rem)',
+                borderRadius: '24px',
+                background:
+                  'radial-gradient(circle at 50% 12%, rgba(168, 197, 53, 0.22) 0%, transparent 60%), linear-gradient(168deg, rgba(48, 62, 16, 0.92) 0%, rgba(29, 38, 9, 0.96) 100%)',
+                border: '1.5px solid rgba(212, 175, 55, 0.65)',
+                boxShadow: '0 20px 52px rgba(0, 0, 0, 0.38)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '1.35rem',
+                textAlign: 'left',
+              }}
+            >
+              <div
+                style={{
+                  padding: '0.6rem',
+                  borderRadius: '18px',
+                  background: '#FFFDF8',
+                  border: '2px solid #D4AF37',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={qrDataUrl}
+                  alt={`ប័ណ្ណ QR របស់ ${guest.fullName}`}
+                  style={{ width: '132px', height: '132px', display: 'block' }}
+                />
+              </div>
+
+              <div style={{ flex: '1 1 240px' }}>
+                <div
+                  className="kh-serif"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.82rem',
+                    color: '#CFE088',
+                    marginBottom: '0.25rem',
+                  }}
+                >
+                  <QrCode size={15} />
+                  <span>ប័ណ្ណ QR ចូលរួមពិធីផ្ទាល់ខ្លួន</span>
+                </div>
+                <h3 className="kh-serif" style={{ fontSize: '1.15rem', color: 'var(--gold-light)', fontWeight: 700 }}>
+                  {guest.fullName}
+                </h3>
+                <p className="kh-body" style={{ fontSize: '0.86rem', color: 'rgba(247, 250, 238, 0.88)', marginTop: '0.2rem' }}>
+                  លេខកូដធៀប៖ <strong>{guest.guestCode}</strong> • ចំនួនភ្ញៀវ៖ <strong>{guest.invitedCount} នាក់</strong>
+                </p>
+                <p className="kh-body" style={{ fontSize: '0.8rem', color: 'rgba(245, 230, 184, 0.8)', marginTop: '0.25rem' }}>
+                  សូមរក្សាទុក ឬបង្ហាញ QR នេះនៅកន្លែងទទួលភ្ញៀវក្នុងថ្ងៃមង្គលការ
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadRoyalGuestQrCard(guest, buildGuestInvitationUrl(guest.guestCode))
+                  }
+                  className="btn-royal-outline"
+                  style={{
+                    marginTop: '0.8rem',
+                    padding: '0.5rem 1.1rem',
+                    minHeight: '38px',
+                    fontSize: '0.82rem',
+                    color: '#F5E6B8',
+                  }}
+                >
+                  <Download size={14} />
+                  <span className="kh-body">ទាញយកប័ណ្ណ QR (PNG)</span>
+                </button>
+              </div>
+            </div>
+          </SectionReveal>
+        )}
 
         <div
           style={{
@@ -287,7 +394,7 @@ export function RsvpSection() {
                         onChange={(e) => setFormData({ ...formData, guests: Number(e.target.value) })}
                         style={{ ...inputStyle, cursor: 'pointer' }}
                       >
-                        {Array.from({ length: rsvp.maxGuestsPerInvite }, (_, i) => i + 1).map((num) => (
+                        {Array.from({ length: maxSelectableGuests }, (_, i) => i + 1).map((num) => (
                           <option key={num} value={num} style={{ background: '#2D390E', color: '#F7FAEE' }}>
                             {num} នាក់
                           </option>

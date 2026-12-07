@@ -1,41 +1,225 @@
+.countdown-section {
+  position: relative;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 2rem);
+  background-color: #212a0a;
+  border-top: 1px solid rgba(212, 175, 55, 0.24);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  overflow: hidden;
+}
+
+.countdown-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.countdown-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: saturate(1.05) brightness(0.8);
+}
+
+.countdown-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(168, 197, 53, 0.2) 0%, rgba(33, 42, 10, 0.76) 78%),
+    linear-gradient(
+      180deg,
+      rgba(33, 42, 10, 0.76) 0%,
+      rgba(46, 59, 15, 0.42) 48%,
+      rgba(33, 42, 10, 0.84) 100%
+    );
+}
+
+.countdown-garland {
+  position: absolute;
+  top: 1.5rem;
+  width: clamp(92px, 14vw, 180px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.countdown-garland--left {
+  left: 0;
+}
+
+.countdown-garland--right {
+  right: 0;
+}
+
+.countdown-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.countdown-heading {
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.countdown-heading__title {
+  font-family: var(--font-kh-display);
+  font-size: clamp(1.45rem, 4vw, 2.15rem);
+  color: var(--gold-light);
+  line-height: 1.85;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.42);
+}
+
+.countdown-heading__date {
+  font-family: var(--font-kh-serif);
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+  color: rgba(245, 230, 184, 0.92);
+  font-weight: 500;
+}
+
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.45rem, 2vw, 1.35rem);
+  gap: clamp(0.55rem, 2.2vw, 1rem);
+  margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
 }
 
 .countdown-card {
-  position: relative;
-  padding: clamp(0.95rem, 2.8vw, 2rem) clamp(0.35rem, 1.5vw, 1rem);
-  border-radius: clamp(14px, 2.5vw, 20px);
-  background: linear-gradient(160deg, #5c721f 0%, #313e0f 100%);
-  border: 1.5px solid rgba(168, 197, 53, 0.72);
-  box-shadow: 0 18px 40px rgba(45, 57, 14, 0.18), inset 0 1px 0 rgba(207, 224, 136, 0.35);
+  padding: clamp(0.95rem, 2.6vw, 1.4rem) clamp(0.3rem, 1.2vw, 0.75rem);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(168, 197, 53, 0.24) 0%, transparent 65%),
+    linear-gradient(168deg, rgba(48, 62, 16, 0.9) 0%, rgba(29, 38, 9, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow:
+    0 18px 44px rgba(18, 24, 5, 0.52),
+    inset 0 0 0 4px rgba(29, 38, 9, 0.42),
+    inset 0 0 0 5px rgba(168, 197, 53, 0.26);
   text-align: center;
-  overflow: hidden;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .countdown-card__value {
-  font-family: var(--font-en-display);
-  font-size: clamp(1.45rem, 4.6vw, 3.05rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-family: var(--font-kh-sans);
+  font-size: clamp(1.45rem, 4.4vw, 2.25rem);
+  font-weight: 700;
+  color: #f1e3b5;
+  text-shadow: 0 2px 12px rgba(212, 175, 55, 0.28);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
 }
 
 .countdown-card__label-km {
-  margin-top: clamp(0.32rem, 1.2vw, 0.55rem);
-  font-size: clamp(0.75rem, 2vw, 0.96rem);
-  color: var(--gold-light);
-  font-weight: 600;
+  margin-top: 0.22rem;
+  font-family: var(--font-kh-serif);
+  font-size: clamp(0.76rem, 2vw, 0.94rem);
+  color: #cfe088;
+  font-weight: 500;
 }
 
-.countdown-card__label-en {
-  font-size: clamp(0.54rem, 1.4vw, 0.68rem);
-  letter-spacing: clamp(0.06em, 0.2vw, 0.16em);
-  color: rgba(230, 201, 122, 0.72);
-  margin-top: 0.12rem;
+/* Monthly Khmer Calendar Card — Smoked Royal Olive-Velvet Silk */
+.wedding-calendar-card {
+  position: relative;
+  padding: clamp(1.75rem, 4.5vw, 2.5rem) clamp(1rem, 3.8vw, 2.25rem);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(168, 197, 53, 0.24) 0%, transparent 58%),
+    radial-gradient(circle at 50% 95%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+    linear-gradient(168deg, rgba(48, 62, 16, 0.9) 0%, rgba(29, 38, 9, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(212, 175, 55, 0.68);
+  box-shadow:
+    0 32px 84px rgba(18, 24, 5, 0.58),
+    inset 0 0 0 7px rgba(29, 38, 9, 0.45),
+    inset 0 0 0 8.5px rgba(168, 197, 53, 0.34),
+    0 0 56px rgba(168, 197, 53, 0.16);
+}
+
+.wedding-calendar-corner {
+  position: absolute;
+  pointer-events: none;
+}
+
+.wedding-calendar-corner--tl {
+  top: 10px;
+  left: 10px;
+}
+
+.wedding-calendar-corner--tr {
+  top: 10px;
+  right: 10px;
+}
+
+.wedding-calendar-corner--bl {
+  bottom: 10px;
+  left: 10px;
+}
+
+.wedding-calendar-corner--br {
+  bottom: 10px;
+  right: 10px;
+}
+
+.wedding-calendar-card__month {
+  font-family: var(--font-kh-serif);
+  font-size: clamp(1.08rem, 2.8vw, 1.35rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.wedding-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: clamp(0.65rem, 2vw, 1.05rem);
+  column-gap: clamp(0.2rem, 1vw, 0.5rem);
+  align-items: center;
+  justify-items: center;
+}
+
+.wedding-calendar-weekday {
+  font-family: var(--font-kh-serif);
+  font-size: clamp(0.84rem, 2.2vw, 1rem);
+  font-weight: 700;
+  color: #cfe088;
+  padding-bottom: 0.35rem;
+}
+
+.wedding-calendar-day {
+  font-family: var(--font-kh-serif);
+  font-size: clamp(0.88rem, 2.2vw, 1.02rem);
+  font-weight: 500;
+  color: rgba(247, 250, 238, 0.92);
+  min-width: clamp(34px, 7vw, 44px);
+  height: clamp(32px, 6.2vw, 38px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wedding-calendar-day--active {
+  background: linear-gradient(145deg, #f5e6b8 0%, #d4af37 55%, #a67e1e 100%);
+  color: #1e2609;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0 0.75rem;
+  box-shadow:
+    0 6px 18px rgba(212, 175, 55, 0.45),
+    0 0 0 2px rgba(168, 197, 53, 0.35);
+}
+
+@media (max-width: 520px) {
+  .wedding-calendar-corner svg {
+    width: 38px;
+    height: 38px;
+  }
 }

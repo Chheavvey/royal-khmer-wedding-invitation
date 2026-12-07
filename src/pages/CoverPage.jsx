@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MailOpen } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
+import { useGuest } from '../context/GuestContext';
 import { useMusic } from '../context/MusicContext';
 import { FloatingPetals } from '../components/common/FloatingPetals';
 import {
@@ -22,6 +23,7 @@ const textReveal = (delay = 0) => ({
 export function CoverPage() {
   const navigate = useNavigate();
   const { startMusic } = useMusic();
+  const { guest, guestCode } = useGuest();
   const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
 
   const { meta, couple, dateTime, messages, images } = weddingConfig;
@@ -33,8 +35,8 @@ export function CoverPage() {
   };
 
   const handleEnvelopeComplete = useCallback(() => {
-    navigate('/invitation');
-  }, [navigate]);
+    navigate(guestCode ? `/invitation?guest=${encodeURIComponent(guestCode)}` : '/invitation');
+  }, [navigate, guestCode]);
 
   return (
     <main className="cover-page">
@@ -138,6 +140,14 @@ export function CoverPage() {
             </span>
           </motion.div>
 
+          {/* Personalized Guest Honorific Badge (shown when opened via ?guest=GUEST_ID) */}
+          {guest && (
+            <motion.div {...textReveal(0.6)} className="cover-guest-badge">
+              <span className="kh-serif cover-guest-badge__label">សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស</span>
+              <strong className="kh-serif cover-guest-badge__name">{guest.fullName}</strong>
+            </motion.div>
+          )}
+
           {/* Khmer Greeting Message */}
           <motion.p {...textReveal(0.65)} className="cover-greeting kh-body">
             {messages.coverGreetingKm}
@@ -164,6 +174,7 @@ export function CoverPage() {
       <RoyalEnvelopeModal
         isOpen={isOpeningEnvelope}
         onComplete={handleEnvelopeComplete}
+        guestName={guest?.fullName}
       />
     </main>
   );

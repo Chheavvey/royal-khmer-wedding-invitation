@@ -1,167 +1,136 @@
-import { Heart } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
-import { KbachCorner, KhmerDivider } from '../common/KhmerOrnaments';
-import { LuxuryImage } from '../common/LuxuryImage';
+import { useGuest } from '../../context/GuestContext';
+import { FloatingPetals } from '../common/FloatingPetals';
+import { JasmineGarland, KbachCorner } from '../common/KhmerOrnaments';
 import { SectionReveal } from '../common/SectionReveal';
 import './CoupleSection.css';
 
-function CoupleCard({ person }) {
-  const hasFather = Boolean(person.fatherNameKm);
-  const hasMother = Boolean(person.motherNameKm);
-  const hasParents = hasFather || hasMother;
-
-  return (
-    <div className="couple-card">
-      <div className="couple-card__corner couple-card__corner--left">
-        <KbachCorner position="top-left" size={42} />
-      </div>
-      <div className="couple-card__corner couple-card__corner--right">
-        <KbachCorner position="top-right" size={42} />
-      </div>
-
-      <div>
-        <span className="kh-serif couple-card__role" style={{ letterSpacing: '0.02em', textTransform: 'none' }}>
-          {person.roleKm}
-        </span>
-
-        <h3 className="kh-display couple-card__name-km">{person.nameKm}</h3>
-
-        <KhmerDivider maxWidth={180} />
-
-        {hasParents && (
-          <>
-            {person.birthOrderKm && (
-              <p
-                className="kh-serif"
-                style={{
-                  fontSize: '0.88rem',
-                  color: 'var(--ink-muted)',
-                  marginBottom: '0.45rem',
-                }}
-              >
-                {person.birthOrderKm}
-              </p>
-            )}
-
-            <div
-              style={{
-                padding: '0.75rem 0.85rem',
-                borderRadius: '14px',
-                background: 'rgba(168, 197, 53, 0.1)',
-                border: '1px solid rgba(212, 175, 55, 0.25)',
-                marginBottom: '0.9rem',
-              }}
-            >
-              {hasFather && (
-                <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
-                  {person.fatherTitleKm} {person.fatherNameKm}
-                </p>
-              )}
-
-              {hasFather && hasMother && (
-                <div
-                  style={{
-                    width: '36px',
-                    height: '1px',
-                    background: 'rgba(212, 175, 55, 0.5)',
-                    margin: '0.45rem auto',
-                  }}
-                />
-              )}
-
-              {hasMother && (
-                <p className="kh-serif" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--navy-deep)' }}>
-                  {person.motherTitleKm} {person.motherNameKm}
-                </p>
-              )}
-            </div>
-          </>
-        )}
-      </div>
-
-      <div>
-        {person.bioKm && <p className="kh-body couple-card__bio-km">{person.bioKm}</p>}
-      </div>
-    </div>
-  );
+function toTitleCase(name = '') {
+  return name
+    .toLowerCase()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 export function CoupleSection() {
-  const { couple, images } = weddingConfig;
+  const { couple, dateTime, venue, images } = weddingConfig;
+  const { guest } = useGuest();
+
+  const groomFather = couple.groom.fatherNameEn || 'Mr. ......';
+  const groomMother = couple.groom.motherNameEn || 'Mrs. ......';
+  const brideFather = couple.bride.fatherNameEn || 'Mr. ......';
+  const brideMother = couple.bride.motherNameEn || 'Mrs. ......';
+
+  const startTimeShort = (dateTime.displayTimeEn || '7:00 AM')
+    .split('–')[0]
+    .replace(/^0/, '')
+    .trim();
 
   return (
-    <section
-      id="couple"
-      className="section-shell silk-texture"
-      style={{ backgroundColor: 'var(--cream-silk)' }}
-    >
-      <div className="section-inner">
+    <section id="couple" className="couple-section">
+      {/* Same Luminous Royal Khmer Pavilion Background as Section 1 */}
+      <div className="couple-bg-layer" aria-hidden="true">
+        <img src={images.coverBackground} alt="" className="couple-bg-img" />
+        <div className="couple-bg-scrim" />
+      </div>
+
+      <FloatingPetals count={10} includeMotes />
+
+      <JasmineGarland
+        side="left"
+        className="couple-garland couple-garland--left animate-float-gentle"
+      />
+      <JasmineGarland
+        side="right"
+        className="couple-garland couple-garland--right animate-float-gentle"
+      />
+
+      <div className="section-inner" style={{ maxWidth: '860px' }}>
         <SectionReveal>
-          <div className="section-heading">
-            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
-              សិរីមង្គលគូស្វាមីភរិយា
-            </span>
-            <h2>គូស្វាមីភរិយា និងគ្រួសារទាំងសងខាង</h2>
-            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--ink-muted)' }}>
-              ភ្ជាប់និស្ស័យស្នេហាដ៏បរិសុទ្ធក្រោមពរជ័យពីមាតាបិតា និងញាតិមិត្ត
-            </p>
-            <KhmerDivider maxWidth={280} />
-          </div>
-        </SectionReveal>
-
-        {/* Featured Royal Couple Portrait Medallion */}
-        <SectionReveal delay={0.1}>
-          <div
-            style={{
-              maxWidth: '340px',
-              margin: '0 auto 2.5rem',
-              padding: '8px',
-              borderRadius: '180px 180px 26px 26px',
-              background: 'linear-gradient(155deg, #F5E6B8 0%, #D4AF37 50%, #9C761F 100%)',
-              boxShadow: '0 22px 54px rgba(45, 57, 14, 0.18)',
-            }}
-          >
-            <div
-              style={{
-                aspectRatio: '3 / 4',
-                borderRadius: '172px 172px 20px 20px',
-                overflow: 'hidden',
-                border: '3px solid var(--ivory-pure)',
-              }}
-            >
-              <LuxuryImage
-                src={images.couplePortrait}
-                alt={`${couple.groom.nameKm} និង ${couple.bride.nameKm}`}
-                style={{ width: '100%', height: '100%' }}
-                imgStyle={{ objectPosition: 'center top' }}
-              />
+          <div className="wedding-card-en">
+            <div className="wedding-card-en__corner wedding-card-en__corner--tl">
+              <KbachCorner position="top-left" size={60} />
             </div>
-          </div>
-        </SectionReveal>
+            <div className="wedding-card-en__corner wedding-card-en__corner--tr">
+              <KbachCorner position="top-right" size={60} />
+            </div>
+            <div className="wedding-card-en__corner wedding-card-en__corner--bl">
+              <KbachCorner position="bottom-left" size={60} />
+            </div>
+            <div className="wedding-card-en__corner wedding-card-en__corner--br">
+              <KbachCorner position="bottom-right" size={60} />
+            </div>
 
-        {/* Groom & Bride Cards Side-by-Side on One Row */}
-        <div className="couple-grid">
-          <SectionReveal delay={0.12} style={{ height: '100%' }}>
-            <CoupleCard person={couple.groom} />
-          </SectionReveal>
+            <h2 className="wedding-card-en__title">THE WEDDING OF</h2>
 
-          <SectionReveal delay={0.2} style={{ height: '100%' }}>
-            <CoupleCard person={couple.bride} />
-          </SectionReveal>
-        </div>
+            {/* Two-Column Parents Row */}
+            <div className="wedding-card-en__parents">
+              <div>
+                <p>{groomFather}</p>
+                <p>{groomMother}</p>
+              </div>
+              <div>
+                <p>{brideFather}</p>
+                <p>{brideMother}</p>
+              </div>
+            </div>
 
-        <SectionReveal delay={0.25}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.85rem',
-              marginTop: '2.25rem',
-              color: 'var(--gold-deep)',
-            }}
-          >
-            <Heart size={18} fill="#D4AF37" color="#D4AF37" />
+            {/* Formal Invitation Lines */}
+            <p className="wedding-card-en__invite">
+              We cordially invite you to celebrate
+              <br />
+              the wedding of our children.
+            </p>
+
+            {guest && (
+              <p
+                className="en-serif"
+                style={{
+                  fontSize: '1.05rem',
+                  color: '#FFFDF9',
+                  marginTop: '-0.85rem',
+                  marginBottom: '1.4rem',
+                  fontWeight: 600,
+                }}
+              >
+                Honored Guest: <span style={{ color: 'var(--gold-light)' }}>{guest.fullName}</span>
+              </p>
+            )}
+
+            {/* Two-Column Groom & Bride Calligraphic Names */}
+            <div className="wedding-card-en__couple">
+              <div>
+                <p className="wedding-card-en__role">THE GROOM</p>
+                <p className="champagne-shimmer-text wedding-card-en__script-name">
+                  {toTitleCase(couple.groom.nameEn)}
+                </p>
+              </div>
+
+              <div>
+                <p className="wedding-card-en__role">THE BRIDE</p>
+                <p className="champagne-shimmer-text wedding-card-en__script-name">
+                  {toTitleCase(couple.bride.nameEn)}
+                </p>
+              </div>
+            </div>
+
+            {/* Date, Time & Venue */}
+            <div className="wedding-card-en__details">
+              <p style={{ color: 'var(--gold-light)', fontWeight: 600 }}>
+                On {dateTime.displayDateEn} · {startTimeShort}
+              </p>
+              <p>At {venue.nameEn}</p>
+            </div>
+
+            {/* Ornamental Diamond Divider */}
+            <div className="wedding-card-en__divider" aria-hidden="true">
+              <span className="wedding-card-en__line" />
+              <svg width="54" height="16" viewBox="0 0 54 16" fill="none">
+                <path d="M9 4 L12 8 L9 12 L6 8 Z" fill="#D4AF37" />
+                <path d="M27 2 L33 8 L27 14 L21 8 Z" fill="#F5E6B8" stroke="#D4AF37" strokeWidth="1.4" />
+                <path d="M45 4 L48 8 L45 12 L42 8 Z" fill="#D4AF37" />
+              </svg>
+              <span className="wedding-card-en__line wedding-card-en__line--right" />
+            </div>
           </div>
         </SectionReveal>
       </div>
