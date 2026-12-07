@@ -189,29 +189,32 @@
 .welcome-couple-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(0.45rem, 2.2vw, 1.35rem);
+  align-items: end;
+  gap: clamp(0.28rem, 2vw, 1.35rem);
   max-width: 640px;
   margin: 0 auto 1.2rem;
 }
 
 .welcome-couple-role {
-  font-size: clamp(0.8rem, 2vw, 0.94rem);
+  font-size: clamp(0.74rem, 2vw, 0.94rem);
   color: #cfe088;
   font-weight: 600;
   margin-bottom: 0.25rem;
+  white-space: nowrap;
 }
 
 .welcome-couple-name {
-  font-size: clamp(1.06rem, 3.2vw, 1.62rem);
+  font-size: clamp(0.84rem, 3.6vw, 1.62rem);
   line-height: 1.85;
+  white-space: nowrap;
 }
 
 .welcome-couple-connector {
-  font-size: clamp(0.84rem, 2vw, 0.98rem);
+  font-size: clamp(0.72rem, 2vw, 0.98rem);
   color: var(--gold-champagne);
   font-weight: 600;
-  padding-top: 1.1rem;
+  padding-bottom: 0.35rem;
+  white-space: nowrap;
 }
 
 .welcome-details-block {
