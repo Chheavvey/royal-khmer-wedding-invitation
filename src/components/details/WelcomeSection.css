@@ -114,28 +114,27 @@
 }
 
 .welcome-parents-col {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: clamp(0.32rem, 1.2vw, 0.55rem);
+  row-gap: 0.12rem;
+  align-items: baseline;
   text-align: left;
-  gap: 0.12rem;
-}
-
-.welcome-parent-name {
-  color: rgba(247, 250, 238, 0.94);
-  line-height: 1.95;
-  white-space: nowrap;
 }
 
 .welcome-parent-title {
   font-size: clamp(0.82rem, 2.25vw, 1.06rem);
   font-weight: 500;
   color: rgba(245, 230, 184, 0.92);
+  line-height: 1.95;
+  white-space: nowrap;
 }
 
 .welcome-parent-given {
   font-size: clamp(0.74rem, 2.15vw, 1.04rem);
   color: rgba(252, 244, 222, 0.92);
+  line-height: 1.95;
+  white-space: nowrap;
 }
 
 .welcome-invite-heading {

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Bokor&family=Freehand&family=Moulpali&family=Siemreap&display=swap');
 :root {
   /* Royal Khmer ស៊ីលៀប (#A8C535 Olive-Chartreuse) + Champagne Gold Palette */
   --navy-obsidian: #1e2609;
@@ -45,6 +46,13 @@
   --font-kh-display: 'Moul', 'Noto Serif Khmer', serif;
   --font-kh-serif: 'Noto Serif Khmer', 'Kantumruy Pro', serif;
   --font-kh-sans: 'Kantumruy Pro', 'Noto Serif Khmer', sans-serif;
+
+  --font-kh-battambang: 'Battambang', var(--font-kh-sans);
+  --font-kh-siemreap: 'Siemreap', var(--font-kh-sans);
+  --font-kh-bokor: 'Bokor', var(--font-kh-display);
+  --font-kh-moulpali: 'Moulpali', var(--font-kh-display);
+  --font-kh-freehand: 'Freehand', var(--font-kh-display);
+
   --font-en-display: 'Cinzel', 'Cormorant Garamond', serif;
   --font-en-serif: 'Cormorant Garamond', Georgia, serif;
   --font-en-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -62,4 +70,5 @@
   --radius-lg: 24px;
   --radius-arch: 180px 180px 18px 18px;
   --container-max: 1140px;
+
 }

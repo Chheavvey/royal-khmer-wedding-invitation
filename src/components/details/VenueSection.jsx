@@ -161,9 +161,10 @@ export function VenueSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-royal-outline"
+                  style={{ flex: '1 1 180px' }}
                 >
                   <ExternalLink size={16} />
-                  <span className="kh-body">បើកផែនទីធំ</span>
+                  <span className="kh-body" >បើកផែនទីធំ</span>
                 </a>
               </div>
             </div>

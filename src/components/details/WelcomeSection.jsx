@@ -29,12 +29,10 @@ function parseParentParts(title, name, fallbackTitle) {
 
 function ParentNameLine({ parts }) {
   return (
-    <p className="welcome-parent-name">
-      {parts.honorific && (
-        <span className="kh-serif welcome-parent-title">{parts.honorific} </span>
-      )}
+    <>
+      <span className="kh-serif welcome-parent-title">{parts.honorific}</span>
       <span className="kh-display welcome-parent-given">{parts.givenName}</span>
-    </p>
+    </>
   );
 }
 
@@ -132,7 +130,7 @@ export function WelcomeSection() {
             {messages.welcomeTitleKm}
           </h2>
 
-          {guest && (
+          {/* {guest && (
             <div className="welcome-guest-honorific">
               <span className="kh-serif welcome-guest-honorific__label">
                 ជូនចំពោះភ្ញៀវកិត្តិយស
@@ -142,7 +140,7 @@ export function WelcomeSection() {
                 លេខកូដធៀប៖ {guest.guestCode} • សម្រាប់ភ្ញៀវចំនួន {guest.invitedCount} នាក់
               </span>
             </div>
-          )}
+          )} */}
 
           {/* Formal Invitation Message */}
           <p className="kh-body welcome-formal-body">{messages.welcomeBodyKm}</p>

@@ -130,23 +130,26 @@ export function CoverPage() {
 
           <KhmerDivider maxWidth={260} />
 
-          {/* Wedding Date Pill */}
-          <motion.div {...textReveal(0.55)} className="cover-date-badge">
-            <span className="kh-serif" style={{ fontSize: '0.96rem', color: 'var(--gold-light)' }}>
-              {dateTime.displayDateKm}
-            </span>
-            <span className="kh-body" style={{ fontSize: '0.78rem', color: 'var(--gold-champagne)' }}>
-              {dateTime.displayTimeKm}
-            </span>
-          </motion.div>
+         
 
           {/* Personalized Guest Honorific Badge (shown when opened via ?guest=GUEST_ID) */}
           {guest && (
             <motion.div {...textReveal(0.6)} className="cover-guest-badge">
-              <span className="kh-serif cover-guest-badge__label">សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស</span>
-              <strong className="kh-serif cover-guest-badge__name">{guest.fullName}</strong>
+              <span className="kh-serif cover-guest-badge__label">សូមគោរពអញ្ជើញ</span>
+              <strong className="kh-display cover-guest-badge__name" style={{color:'#f0d4d4',fontSize:'1.25rem',textShadow:'0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2)'}}>
+                {guest.fullName}
+              </strong>
             </motion.div>
           )}
+           {/* Wedding Date Pill */}
+          <motion.div {...textReveal(0.55)} className="cover-date-badge">
+            <span className="kh-serif " style={{ fontSize: '0.96rem', color: 'var(--gold-light)' }}>
+              {dateTime.displayDateKm}
+            </span>
+            {/* <span className="kh-body" style={{ fontSize: '0.78rem', color: 'var(--gold-champagne)' }}>
+              {dateTime.displayTimeKm}
+            </span> */}
+          </motion.div>
 
           {/* Khmer Greeting Message */}
           <motion.p {...textReveal(0.65)} className="cover-greeting kh-body">
