@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { weddingConfig } from '../../config/weddingConfig';
 import { useGuest } from '../../context/GuestContext';
 import { FloatingPetals } from '../common/FloatingPetals';
@@ -37,10 +37,8 @@ function ParentNameLine({ parts }) {
 }
 
 export function WelcomeSection() {
-  const { meta, couple, dateTime, venue, messages, images } = weddingConfig;
+  const { meta, couple, dateTime, venue, messages } = weddingConfig;
   const { guest } = useGuest();
-  const { scrollY } = useScroll();
-  const bgY = useTransform(scrollY, [0, 650], [0, 90]);
 
   const groomFather = parseParentParts(
     couple.groom.fatherTitleKm,
@@ -65,20 +63,6 @@ export function WelcomeSection() {
 
   return (
     <section id="welcome" className="welcome-section">
-      {/* Previous Luminous Royal Khmer Pavilion Background with Subtle Parallax */}
-      <motion.div
-        aria-hidden="true"
-        className="welcome-bg-parallax"
-        style={{ y: bgY }}
-      >
-        <img
-          src={images.coverBackground}
-          alt=""
-          className="welcome-bg-img"
-        />
-        <div className="welcome-bg-scrim" />
-      </motion.div>
-
       <FloatingPetals count={10} includeMotes />
 
       <JasmineGarland

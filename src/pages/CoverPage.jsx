@@ -136,7 +136,7 @@ export function CoverPage() {
           {guest && (
             <motion.div {...textReveal(0.6)} className="cover-guest-badge">
               <span className="kh-serif cover-guest-badge__label">សូមគោរពអញ្ជើញ</span>
-              <strong className="kh-display cover-guest-badge__name" style={{color:'#f0d4d4',fontSize:'1.25rem',textShadow:'0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2)'}}>
+              <strong className="kh-display cover-guest-badge__name" style={{color:'#e0f4e0',fontSize:'1.25rem',textShadow:'0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2)'}}>
                 {guest.fullName}
               </strong>
             </motion.div>

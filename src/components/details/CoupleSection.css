@@ -1,7 +1,7 @@
 .couple-section {
   position: relative;
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(0.9rem, 3.5vw, 2rem);
-  background-color: #212a0a;
+  padding: clamp(2.5rem, 5.5vw, 4.5rem) clamp(0.9rem, 3.5vw, 2rem);
+  background: transparent;
   overflow: hidden;
 }
 

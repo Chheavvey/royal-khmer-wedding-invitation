@@ -20,7 +20,7 @@ function formatEnglishParent(name = '', defaultTitle = 'Mr.') {
 }
 
 export function CoupleSection() {
-  const { couple, dateTime, venue, images } = weddingConfig;
+  const { couple, dateTime, venue } = weddingConfig;
   const { guest } = useGuest();
 
   const groomFather = formatEnglishParent(couple.groom.fatherNameEn, 'Mr.');
@@ -35,13 +35,7 @@ export function CoupleSection() {
 
   return (
     <section id="couple" className="couple-section">
-      {/* Same Luminous Royal Khmer Pavilion Background as Section 1 */}
-      <div className="couple-bg-layer" aria-hidden="true">
-        <img src={images.coverBackground} alt="" className="couple-bg-img" />
-        <div className="couple-bg-scrim" />
-      </div>
-
-      <FloatingPetals count={10} includeMotes />
+      <FloatingPetals count={8} includeMotes />
 
       <JasmineGarland
         side="left"

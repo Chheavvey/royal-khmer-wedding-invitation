@@ -47,7 +47,7 @@ function buildMonthCalendar(isoString) {
 }
 
 export function CountdownSection() {
-  const { dateTime, images } = weddingConfig;
+  const { dateTime } = weddingConfig;
   const { days, hours, minutes, seconds, isCompleted } = useCountdown(dateTime.iso);
 
   const calendar = useMemo(() => buildMonthCalendar(dateTime.iso), [dateTime.iso]);
@@ -61,12 +61,6 @@ export function CountdownSection() {
 
   return (
     <section id="countdown" className="countdown-section">
-      {/* Cohesive Royal Khmer Pavilion Background matching Welcome & Couple Sections */}
-      <div className="countdown-bg-layer" aria-hidden="true">
-        <img src={images.coverBackground} alt="" className="countdown-bg-img" />
-        <div className="countdown-bg-scrim" />
-      </div>
-
       <JasmineGarland
         side="left"
         className="countdown-garland countdown-garland--left animate-float-gentle"
