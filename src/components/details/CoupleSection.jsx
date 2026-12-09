@@ -83,13 +83,13 @@ export function CoupleSection() {
             </div>
 
             {/* Formal Invitation Lines */}
-            <p className="wedding-card-en__invite">
+            {/* <p className="wedding-card-en__invite">
               We cordially invite you to celebrate
               <br />
               the wedding of our children.
-            </p>
+            </p> */}
 
-            {guest && (
+            {/* {guest && (
               <p
                 className="en-serif"
                 style={{
@@ -102,7 +102,7 @@ export function CoupleSection() {
               >
                 Honored Guest: <span style={{ color: 'var(--gold-light)' }}>{guest.fullName}</span>
               </p>
-            )}
+            )} */}
 
             {/* Two-Column Groom & Bride Calligraphic Names */}
             <div className="wedding-card-en__couple">
