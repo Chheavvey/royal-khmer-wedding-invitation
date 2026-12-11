@@ -135,7 +135,7 @@ export function FooterSection() {
           </button>
         </div>
 
-        <p className="kh-body" style={{ fontSize: '0.78rem', color: 'rgba(230, 201, 122, 0.65)' }}>
+        {/* <p className="kh-body" style={{ fontSize: '0.78rem', color: 'rgba(230, 201, 122, 0.65)' }}>
           {meta.hashtag} • រៀបចំដោយក្ដីស្រឡាញ់ និងការគោរពប្រពៃណីជាតិខ្មែរ •{' '}
           <Link
             to="/admin"
@@ -143,7 +143,7 @@ export function FooterSection() {
           >
             គ្រប់គ្រងភ្ញៀវ
           </Link>
-        </p>
+        </p> */}
       </div>
     </footer>
   );

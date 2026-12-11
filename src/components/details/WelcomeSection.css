@@ -239,6 +239,54 @@
   color: var(--gold-light);
 }
 
+/* Classic 3-Part Royal Khmer Date Crest (Month / Weekday - Day - Time / Year) */
+.welcome-date-crest {
+  max-width: 440px;
+  margin: 0.7rem auto 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-date-crest__month {
+  font-size: clamp(0.95rem, 2.5vw, 1.24rem);
+  color: var(--gold-light);
+  line-height: 1.5;
+  margin-bottom: 0.1rem;
+}
+
+.welcome-date-crest__middle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.6rem, 2.5vw, 1.35rem);
+}
+
+.welcome-date-crest__wing {
+  padding: clamp(0.32rem, 1vw, 0.48rem) 0.25rem;
+  border-top: 1.2px solid rgba(212, 175, 55, 0.72);
+  border-bottom: 1.2px solid rgba(212, 175, 55, 0.72);
+  font-size: clamp(0.78rem, 2.2vw, 1.04rem);
+  font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.welcome-date-crest__day {
+  font-size: clamp(2.15rem, 6.8vw, 3.45rem);
+  line-height: 1.28;
+  padding: 0 0.15rem;
+}
+
+.welcome-date-crest__year {
+  font-size: clamp(0.96rem, 2.6vw, 1.26rem);
+  color: var(--gold-light);
+  line-height: 1.5;
+  margin-top: 0.12rem;
+}
+
 .welcome-closing {
   font-size: clamp(0.94rem, 2.3vw, 1.08rem);
   font-weight: 700;

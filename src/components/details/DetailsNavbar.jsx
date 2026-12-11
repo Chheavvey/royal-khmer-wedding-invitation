@@ -11,7 +11,6 @@ const navLinks = [
   { href: '#schedule', labelKm: 'កម្មវិធីពិធី' },
   { href: '#venue', labelKm: 'ទីតាំង' },
   { href: '#gallery', labelKm: 'រូបភាព' },
-  { href: '#rsvp', labelKm: 'បញ្ជាក់ការចូលរួម' },
 ];
 
 export function DetailsNavbar() {

@@ -169,9 +169,9 @@
 }
 
 .wedding-calendar-card__month {
-  font-family: var(--font-kh-serif);
-  font-size: clamp(1.08rem, 2.8vw, 1.35rem);
-  font-weight: 700;
+  font-family: 'Khmer OS Battambang', 'Battambang', serif;
+  font-size: clamp(1.12rem, 2.9vw, 1.38rem);
+  font-weight: 400;
   color: var(--gold-light);
   margin-bottom: clamp(1.1rem, 3vw, 1.5rem);
 }
@@ -186,17 +186,17 @@
 }
 
 .wedding-calendar-weekday {
-  font-family: var(--font-kh-serif);
-  font-size: clamp(0.84rem, 2.2vw, 1rem);
-  font-weight: 700;
+  font-family: 'Khmer OS Battambang', 'Battambang', serif;
+  font-size: clamp(0.86rem, 2.2vw, 1.02rem);
+  font-weight: 400;
   color: #cfe088;
   padding-bottom: 0.35rem;
 }
 
 .wedding-calendar-day {
-  font-family: var(--font-kh-serif);
-  font-size: clamp(0.88rem, 2.2vw, 1.02rem);
-  font-weight: 500;
+  font-family: 'Khmer OS Battambang', 'Battambang', serif;
+  font-size: clamp(0.9rem, 2.2vw, 1.04rem);
+  font-weight: 400;
   color: rgba(247, 250, 238, 0.92);
   min-width: clamp(34px, 7vw, 44px);
   height: clamp(32px, 6.2vw, 38px);
@@ -214,6 +214,33 @@
   box-shadow:
     0 6px 18px rgba(212, 175, 55, 0.45),
     0 0 0 2px rgba(168, 197, 53, 0.35);
+}
+
+.wedding-calendar-footer {
+  margin-top: clamp(1.1rem, 2.8vw, 1.5rem);
+  padding-top: clamp(0.85rem, 2.2vw, 1.1rem);
+  border-top: 1px solid rgba(212, 175, 55, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.wedding-calendar-footer__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f5e6b8 0%, #d4af37 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.65);
+  flex-shrink: 0;
+}
+
+.wedding-calendar-footer__date {
+  font-family: 'Khmer OS Battambang', 'Battambang', serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+  font-weight: 400;
+  color: var(--gold-light);
 }
 
 @media (max-width: 520px) {

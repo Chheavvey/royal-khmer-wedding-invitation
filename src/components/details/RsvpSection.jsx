@@ -138,9 +138,9 @@ export function RsvpSection() {
       <div className="section-inner" style={{ maxWidth: '1040px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+            {/* <span className="kh-body" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
               សូមមេត្តាឆ្លើយតប
-            </span>
+            </span> */}
             <h2>ការបញ្ជាក់ការចូលរួម</h2>
             <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.88)' }}>
               សូមមេត្តាបញ្ជាក់វត្តមាន និងផ្ញើពាក្យជូនពរដ៏មានតម្លៃដល់គូស្វាមីភរិយាថ្មី

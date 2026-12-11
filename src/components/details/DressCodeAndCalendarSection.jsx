@@ -99,9 +99,9 @@ export function DressCodeAndCalendarSection() {
         {/* Dress Code Palette */}
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+            {/* <span className="kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' ,color: 'rgba(247, 250, 238, 0.88)' }}>
               <Shirt size={14} /> ពណ៌សម្លៀកបំពាក់
-            </span>
+            </span> */}
             <h2>{dressCode.titleKm}</h2>
             <KhmerDivider maxWidth={280} />
             <p

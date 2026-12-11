@@ -153,6 +153,13 @@ export function CountdownSection() {
                 )
               )}
             </div>
+
+            <div className="wedding-calendar-footer">
+              <span className="wedding-calendar-footer__dot" aria-hidden="true" />
+              <span className="kh-serif wedding-calendar-footer__date">
+                {dateTime.displayDateKm}
+              </span>
+            </div>
           </div>
         </SectionReveal>
       </div>

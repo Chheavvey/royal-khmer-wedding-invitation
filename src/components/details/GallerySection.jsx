@@ -147,12 +147,17 @@ function GoldStar({ size = 16, className = '' }) {
 }
 
 export function GallerySection() {
-  const { gallery } = weddingConfig.images;
+  const { gallery, carouselGallery = [] } = weddingConfig.images;
+  const allLightboxPhotos = [...gallery, ...carouselGallery];
+
   const [activeIndex, setActiveIndex] = useState(null);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 640 : false
   );
   const touchStartX = useRef(null);
+  const carouselTouchX = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
   const isOpen = activeIndex !== null;
@@ -164,16 +169,51 @@ export function GallerySection() {
   }, []);
 
   const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === null ? 0 : (prev + 1) % gallery.length));
-  }, [gallery.length]);
+    setActiveIndex((prev) => (prev === null ? 0 : (prev + 1) % allLightboxPhotos.length));
+  }, [allLightboxPhotos.length]);
 
   const goPrev = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? 0 : (prev - 1 + gallery.length) % gallery.length
+      prev === null ? 0 : (prev - 1 + allLightboxPhotos.length) % allLightboxPhotos.length
     );
-  }, [gallery.length]);
+  }, [allLightboxPhotos.length]);
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
+
+  const carouselNext = useCallback(() => {
+    if (carouselGallery.length === 0) return;
+    setCarouselIndex((prev) => (prev + 1) % carouselGallery.length);
+  }, [carouselGallery.length]);
+
+  const carouselPrev = useCallback(() => {
+    if (carouselGallery.length === 0) return;
+    setCarouselIndex((prev) => (prev - 1 + carouselGallery.length) % carouselGallery.length);
+  }, [carouselGallery.length]);
+
+  // Auto-advance Coverflow Carousel every 5 seconds (pauses on hover, lightbox open, or reduced motion)
+  useEffect(() => {
+    if (carouselGallery.length <= 1 || isCarouselPaused || isOpen || prefersReducedMotion) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setCarouselIndex((prev) => (prev + 1) % carouselGallery.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [carouselGallery.length, carouselIndex, isCarouselPaused, isOpen, prefersReducedMotion]);
+
+  const handleCarouselTouchStart = (e) => {
+    carouselTouchX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleCarouselTouchEnd = (e) => {
+    if (carouselTouchX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? carouselTouchX.current;
+    const delta = endX - carouselTouchX.current;
+    carouselTouchX.current = null;
+    if (Math.abs(delta) < 38) return;
+    if (delta < 0) carouselNext();
+    else carouselPrev();
+  };
 
   // Keyboard Navigation (Escape, ArrowLeft, ArrowRight)
   useEffect(() => {
@@ -207,7 +247,7 @@ export function GallerySection() {
     else goPrev();
   };
 
-  const activePhoto = activeIndex !== null ? gallery[activeIndex] : null;
+  const activePhoto = activeIndex !== null ? allLightboxPhotos[activeIndex] : null;
 
   return (
     <section
@@ -218,8 +258,8 @@ export function GallerySection() {
         <SectionReveal>
           <div className="section-heading">
             <span
-              className="eyebrow kh-serif"
-              style={{ letterSpacing: '0.04em', textTransform: 'none' }}
+              className="kh-serif"
+              style={{ letterSpacing: '0.04em', textTransform: 'none' ,color: 'rgba(245, 230, 184, 0.85)' }}
             >
               អនុស្សាវរីយ៍ដ៏ផ្អែមល្ហែម
             </span>
@@ -362,6 +402,86 @@ export function GallerySection() {
             })}
           </div>
         </div>
+
+        {/* Additional 3D Coverflow Photo Carousel */}
+        {carouselGallery.length > 0 && (
+          <SectionReveal delay={0.12}>
+            <div className="gallery-coverflow-wrap">
+              <div
+                className="gallery-coverflow-stage"
+                onMouseEnter={() => setIsCarouselPaused(true)}
+                onMouseLeave={() => setIsCarouselPaused(false)}
+                onTouchStart={handleCarouselTouchStart}
+                onTouchEnd={handleCarouselTouchEnd}
+              >
+                {carouselGallery.map((photo, idx) => {
+                  const total = carouselGallery.length;
+                  let delta = idx - carouselIndex;
+                  if (delta > total / 2) delta -= total;
+                  if (delta < -total / 2) delta += total;
+
+                  let slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--far-next';
+                  let handleClick = () => setCarouselIndex(idx);
+
+                  if (delta === 0) {
+                    slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--active';
+                    handleClick = () => setActiveIndex(gallery.length + idx);
+                  } else if (delta === -1) {
+                    slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--prev';
+                    handleClick = carouselPrev;
+                  } else if (delta === 1) {
+                    slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--next';
+                    handleClick = carouselNext;
+                  } else if (delta < -1) {
+                    slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--far-prev';
+                  }
+
+                  const isNear = Math.abs(delta) <= 2;
+
+                  return (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      onClick={handleClick}
+                      className={slideClass}
+                      aria-label={photo.titleKm}
+                      tabIndex={Math.abs(delta) <= 1 ? 0 : -1}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.titleKm}
+                        loading={isNear ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={carouselPrev}
+                  aria-label="រូបភាពមុន"
+                  className="gallery-coverflow-nav gallery-coverflow-nav--prev"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={carouselNext}
+                  aria-label="រូបភាពបន្ទាប់"
+                  className="gallery-coverflow-nav gallery-coverflow-nav--next"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+
+              <div className="gallery-coverflow-counter">
+                {carouselIndex + 1} / {carouselGallery.length}
+              </div>
+            </div>
+          </SectionReveal>
+        )}
       </div>
 
       {/* Full-Screen Interactive Lightbox (Preserved Intact) */}
@@ -417,7 +537,7 @@ export function GallerySection() {
                   background: 'rgba(45, 57, 14, 0.78)',
                 }}
               >
-                {activeIndex + 1} / {gallery.length}
+                {activeIndex + 1} / {allLightboxPhotos.length}
               </span>
 
               <button

@@ -44,10 +44,10 @@
 
   /* Typography */
   --font-kh-display: 'Moul', 'Noto Serif Khmer', serif;
-  --font-kh-serif: 'Noto Serif Khmer', 'Kantumruy Pro', serif;
-  --font-kh-sans: 'Kantumruy Pro', 'Noto Serif Khmer', sans-serif;
+  --font-kh-serif: 'Khmer OS Battambang', 'Battambang', 'Noto Serif Khmer', serif;
+  --font-kh-sans: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', sans-serif;
 
-  --font-kh-battambang: 'Battambang', var(--font-kh-sans);
+  --font-kh-battambang: 'Khmer OS Battambang', 'Battambang', sans-serif;
   --font-kh-siemreap: 'Siemreap', var(--font-kh-sans);
   --font-kh-bokor: 'Bokor', var(--font-kh-display);
   --font-kh-moulpali: 'Moulpali', var(--font-kh-display);

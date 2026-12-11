@@ -9,6 +9,56 @@ import {
 } from '../common/KhmerOrnaments';
 import './WelcomeSection.css';
 
+const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+const KHMER_WEEKDAYS_FULL = [
+  'ថ្ងៃអាទិត្យ',
+  'ថ្ងៃច័ន្ទ',
+  'ថ្ងៃអង្គារ',
+  'ថ្ងៃពុធ',
+  'ថ្ងៃព្រហស្បតិ៍',
+  'ថ្ងៃសុក្រ',
+  'ថ្ងៃសៅរ៍',
+];
+const KHMER_MONTHS_FULL = [
+  'ខែមករា',
+  'ខែកុម្ភៈ',
+  'ខែមីនា',
+  'ខែមេសា',
+  'ខែឧសភា',
+  'ខែមិថុនា',
+  'ខែកក្កដា',
+  'ខែសីហា',
+  'ខែកញ្ញា',
+  'ខែតុលា',
+  'ខែវិច្ឆិកា',
+  'ខែធ្នូ',
+];
+
+function toKhmerNum(value) {
+  return String(value).replace(/\d/g, (d) => KHMER_DIGITS[Number(d)]);
+}
+
+function buildKhmerDateCrest(iso, displayTimeKm = '') {
+  const [y, m, d] = String(iso || '2027-01-20')
+    .slice(0, 10)
+    .split('-')
+    .map(Number);
+  const dateObj = new Date(y, (m || 1) - 1, d || 1);
+  const startTimeRaw = String(displayTimeKm || 'ម៉ោង ៥:០០ ល្ងាច')
+    .replace(/^វេលា/, '')
+    .split('–')[0]
+    .replace(':០០', '')
+    .trim();
+
+  return {
+    monthKm: KHMER_MONTHS_FULL[(m || 1) - 1] || 'ខែមករា',
+    weekdayKm: KHMER_WEEKDAYS_FULL[dateObj.getDay()] || 'ថ្ងៃពុធ',
+    dayKm: toKhmerNum(d || 20),
+    yearKm: toKhmerNum(y || 2027),
+    timeKm: startTimeRaw || 'ម៉ោង ៥ ល្ងាច',
+  };
+}
+
 const KHMER_HONORIFIC_REGEX =
   /^(សម្តេច|ឯកឧត្តម|លោកជំទាវ|អ្នកឧកញ៉ា|លោកឧកញ៉ា|ឧកញ៉ា|លោកស្រី|លោក)\s+(.+)$/;
 
@@ -59,6 +109,11 @@ export function WelcomeSection() {
     couple.bride.motherTitleKm,
     couple.bride.motherNameKm,
     'លោកស្រី'
+  );
+
+  const dateCrest = buildKhmerDateCrest(
+    dateTime.iso,
+    dateTime.crestTimeKm || dateTime.displayTimeKm
   );
 
   return (
@@ -153,7 +208,22 @@ export function WelcomeSection() {
           {/* Date, Time & Venue Summary */}
           <div className="welcome-details-block kh-body ">
             <p>ដែលនឹងប្រព្រឹត្តទៅនៅ</p>
-            <p className="welcome-details-strong">{dateTime.displayDateKm}</p>
+
+            {/* Classic 3-Part Khmer Royal Date Crest */}
+            <div className="welcome-date-crest" aria-label={dateTime.displayDateKm}>
+              <div className="kh-display welcome-date-crest__month">{dateCrest.monthKm}</div>
+
+              <div className="welcome-date-crest__middle">
+                <div className="kh-serif welcome-date-crest__wing">{dateCrest.weekdayKm}</div>
+                <div className="kh-display champagne-shimmer-text welcome-date-crest__day">
+                  {dateCrest.dayKm}
+                </div>
+                <div className="kh-serif welcome-date-crest__wing">{dateCrest.timeKm}</div>
+              </div>
+
+              <div className="kh-display welcome-date-crest__year">{dateCrest.yearKm}</div>
+            </div>
+
             <p>{dateTime.displayLunarKm}</p>
             {/* <p className="welcome-details-strong">{dateTime.displayTimeKm}</p> */}
             <p style={{ marginTop: '0.25rem' }}>ស្ថិតនៅ {venue.nameKm}</p>

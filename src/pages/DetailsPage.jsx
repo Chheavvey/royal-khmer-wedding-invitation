@@ -9,7 +9,6 @@ import { ScheduleSection } from '../components/details/ScheduleSection';
 import { VenueSection } from '../components/details/VenueSection';
 import { GallerySection } from '../components/details/GallerySection';
 import { DressCodeAndCalendarSection } from '../components/details/DressCodeAndCalendarSection';
-import { RsvpSection } from '../components/details/RsvpSection';
 import { FooterSection } from '../components/details/FooterSection';
 import './DetailsPage.css';
 
@@ -54,7 +53,6 @@ export function DetailsPage() {
         <VenueSection />
         <GallerySection />
         <DressCodeAndCalendarSection />
-        <RsvpSection />
       </main>
       <FooterSection />
     </motion.div>

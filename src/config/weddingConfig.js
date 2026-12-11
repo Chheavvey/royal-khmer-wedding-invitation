@@ -26,6 +26,7 @@ export const weddingConfig = {
     displayLunarKm: 'ត្រូវនឹងថ្ងៃ ១៣កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០',
     displayTimeEn: '07:00 AM – 10:00 PM',
     displayTimeKm: 'វេលាម៉ោង ៧:០០ ព្រឹក – ១០:០០ យប់',
+    crestTimeKm: 'ម៉ោង ៥ ល្ងាច',
     timezone: 'Asia/Phnom_Penh',
   },
 
@@ -138,6 +139,45 @@ export const weddingConfig = {
         titleEn: 'Timeless Khmer Heritage',
         captionKm: 'សម្រស់ឈុតប្រពៃណីខ្មែរ និងសក្ខីភាពនៃសេចក្ដីស្រឡាញ់ដ៏ស្ថិតស្ថេរមុខប្រាសាទអង្គរវត្ត',
         aspect: 'portrait',
+      },
+    ],
+    // Additional Pre-Wedding Photos for the 3D Coverflow Carousel Slider
+    carouselGallery: [
+      {
+        id: 'carousel-1',
+        src: '/images/VEN78193 copy 2.jpg',
+        titleKm: 'អនុស្សាវរីយ៍ស្នេហាទី១',
+        captionKm: 'ស្នាមញញឹមនៃក្ដីស្រឡាញ់ដ៏បរិសុទ្ធ',
+      },
+      {
+        id: 'carousel-2',
+        src: '/images/VEN78328 copy 2.jpg',
+        titleKm: 'អនុស្សាវរីយ៍ស្នេហាទី២',
+        captionKm: 'ដំណើររួមគ្នាក្រោមពន្លឺសិរីមង្គល',
+      },
+      {
+        id: 'carousel-3',
+        src: '/images/VEN78453 copy 2.jpg',
+        titleKm: 'អនុស្សាវរីយ៍ស្នេហាទី៣',
+        captionKm: 'ក្ដីស្រឡាញ់ស្ថិតស្ថេរក្រោមម្លប់អង្គរ',
+      },
+      {
+        id: 'carousel-4',
+        src: '/images/VEN78774 copy 2.jpg',
+        titleKm: 'អនុស្សាវរីយ៍ស្នេហាទី៤',
+        captionKm: 'ភាពកក់ក្ដៅ និងសុភមង្គលនៃគូស្វាមីភរិយា',
+      },
+      {
+        id: 'carousel-5',
+        src: '/images/VEN78874 copy 2.jpg',
+        titleKm: 'អនុស្សាវរីយ៍ស្នេហាទី៥',
+        captionKm: 'សក្ខីភាពនៃនិស្ស័យស្នេហ៍អស់មួយជីវិត',
+      },
+      {
+        id: 'carousel-6',
+        src: '/images/VEN78756 copy 2.jpg',
+        titleKm: 'អនុស្សាវរីយ៍ស្នេហាទី៦',
+        captionKm: 'សិរីមង្គលអាពាហ៍ពិពាហ៍ ឈាវវៃ និង កញ្ជនា',
       },
     ],
   },
