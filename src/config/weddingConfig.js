@@ -344,19 +344,19 @@ export const weddingConfig = {
   weddingGift: {
     titleKm: 'ចំណងដៃ',
     subtitleKm: 'ភ្ញៀវកិត្តិយសអាចផ្ញើចំណងដៃតាមរយៈ QR ខាងក្រោម',
-    bankName: 'ABA Bank',
+    bankName: 'KHQR',
     accountName: 'PANN CHHEAV VEY & RA KANHNA',
-    khrAccount: '017 498 190',
-    usdAccount: '012 384 126',
-    qrImage: '/images/aba-qr-only.png',
-    downloadQrImage: '/images/aba-qr.jpg',
+    khrAccount: '090474508',
+    usdAccount: '090474508',
+    qrImage: '/images/khqr-only.png',
+    downloadQrImage: '/images/khqr-full.jpg',
     monogram: 'C&K',
   },
 
   // 11. Social & Contact Links (Footer)
   socialLinks: [
-    { label: 'ហ្វេសប៊ុក', href: 'https://facebook.com', icon: 'facebook' },
+    { label: 'ហ្វេសប៊ុក', href: 'https://facebook.com/chheavvey.pann', icon: 'facebook' },
     { label: 'អ៊ីនស្តាក្រាម', href: 'https://instagram.com', icon: 'instagram' },
-    { label: 'តេឡេក្រាម', href: 'https://t.me', icon: 'send' },
+    { label: 'តេឡេក្រាម', href: 'https://t.me/chheavvey_pann', icon: 'send' },
   ],
 };

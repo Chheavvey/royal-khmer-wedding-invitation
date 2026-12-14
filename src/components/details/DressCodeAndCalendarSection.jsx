@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Download, Search, Shirt, X } from 'lucide-react';
+import { Check, Copy, Download, Link2, MessageCircle, Search, Send, Share2, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { KbachCorner, KhmerDivider } from '../common/KhmerOrnaments';
 import { SectionReveal } from '../common/SectionReveal';
@@ -70,7 +70,10 @@ export function DressCodeAndCalendarSection() {
   const { dressCode, weddingGift } = weddingConfig;
   const [qrFailed, setQrFailed] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
   const [copiedField, setCopiedField] = useState('');
+  const preloadedQrFileRef = useRef(null);
 
   const handleCopyAccount = async (value, fieldKey) => {
     const clean = String(value || '').replace(/\s+/g, '');
@@ -85,6 +88,91 @@ export function DressCodeAndCalendarSection() {
 
   const hasRealQr = Boolean(weddingGift?.qrImage && !qrFailed);
   const downloadQrHref = weddingGift?.downloadQrImage || weddingGift?.qrImage;
+
+  useEffect(() => {
+    let active = true;
+    preloadedQrFileRef.current = null;
+    if (!hasRealQr || !downloadQrHref) return undefined;
+
+    fetch(downloadQrHref)
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!active || !blob) return;
+        preloadedQrFileRef.current = new File([blob], 'KHQR-PANN-CHHEAV-VEY.jpg', {
+          type: 'image/jpeg',
+        });
+      })
+      .catch(() => {
+        // Fallback fetch will run on click if needed
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [hasRealQr, downloadQrHref]);
+
+  const shareTargetUrl =
+    typeof window !== 'undefined' && downloadQrHref
+      ? new URL(downloadQrHref, window.location.origin).href
+      : typeof window !== 'undefined'
+        ? window.location.href
+        : '';
+  const shareTitle = `${weddingGift?.titleKm || 'ចំណងដៃ'} — ${weddingGift?.accountName || 'KHQR'}`;
+  const shareText = `${weddingGift?.subtitleKm || 'ចំណងដៃតាមរយៈ KHQR'} (${weddingGift?.accountName || ''})`;
+
+  const handleShareQr = async () => {
+    if (isSharing) return;
+    setIsSharing(true);
+
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        // Share ONLY the image file so Android/iOS shows "1 image" + Bank QR / Telegram / Messenger targets
+        let qrFile = preloadedQrFileRef.current;
+
+        if (!qrFile && hasRealQr && downloadQrHref) {
+          try {
+            const response = await fetch(downloadQrHref);
+            if (response.ok) {
+              const blob = await response.blob();
+              qrFile = new File([blob], 'KHQR-PANN-CHHEAV-VEY.jpg', {
+                type: 'image/jpeg',
+              });
+              preloadedQrFileRef.current = qrFile;
+            }
+          } catch {
+            // Ignore fetch failure and try URL share / modal fallback
+          }
+        }
+
+        if (qrFile && (!navigator.canShare || navigator.canShare({ files: [qrFile] }))) {
+          try {
+            await navigator.share({ files: [qrFile] });
+            return;
+          } catch (fileShareErr) {
+            if (fileShareErr?.name === 'AbortError') return;
+          }
+        }
+
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            url: shareTargetUrl || window.location.href,
+          });
+          return;
+        } catch (urlShareErr) {
+          if (urlShareErr?.name === 'AbortError') return;
+        }
+      }
+
+      setIsShareModalOpen(true);
+    } finally {
+      setIsSharing(false);
+    }
+  };
+
+  const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(shareTargetUrl)}&text=${encodeURIComponent(shareText)}`;
+  const messengerShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareTargetUrl)}`;
 
   return (
     <section
@@ -309,42 +397,70 @@ export function DressCodeAndCalendarSection() {
                 ចុចលើរូប QR ដើម្បីពង្រីក
               </p>
 
-              {/* Download QR Pill Button */}
-              {hasRealQr ? (
-                <a
-                  href={downloadQrHref}
-                  download="ABA-KHQR.jpg"
-                  className="btn-royal-gold"
-                  style={{
-                    padding: '0.7rem 1.75rem',
-                    minHeight: '46px',
-                    fontSize: '0.92rem',
-                    marginBottom: '1.45rem',
-                  }}
-                >
-                  <Download size={17} />
-                  <span className="kh-body" style={{ fontWeight: 700 }}>
-                    ទាញយករូប QR
-                  </span>
-                </a>
-              ) : (
+              {/* Download & Share QR Action Buttons */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.75rem',
+                  marginBottom: '1.45rem',
+                }}
+              >
+                {hasRealQr ? (
+                  <a
+                    href={downloadQrHref}
+                    download="KHQR-PANN-CHHEAV-VEY.jpg"
+                    className="btn-royal-gold"
+                    style={{
+                      padding: '0.7rem 1.35rem',
+                      minHeight: '46px',
+                      fontSize: 'clamp(0.84rem, 2.8vw, 0.92rem)',
+                    }}
+                  >
+                    <Download size={17} />
+                    <span className="kh-body" style={{ fontWeight: 700 }}>
+                      ទាញយករូប QR
+                    </span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsZoomOpen(true)}
+                    className="btn-royal-gold"
+                    style={{
+                      padding: '0.7rem 1.35rem',
+                      minHeight: '46px',
+                      fontSize: 'clamp(0.84rem, 2.8vw, 0.92rem)',
+                    }}
+                  >
+                    <Download size={17} />
+                    <span className="kh-body" style={{ fontWeight: 700 }}>
+                      ទាញយករូប QR
+                    </span>
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={() => setIsZoomOpen(true)}
-                  className="btn-royal-gold"
+                  onClick={handleShareQr}
+                  disabled={isSharing}
+                  aria-label="ចែករំលែករូប QR ទៅ Telegram, ធនាគារ ឬ Messenger"
+                  className="btn-royal-outline"
                   style={{
-                    padding: '0.7rem 1.75rem',
+                    padding: '0.7rem 1.35rem',
                     minHeight: '46px',
-                    fontSize: '0.92rem',
-                    marginBottom: '1.45rem',
+                    fontSize: 'clamp(0.84rem, 2.8vw, 0.92rem)',
+                    opacity: isSharing ? 0.7 : 1,
                   }}
                 >
-                  <Download size={17} />
+                  <Share2 size={17} />
                   <span className="kh-body" style={{ fontWeight: 700 }}>
-                    ទាញយករូប QR
+                    {isSharing ? 'កំពុងបើក...' : 'Share'}
                   </span>
                 </button>
-              )}
+              </div>
 
               {/* Bank Account Details Box (ABA Bank — Name / KHR / USD) */}
               <div
@@ -569,18 +685,180 @@ export function DressCodeAndCalendarSection() {
               </div>
 
               {hasRealQr && (
-                <a
-                  href={downloadQrHref}
-                  download="ABA-KHQR.jpg"
-                  className="btn-royal-gold"
-                  style={{ width: '100%', marginTop: '1rem', minHeight: '44px', fontSize: '0.9rem' }}
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: '0.65rem',
+                    marginTop: '1rem',
+                  }}
                 >
-                  <Download size={16} />
-                  <span className="kh-body" style={{ fontWeight: 700 }}>
-                    ទាញយករូប QR
-                  </span>
-                </a>
+                  <a
+                    href={downloadQrHref}
+                    download="KHQR-PANN-CHHEAV-VEY.jpg"
+                    className="btn-royal-gold"
+                    style={{ flex: 1, minHeight: '44px', padding: '0.65rem 1rem', fontSize: '0.88rem' }}
+                  >
+                    <Download size={16} />
+                    <span className="kh-body" style={{ fontWeight: 700 }}>
+                      ទាញយករូប QR
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleShareQr}
+                    disabled={isSharing}
+                    className="btn-royal-outline"
+                    style={{
+                      minHeight: '44px',
+                      padding: '0.65rem 1.05rem',
+                      fontSize: '0.88rem',
+                      color: '#2D390E',
+                      borderColor: '#B89130',
+                      background: 'rgba(212, 175, 55, 0.14)',
+                    }}
+                  >
+                    <Share2 size={16} />
+                    <span className="kh-body" style={{ fontWeight: 700 }}>
+                      Share
+                    </span>
+                  </button>
+                </div>
               )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Fallback Share Modal (for Desktop / Browsers without Native Web Share) */}
+      <AnimatePresence>
+        {isShareModalOpen && weddingGift && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="ចែករំលែករូប QR"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsShareModalOpen(false)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 160,
+              background: 'rgba(18, 24, 5, 0.88)',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.25rem',
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: 'relative',
+                width: 'min(92vw, 370px)',
+                padding: '1.4rem',
+                borderRadius: '24px',
+                background:
+                  'linear-gradient(168deg, rgba(48, 62, 16, 0.98) 0%, rgba(25, 33, 8, 0.99) 100%)',
+                border: '1.5px solid rgba(212, 175, 55, 0.65)',
+                boxShadow: '0 24px 64px rgba(0, 0, 0, 0.65)',
+                color: 'var(--ivory)',
+                textAlign: 'center',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setIsShareModalOpen(false)}
+                aria-label="បិទ"
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  right: '12px',
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '50%',
+                  background: 'rgba(212, 175, 55, 0.16)',
+                  border: '1px solid rgba(212, 175, 55, 0.4)',
+                  color: '#F5E6B8',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <X size={16} />
+              </button>
+
+              <h4
+                className="kh-serif"
+                style={{
+                  fontSize: '1.12rem',
+                  color: 'var(--gold-light)',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                ចែករំលែករូប KHQR
+              </h4>
+              <p
+                className="kh-body"
+                style={{
+                  fontSize: '0.84rem',
+                  color: 'rgba(245, 230, 184, 0.82)',
+                  marginBottom: '1.1rem',
+                }}
+              >
+                ជ្រើសរើសកម្មវិធីដើម្បីផ្ញើ ឬទាញយករូប QR សម្រាប់ស្កេនក្នុងកម្មវិធីធនាគារ
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                <a
+                  href={telegramShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-royal-outline"
+                  style={{ width: '100%', minHeight: '44px', padding: '0.65rem 1rem', fontSize: '0.9rem' }}
+                >
+                  <Send size={16} />
+                  <span className="kh-body" style={{ fontWeight: 600 }}>ផ្ញើទៅ Telegram</span>
+                </a>
+
+                <a
+                  href={messengerShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-royal-outline"
+                  style={{ width: '100%', minHeight: '44px', padding: '0.65rem 1rem', fontSize: '0.9rem' }}
+                >
+                  <MessageCircle size={16} />
+                  <span className="kh-body" style={{ fontWeight: 600 }}>ផ្ញើទៅ Messenger / Facebook</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => handleCopyAccount(shareTargetUrl, 'qr-link')}
+                  className="btn-royal-outline"
+                  style={{ width: '100%', minHeight: '44px', padding: '0.65rem 1rem', fontSize: '0.9rem' }}
+                >
+                  {copiedField === 'qr-link' ? <Check size={16} color="#34D399" /> : <Link2 size={16} />}
+                  <span className="kh-body" style={{ fontWeight: 600 }}>
+                    {copiedField === 'qr-link' ? 'បានចម្លងតំណរូប QR!' : 'ចម្លងតំណរូប QR'}
+                  </span>
+                </button>
+
+                {hasRealQr && (
+                  <a
+                    href={downloadQrHref}
+                    download="KHQR-PANN-CHHEAV-VEY.jpg"
+                    className="btn-royal-gold"
+                    style={{ width: '100%', minHeight: '44px', padding: '0.65rem 1rem', fontSize: '0.9rem' }}
+                  >
+                    <Download size={16} />
+                    <span className="kh-body" style={{ fontWeight: 700 }}>ទាញយករូប QR ទៅ Bank App</span>
+                  </a>
+                )}
+              </div>
             </motion.div>
           </motion.div>
         )}
