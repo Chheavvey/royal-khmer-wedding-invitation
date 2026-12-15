@@ -95,7 +95,7 @@ export function AdminLoginPage() {
                 setPassword(e.target.value);
                 if (error) setError('');
               }}
-              placeholder="បញ្ចូលពាក្យសម្ងាត់ (លំនាំដើម៖ wedding2027)"
+              placeholder="បញ្ចូលពាក្យសម្ងាត់"
               className="cms-input"
               style={{ paddingLeft: '2.5rem' }}
               autoFocus
@@ -122,10 +122,6 @@ export function AdminLoginPage() {
             )}
           </button>
         </form>
-
-        <p style={{ fontSize: '0.76rem', color: 'rgba(245, 230, 184, 0.68)', marginTop: '1rem' }}>
-          ពាក្យសម្ងាត់លំនាំដើម៖ <code style={{ color: '#F5E6B8' }}>wedding2027</code> (អាចប្ដូរក្នុងឯកសារ .env)
-        </p>
 
         <div style={{ marginTop: '1.15rem' }}>
           <Link to="/" className="cms-btn cms-btn--outline" style={{ fontSize: '0.82rem' }}>

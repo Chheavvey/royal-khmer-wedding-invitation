@@ -227,7 +227,7 @@ export function RsvpSection() {
                   }}
                 >
                   <Download size={14} />
-                  <span className="kh-body">ទាញយកប័ណ្ណ QR (PNG)</span>
+                  <span className="kh-body">ទាញយកប័ណ្ណ QR (JPG)</span>
                 </button>
               </div>
             </div>

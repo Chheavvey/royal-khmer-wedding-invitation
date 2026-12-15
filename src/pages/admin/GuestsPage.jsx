@@ -27,7 +27,7 @@ import {
 import {
   buildGuestInvitationPath,
   buildGuestInvitationUrl,
-  buildKhmerShareText,
+  shareGuestInvitationWithQrCard,
 } from '../../utils/qrUtils';
 import { exportGuestsToCsv, exportGuestsToExcel } from '../../utils/spreadsheetUtils';
 import { GuestFormModal } from '../../components/admin/GuestFormModal';
@@ -93,24 +93,7 @@ export function GuestsPage() {
     const timer = setTimeout(() => {
       loadGuests();
     }, 180);
-    const handleShareGuest = async (guest) => {
-    const inviteUrl = buildGuestInvitationUrl(guest);
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
-          text: buildKhmerShareText(guest, inviteUrl, false),
-          url: inviteUrl,
-        });
-        return;
-      } catch (err) {
-        if (err?.name === 'AbortError') return;
-      }
-    }
-    setSharingGuest(guest);
-  };
-
-  return () => clearTimeout(timer);
+    return () => clearTimeout(timer);
   }, [loadGuests]);
 
   const showToast = (msg) => {
@@ -158,19 +141,10 @@ export function GuestsPage() {
 
   const handleShareGuest = async (guest) => {
     const inviteUrl = buildGuestInvitationUrl(guest);
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
-          text: buildKhmerShareText(guest, inviteUrl, false),
-          url: inviteUrl,
-        });
-        return;
-      } catch (err) {
-        if (err?.name === 'AbortError') return;
-      }
+    const shared = await shareGuestInvitationWithQrCard(guest, inviteUrl);
+    if (!shared) {
+      setSharingGuest(guest);
     }
-    setSharingGuest(guest);
   };
 
   return (

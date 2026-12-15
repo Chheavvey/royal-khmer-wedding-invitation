@@ -16,8 +16,10 @@ import {
   buildGuestInvitationUrl,
   buildKhmerShareText,
   buildTelegramShareUrl,
+  copyRoyalGuestQrCardToClipboard,
   downloadRoyalGuestQrCard,
   generateQrDataUrl,
+  shareGuestInvitationWithQrCard,
 } from '../../utils/qrUtils';
 
 export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
@@ -47,20 +49,19 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
   };
 
   const handleNativeShare = async () => {
-    const shareText = buildKhmerShareText(guest, inviteUrl);
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `ធៀបអញ្ជើញមង្គលការ — ${guest.fullName}`,
-          text: shareText,
-          url: inviteUrl,
-        });
-      } catch {
-        // User cancelled share sheet
-      }
-    } else {
-      copyToClipboard(shareText, 'message');
+    const shared = await shareGuestInvitationWithQrCard(guest, inviteUrl);
+    if (!shared) {
+      copyToClipboard(buildKhmerShareText(guest, inviteUrl), 'message');
     }
+  };
+
+  const handleTelegramShare = async () => {
+    const copied = await copyRoyalGuestQrCardToClipboard(guest, inviteUrl);
+    if (copied) {
+      setCopiedType('telegram');
+      setTimeout(() => setCopiedType(''), 3500);
+    }
+    window.open(buildTelegramShareUrl(guest, inviteUrl), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -125,7 +126,7 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
               className="cms-btn cms-btn--gold"
             >
               <Download size={15} />
-              <span>ទាញយកប័ណ្ណ QR ផ្លូវការ (PNG)</span>
+              <span>ទាញយកប័ណ្ណ QR ផ្លូវការ (JPG)</span>
             </button>
 
             <a
@@ -181,15 +182,16 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
             marginBottom: '1rem',
           }}
         >
-          <a
-            href={buildTelegramShareUrl(guest, inviteUrl)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={handleTelegramShare}
             className="cms-btn cms-btn--outline"
           >
-            <Send size={15} />
-            <span>ផ្ញើតាម Telegram</span>
-          </a>
+            {copiedType === 'telegram' ? <Check size={15} color="#34D399" /> : <Send size={15} />}
+            <span>
+              {copiedType === 'telegram' ? 'បានចម្លងរូប QR! ចុច Paste ក្នុង Telegram' : 'ផ្ញើតាម Telegram'}
+            </span>
+          </button>
 
           <a
             href={buildFacebookShareUrl(inviteUrl)}
