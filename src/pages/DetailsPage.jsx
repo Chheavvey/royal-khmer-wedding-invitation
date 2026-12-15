@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from '../config/weddingConfig';
-import { DetailsNavbar } from '../components/details/DetailsNavbar';
 import { WelcomeSection } from '../components/details/WelcomeSection';
 import { CountdownSection } from '../components/details/CountdownSection';
 import { CoupleSection } from '../components/details/CoupleSection';
@@ -27,7 +26,6 @@ export function DetailsPage() {
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       style={{ minHeight: '100dvh', overflowX: 'clip' }}
     >
-      <DetailsNavbar />
       <main>
         {/* Single Continuous Royal Pavilion Backdrop across Welcome, Couple & Countdown */}
         <div className="invitation-pavilion-group">

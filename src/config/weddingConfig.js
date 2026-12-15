@@ -25,7 +25,7 @@ export const weddingConfig = {
     displayDateKm: 'ថ្ងៃពុធ ទី២០ ខែមករា ឆ្នាំ២០២៧',
     displayLunarKm: 'ត្រូវនឹងថ្ងៃ ១៣កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០',
     displayTimeEn: '07:00 AM – 10:00 PM',
-    displayTimeKm: 'វេលាម៉ោង ៧:០០ ព្រឹក – ១០:០០ យប់',
+    displayTimeKm: 'វេលាម៉ោង ៥:០០ ល្ងាច',
     crestTimeKm: 'ម៉ោង ៥ ល្ងាច',
     timezone: 'Asia/Phnom_Penh',
   },

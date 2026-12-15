@@ -67,6 +67,7 @@ function AppShell() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<CoverPage />} />
           <Route path="/invitation" element={<DetailsPage />} />
+          <Route path="/:guestToken" element={<CoverPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>

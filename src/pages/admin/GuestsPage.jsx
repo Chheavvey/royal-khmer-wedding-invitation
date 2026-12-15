@@ -10,6 +10,7 @@ import {
   Printer,
   QrCode,
   Search,
+  Share2,
   Trash2,
   Upload,
   UserPlus,
@@ -23,7 +24,11 @@ import {
   updateAdminGuest,
   updateGuestInvitationStatus,
 } from '../../services/apiClient';
-import { buildGuestInvitationPath } from '../../utils/qrUtils';
+import {
+  buildGuestInvitationPath,
+  buildGuestInvitationUrl,
+  buildKhmerShareText,
+} from '../../utils/qrUtils';
 import { exportGuestsToCsv, exportGuestsToExcel } from '../../utils/spreadsheetUtils';
 import { GuestFormModal } from '../../components/admin/GuestFormModal';
 import { GuestImportModal } from '../../components/admin/GuestImportModal';
@@ -88,7 +93,24 @@ export function GuestsPage() {
     const timer = setTimeout(() => {
       loadGuests();
     }, 180);
-    return () => clearTimeout(timer);
+    const handleShareGuest = async (guest) => {
+    const inviteUrl = buildGuestInvitationUrl(guest);
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
+          text: buildKhmerShareText(guest, inviteUrl, false),
+          url: inviteUrl,
+        });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    setSharingGuest(guest);
+  };
+
+  return () => clearTimeout(timer);
   }, [loadGuests]);
 
   const showToast = (msg) => {
@@ -133,6 +155,23 @@ export function GuestsPage() {
   };
 
   const totalInvitedInView = guests.reduce((sum, g) => sum + (g.invitedCount || 0), 0);
+
+  const handleShareGuest = async (guest) => {
+    const inviteUrl = buildGuestInvitationUrl(guest);
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
+          text: buildKhmerShareText(guest, inviteUrl, false),
+          url: inviteUrl,
+        });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    setSharingGuest(guest);
+  };
 
   return (
     <div>
@@ -411,14 +450,6 @@ export function GuestsPage() {
                     </td>
                     <td className="no-print" style={{ textAlign: 'right' }}>
                       <div style={{ display: 'inline-flex', gap: '0.38rem' }}>
-                        <button
-                          type="button"
-                          onClick={() => setSharingGuest(g)}
-                          className="cms-icon-btn"
-                          title="ចែករំលែកតំណភ្ជាប់ និង QR Code"
-                        >
-                          <QrCode size={16} />
-                        </button>
                         <a
                           href={buildGuestInvitationPath(g)}
                           target="_blank"
@@ -428,6 +459,22 @@ export function GuestsPage() {
                         >
                           <ExternalLink size={15} />
                         </a>
+                        <button
+                          type="button"
+                          onClick={() => setSharingGuest(g)}
+                          className="cms-icon-btn"
+                          title="បង្ហាញ QR Code"
+                        >
+                          <QrCode size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShareGuest(g)}
+                          className="cms-icon-btn"
+                          title="ចែករំលែកធៀប (Share)"
+                        >
+                          <Share2 size={15} />
+                        </button>
                         <button
                           type="button"
                           onClick={() => {

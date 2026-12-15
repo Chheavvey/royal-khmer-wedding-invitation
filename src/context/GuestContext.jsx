@@ -11,21 +11,34 @@ const GuestContext = createContext({
   refreshGuest: async () => {},
 });
 
+function extractGuestIdentifierFromLocation(pathname, search) {
+  const sp = new URLSearchParams(search || '');
+  const queryGuest = (sp.get('guest') || '').trim();
+  if (queryGuest) return queryGuest;
+
+  const cleanPath = String(pathname || '').replace(/^\/+|\/+$/g, '');
+  if (!cleanPath || cleanPath === 'invitation' || cleanPath.startsWith('admin')) {
+    return '';
+  }
+  if (!cleanPath.includes('/')) {
+    return decodeURIComponent(cleanPath).trim();
+  }
+  return '';
+}
+
 export function GuestProvider({ children }) {
   const location = useLocation();
   const [guestParam, setGuestParam] = useState(() => {
     if (typeof window === 'undefined') return '';
-    const sp = new URLSearchParams(window.location.search);
-    return (sp.get('guest') || '').trim();
+    return extractGuestIdentifierFromLocation(window.location.pathname, window.location.search);
   });
   const [guest, setGuest] = useState(null);
   const [isLoadingGuest, setIsLoadingGuest] = useState(false);
 
-  // Sync guestParam whenever URL ?guest= parameter is present
+  // Sync guestParam whenever URL ?guest= parameter or /:guestToken path is present
   useEffect(() => {
     if (location.pathname.startsWith('/admin')) return;
-    const sp = new URLSearchParams(location.search);
-    const paramVal = (sp.get('guest') || '').trim();
+    const paramVal = extractGuestIdentifierFromLocation(location.pathname, location.search);
     if (paramVal) {
       setGuestParam(paramVal);
     } else if (location.pathname === '/' && !location.search) {

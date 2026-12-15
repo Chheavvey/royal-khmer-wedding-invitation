@@ -6,6 +6,7 @@ import express from 'express';
 import cors from 'cors';
 import { getDatabaseEngineInfo, initDatabase, query, withTransaction } from './db.js';
 import { authenticateAdminPassword, requireAdminAuth } from './auth.js';
+import { decodeGuestToken } from './guestToken.js';
 import {
   normalizeNameKey,
   normalizePhoneKey,
@@ -122,6 +123,13 @@ export function extractGuestCodeFromQrInput(rawInput = '') {
       const param = url.searchParams.get('guest');
       if (param) return param.trim();
     }
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      const url = new URL(trimmed);
+      const lastSegment = url.pathname.replace(/^\/+|\/+$/g, '').split('/').pop();
+      if (lastSegment && lastSegment !== 'invitation') {
+        return decodeURIComponent(lastSegment).trim();
+      }
+    }
   } catch {
     const match = trimmed.match(/[?&]guest=([^&#\s]+)/i);
     if (match?.[1]) return decodeURIComponent(match[1]).trim();
@@ -134,8 +142,11 @@ export function extractGuestCodeFromQrInput(rawInput = '') {
 }
 
 async function findGuestRowByIdentifier(txOrQuery, rawInput) {
-  const identifier = extractGuestCodeFromQrInput(rawInput);
-  if (!identifier) return null;
+  const rawIdentifier = extractGuestCodeFromQrInput(rawInput);
+  if (!rawIdentifier) return null;
+
+  const decodedToken = decodeGuestToken(rawIdentifier);
+  const identifier = decodedToken || rawIdentifier;
 
   const hyphenNormalized = identifier.replace(/\s+/g, '-');
   const spaceNormalized = identifier.replace(/-+/g, ' ').replace(/\s+/g, ' ').trim();

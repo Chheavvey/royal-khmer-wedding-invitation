@@ -192,20 +192,6 @@ export function GuestFormModal({ isOpen, onClose, onSubmit, initialGuest, groups
           </div>
 
           <div>
-            <label htmlFor="guest-code" className="cms-label">
-              លេខកូដភ្ញៀវ (Guest ID — ទុកទទេដើម្បីបង្កើតស្វ័យប្រវត្តិ)
-            </label>
-            <input
-              id="guest-code"
-              type="text"
-              className="cms-input"
-              placeholder="ឧ. KMW-1007"
-              value={formData.guestCode}
-              onChange={(e) => setFormData({ ...formData, guestCode: e.target.value })}
-            />
-          </div>
-
-          <div>
             <label htmlFor="guest-notes" className="cms-label">
               កំណត់ចំណាំបន្ថែម
             </label>

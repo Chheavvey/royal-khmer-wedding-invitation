@@ -1,20 +1,29 @@
 import QRCode from 'qrcode';
+import { decodeGuestToken, encodeGuestToken } from '../../server/guestToken';
 import { weddingConfig } from '../config/weddingConfig';
 
 export function formatGuestUrlSlug(guestOrString) {
-  const raw =
-    typeof guestOrString === 'object' && guestOrString !== null
-      ? guestOrString.fullName || guestOrString.guestCode || ''
-      : String(guestOrString || '');
+  if (typeof guestOrString === 'object' && guestOrString !== null) {
+    if (guestOrString.guestCode) {
+      return encodeGuestToken(guestOrString.guestCode);
+    }
+    const fallback = String(guestOrString.fullName || '').trim();
+    return fallback ? encodeGuestToken(fallback) : '';
+  }
+
+  const raw = String(guestOrString || '').trim();
+  if (!raw) return '';
+  if (decodeGuestToken(raw)) return raw;
+  if (/^KMW-[A-Z0-9-]+$/i.test(raw)) return encodeGuestToken(raw);
+
   return raw
-    .trim()
     .replace(/[?#&%/\\]+/g, '')
     .replace(/\s+/g, '-');
 }
 
 export function buildGuestInvitationPath(guestOrString) {
   const slug = formatGuestUrlSlug(guestOrString);
-  return slug ? `/?guest=${slug}` : '/';
+  return slug ? `/${slug}` : '/';
 }
 
 export function buildGuestInvitationUrl(guestOrString, customOrigin = '') {
@@ -22,23 +31,28 @@ export function buildGuestInvitationUrl(guestOrString, customOrigin = '') {
     (customOrigin && customOrigin.trim().replace(/\/+$/, '')) ||
     (typeof window !== 'undefined' ? window.location.origin : '');
   const slug = formatGuestUrlSlug(guestOrString);
-  return `${origin}/?guest=${slug}`;
+  return slug ? `${origin}/${slug}` : origin;
 }
 
-export function buildKhmerShareText(guest, inviteUrl) {
+export function buildKhmerShareText(guest, inviteUrl, includeUrl = true) {
   const { couple, dateTime, venue } = weddingConfig;
-  return [
+  const lines = [
     `សិរីមង្គលអាពាហ៍ពិពាហ៍ ${couple.groom.nameKm} និង ${couple.bride.nameKm}`,
     `សូមគោរពអញ្ជើញ៖ ${guest.fullName}`,
     `កាលបរិច្ឆេទ៖ ${dateTime.displayDateKm} (${dateTime.displayTimeKm})`,
     `ទីតាំង៖ ${venue.nameKm}`,
-    `សូមចុចបើកធៀបអញ្ជើញឌីជីថល និងប័ណ្ណ QR ផ្ទាល់ខ្លួនរបស់លោកអ្នក៖`,
-    inviteUrl,
-  ].join('\n');
+    includeUrl
+      ? `សូមចុចបើកធៀបអញ្ជើញឌីជីថល និងប័ណ្ណ QR ផ្ទាល់ខ្លួនរបស់លោកអ្នក៖`
+      : `សូមចុចបើកធៀបអញ្ជើញឌីជីថល និងប័ណ្ណ QR ផ្ទាល់ខ្លួនរបស់លោកអ្នកខាងលើ។`,
+  ];
+  if (includeUrl && inviteUrl) {
+    lines.push(inviteUrl);
+  }
+  return lines.join('\n');
 }
 
 export function buildTelegramShareUrl(guest, inviteUrl) {
-  const text = buildKhmerShareText(guest, inviteUrl);
+  const text = buildKhmerShareText(guest, inviteUrl, false);
   return `https://t.me/share/url?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(text)}`;
 }
 

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n API,WEB \"node server/index.js\" \"vite --host 127.0.0.1 --port 5173\"",
+    "dev": "concurrently -k -n API,WEB \"node --watch server/index.js\" \"vite --host 127.0.0.1 --port 5173\"",
     "dev:web": "vite",
     "server": "node server/index.js",
     "build": "node ./node_modules/vite/bin/vite.js build",

@@ -13,7 +13,7 @@ const socialIconMap = {
 export function FooterSection() {
   const { couple, dateTime, messages, meta, socialLinks } = weddingConfig;
   const { guestSlug } = useGuest();
-  const coverHref = guestSlug ? `/?guest=${guestSlug}` : '/';
+  const coverHref = guestSlug ? `/${guestSlug}` : '/';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
