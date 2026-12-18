@@ -25,14 +25,14 @@ export function ScheduleSection() {
             </span>
             <h2>កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
             <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
-              កាលវិភាគនៃពិធីប្រពៃណីពេលព្រឹក និងពិធីពិសាភោជនាហារពេលល្ងាច
+              កាលវិភាគនៃពិធីប្រពៃណីទាំង ២ ថ្ងៃ និងពិធីពិសាភោជនាហារ
             </p>
             <KhmerDivider maxWidth={300} />
           </div>
         </SectionReveal>
 
         {/* Vertical Royal Gold Timeline */}
-        <div style={{ position: 'relative', paddingLeft: 'clamp(1.8rem, 4vw, 2.75rem)' }}>
+        <div style={{ position: 'relative', paddingLeft: 'clamp(1.6rem, 3.5vw, 2.2rem)' }}>
           {/* Vertical Spine */}
           <div
             aria-hidden="true"
@@ -47,20 +47,40 @@ export function ScheduleSection() {
             }}
           />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             {schedule.map((item, idx) => {
               const IconComponent = iconMap[item.icon] || Sparkles;
+              const showDayHeader =
+                item.dayKm && (idx === 0 || schedule[idx - 1].dayKm !== item.dayKm);
               return (
-                <SectionReveal key={item.id} delay={idx * 0.06}>
+                <SectionReveal key={item.id} delay={idx * 0.03}>
+                  {showDayHeader && (
+                    <div
+                      className="kh-moulpali"
+                      style={{
+                        marginBottom: '0.55rem',
+                        marginTop: idx > 0 ? '0.9rem' : 0,
+                        padding: '0.5rem 0.95rem',
+                        borderRadius: '12px',
+                        background: 'rgba(212, 175, 55, 0.16)',
+                        border: '1px solid rgba(212, 175, 55, 0.5)',
+                        color: 'var(--gold-light)',
+                        fontSize: 'clamp(0.88rem, 2vw, 1.02rem)',
+                        boxShadow: '0 6px 18px rgba(20, 26, 6, 0.22)',
+                      }}
+                    >
+                      {item.dayKm}
+                    </div>
+                  )}
                   <article
                     style={{
                       position: 'relative',
-                      padding: 'clamp(1.25rem, 3vw, 1.85rem)',
-                      borderRadius: '20px',
+                      padding: '0.68rem 0.95rem',
+                      borderRadius: '14px',
                       background: 'rgba(54, 70, 17, 0.78)',
-                      border: '1px solid rgba(168, 197, 53, 0.45)',
-                      boxShadow: '0 14px 36px rgba(30, 38, 9, 0.25)',
-                      backdropFilter: 'blur(10px)',
+                      border: '1px solid rgba(168, 197, 53, 0.42)',
+                      boxShadow: '0 8px 20px rgba(30, 38, 9, 0.2)',
+                      backdropFilter: 'blur(8px)',
                     }}
                   >
                     {/* Timeline Node Medallion */}
@@ -68,19 +88,19 @@ export function ScheduleSection() {
                       aria-hidden="true"
                       style={{
                         position: 'absolute',
-                        left: 'calc(-1 * clamp(1.8rem, 4vw, 2.75rem) + 1px)',
-                        top: '1.55rem',
-                        width: '28px',
-                        height: '28px',
+                        left: 'calc(-1 * clamp(1.6rem, 3.5vw, 2.2rem) + 4px)',
+                        top: '0.78rem',
+                        width: '22px',
+                        height: '22px',
                         borderRadius: '50%',
                         background: 'linear-gradient(135deg, #D0E47A 0%, #A8C535 100%)',
                         color: '#1E2609',
                         display: 'grid',
                         placeItems: 'center',
-                        boxShadow: '0 0 18px rgba(212, 175, 55, 0.55)',
+                        boxShadow: '0 0 12px rgba(212, 175, 55, 0.5)',
                       }}
                     >
-                      <IconComponent size={14} strokeWidth={2.3} />
+                      <IconComponent size={12} strokeWidth={2.3} />
                     </div>
 
                     <div
@@ -88,9 +108,7 @@ export function ScheduleSection() {
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '0.5rem',
-                        marginBottom: '0.65rem',
+                        gap: '0.45rem 0.75rem',
                       }}
                     >
                       <span
@@ -98,42 +116,46 @@ export function ScheduleSection() {
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.45rem',
-                          padding: '0.3rem 0.9rem',
+                          gap: '0.35rem',
+                          padding: '0.18rem 0.65rem',
                           borderRadius: '999px',
                           background: 'rgba(212, 175, 55, 0.14)',
                           border: '1px solid rgba(212, 175, 55, 0.45)',
                           color: 'var(--gold-light)',
-                          fontSize: '0.84rem',
+                          fontSize: '0.78rem',
                           fontWeight: 600,
+                          whiteSpace: 'nowrap',
                         }}
                       >
-                        <Clock size={14} color="#D4AF37" />
+                        <Clock size={12} color="#D4AF37" />
                         <span>{item.timeKm}</span>
                       </span>
+
+                      <h3
+                        className="kh-body"
+                        style={{
+                          fontSize: 'clamp(0.92rem, 2vw, 1.02rem)',
+                          color: 'var(--gold-light)',
+                          fontWeight: 600,
+                          margin: 0,
+                        }}
+                      >
+                        {item.titleKm}
+                      </h3>
                     </div>
 
-                    <h3
-                      className="kh-body"
-                      style={{
-                        fontSize: 'clamp(1.08rem, 2.4vw, 1.32rem)',
-                        color: 'var(--gold-light)',
-                        fontWeight: 600,
-                        marginBottom: '0.35rem',
-                      }}
-                    >
-                      {item.titleKm}
-                    </h3>
-
-                    <p
-                      className="kh-body"
-                      style={{
-                        fontSize: '0.94rem',
-                        color: 'rgba(250, 246, 238, 0.9)',
-                      }}
-                    >
-                      {item.descriptionKm}
-                    </p>
+                    {item.descriptionKm && (
+                      <p
+                        className="kh-body"
+                        style={{
+                          fontSize: '0.86rem',
+                          color: 'rgba(250, 246, 238, 0.88)',
+                          marginTop: '0.35rem',
+                        }}
+                      >
+                        {item.descriptionKm}
+                      </p>
+                    )}
                   </article>
                 </SectionReveal>
               );

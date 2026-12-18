@@ -50,7 +50,7 @@
   --font-kh-battambang: 'Khmer OS Battambang', 'Battambang', sans-serif;
   --font-kh-siemreap: 'Siemreap', var(--font-kh-sans);
   --font-kh-bokor: 'Bokor', var(--font-kh-display);
-  --font-kh-moulpali: 'Moulpali', var(--font-kh-display);
+  --font-kh-moulpali: 'Khmer OS Muol Pali', 'Moulpali', var(--font-kh-display);
   --font-kh-freehand: 'Freehand', var(--font-kh-display);
 
   --font-en-display: 'Cinzel', 'Cormorant Garamond', serif;

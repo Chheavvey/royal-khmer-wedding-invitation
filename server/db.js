@@ -155,7 +155,7 @@
 //   return {
 //     connectionString: parsed.toString(),
 //     ssl: isLocal || disableSsl ? false : { rejectUnauthorized: false },
-//     connectionTimeoutMillis: 6000,
+//     connectionTimeoutMillis: isLocal ? 6000 : 25000,
 //     max: process.env.VERCEL ? 3 : 10,
 //     idleTimeoutMillis: process.env.VERCEL ? 10000 : 30000,
 //   };
@@ -576,7 +576,7 @@ function buildPgConfig(rawConnectionString) {
   return {
     connectionString: parsed.toString(),
     ssl: isLocal || disableSsl ? false : { rejectUnauthorized: false },
-    connectionTimeoutMillis: 6000,
+    connectionTimeoutMillis: isLocal ? 6000 : 25000,
     max: process.env.VERCEL ? 3 : 10,
     idleTimeoutMillis: process.env.VERCEL ? 10000 : 30000,
   };

@@ -203,7 +203,7 @@ export function RsvpSection() {
                   <QrCode size={15} />
                   <span>ប័ណ្ណ QR ចូលរួមពិធីផ្ទាល់ខ្លួន</span>
                 </div>
-                <h3 className="kh-serif" style={{ fontSize: '1.15rem', color: 'var(--gold-light)', fontWeight: 700 }}>
+                <h3 className="kh-moulpali" style={{ fontSize: '1.15rem', color: 'var(--gold-light)', fontWeight: 400 }}>
                   {guest.fullName}
                 </h3>
                 <p className="kh-body" style={{ fontSize: '0.86rem', color: 'rgba(247, 250, 238, 0.88)', marginTop: '0.2rem' }}>
