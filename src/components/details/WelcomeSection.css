@@ -187,7 +187,7 @@
 
 .welcome-couple-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) min(25%, 8.25rem) minmax(0, 1fr);
   align-items: end;
   gap: clamp(0.28rem, 2vw, 1.35rem);
   max-width: 640px;
@@ -209,11 +209,13 @@
 }
 
 .welcome-couple-connector {
-  font-size: clamp(0.72rem, 2vw, 0.98rem);
-  color: var(--gold-champagne);
-  font-weight: 600;
-  padding-bottom: 0.35rem;
-  white-space: nowrap;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  /* Balance the gap between the unequal names and the artwork's top padding. */
+  transform: translate(8%, -10%);
+  /* Match the lettering to --gold-champagne while keeping its highlights. */
+  filter: contrast(0.38) hue-rotate(6deg) brightness(1.52);
 }
 
 .welcome-details-block {
@@ -295,6 +297,10 @@
 }
 
 @media (max-width: 520px) {
+  .welcome-couple-row {
+    column-gap: 1.4vw;
+  }
+
   .welcome-corner svg {
     width: 44px;
     height: 44px;

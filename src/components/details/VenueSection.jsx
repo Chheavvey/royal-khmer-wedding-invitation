@@ -1,7 +1,69 @@
-import { Car, ExternalLink, MapPin, Navigation } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Car, ExternalLink, LocateFixed, MapPin, Navigation } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { KbachCorner, KhmerDivider } from '../common/KhmerOrnaments';
 import { SectionReveal } from '../common/SectionReveal';
+import './VenueSection.css';
+
+function VenueMap({ venue }) {
+  const frame = useRef(null);
+  const [exploring, setExploring] = useState(false);
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    // Google Maps handles dragging inside a cross-origin frame. Its pin can
+    // move independently of our overlay once the frame takes focus.
+    let pending;
+    const checkFocus = () => {
+      pending = requestAnimationFrame(() => {
+        if (document.activeElement === frame.current) setExploring(true);
+      });
+    };
+    window.addEventListener('blur', checkFocus);
+    return () => {
+      window.removeEventListener('blur', checkFocus);
+      cancelAnimationFrame(pending);
+    };
+  }, []);
+
+  return (
+    <div className="venue-map">
+      <iframe
+        key={revision}
+        ref={frame}
+        title={`ផែនទី ${venue.nameKm}`}
+        src={venue.googleMapsEmbedUrl}
+        loading="lazy"
+        allowFullScreen
+        referrerPolicy="no-referrer-when-downgrade"
+        onFocus={() => setExploring(true)}
+        onLoad={() => setExploring(false)}
+      />
+      {exploring ? (
+        <button
+          type="button"
+          className="venue-map__recenter"
+          aria-label="បង្ហាញទីតាំងគេហដ្ឋានខាងស្រីឡើងវិញ"
+          title="បង្ហាញទីតាំងគេហដ្ឋានខាងស្រីឡើងវិញ"
+          onClick={() => setRevision((value) => value + 1)}
+        >
+          <LocateFixed size={21} aria-hidden="true" />
+        </button>
+      ) : (
+        <div className="venue-map__callout">
+          <svg width="96" height="80" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+            <path className="venue-map__side" d="M0 80 69 6Q74 0 81 0H96" />
+            <path className="venue-map__up" d="M0 80 59 15Q64 10 64 4V-3" />
+            <circle cy="80" r="8" fill="#ac1524" opacity=".16" />
+            <circle cy="80" r="4.5" fill="#860d23" stroke="#fff6df" />
+            <circle cy="80" r="2.4" fill="#d83227" stroke="#ffdf87" strokeWidth="1.4" />
+          </svg>
+          <img src="/images/venue-home.webp" alt="គេហដ្ឋានខាងស្រី" />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function VenueSection() {
   const { venue } = weddingConfig;
@@ -43,31 +105,7 @@ export function VenueSection() {
               boxShadow: '0 24px 64px rgba(18, 24, 5, 0.5)',
             }}
           >
-            {/* Interactive Embedded Google Map at Top of Venue Card */}
-            <div
-              style={{
-                position: 'relative',
-                width: '100%',
-                height: 'clamp(280px, 46vw, 390px)',
-                overflow: 'hidden',
-                background: '#28330C',
-                borderBottom: '1.5px solid rgba(212, 175, 55, 0.45)',
-              }}
-            >
-              <iframe
-                title={`ផែនទី ${venue.nameKm}`}
-                src={venue.googleMapsEmbedUrl}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  border: 0,
-                  display: 'block',
-                }}
-              />
-            </div>
+            <VenueMap venue={venue} />
 
             <div
               style={{

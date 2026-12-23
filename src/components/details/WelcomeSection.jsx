@@ -193,7 +193,13 @@ export function WelcomeSection() {
               </p>
             </div>
 
-            <span className="kh-serif welcome-couple-connector">ជាគូនឹង</span>
+            <img
+              className="welcome-couple-connector"
+              src="/images/couple-connector-gold.png"
+              alt="ជាគូនឹង"
+              width={1774}
+              height={887}
+            />
 
             <div>
               <p className="kh-serif welcome-couple-role">{couple.bride.roleKm}</p>

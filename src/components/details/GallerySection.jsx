@@ -148,8 +148,7 @@ function GoldStar({ size = 16, className = '' }) {
 
 export function GallerySection() {
   const { gallery, carouselGallery = [] } = weddingConfig.images;
-  const allLightboxPhotos = [...gallery, ...carouselGallery];
-
+  const [allLightboxPhotos, setAllLightboxPhotos] = useState([]);
   const [activeIndex, setActiveIndex] = useState(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
@@ -161,6 +160,13 @@ export function GallerySection() {
   const prefersReducedMotion = useReducedMotion();
 
   const isOpen = activeIndex !== null;
+
+  // The carousel loops through its own slides. The scrapbook also includes the other photos.
+  const openLightbox = (index, photos, extras = []) => {
+    const sources = new Set(photos.map((photo) => photo.src));
+    setAllLightboxPhotos([...photos, ...extras.filter((photo) => !sources.has(photo.src))]);
+    setActiveIndex(index);
+  };
 
   useEffect(() => {
     const onResize = () => setIsMobileViewport(window.innerWidth < 640);
@@ -354,7 +360,7 @@ export function GallerySection() {
                 >
                   <button
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => openLightbox(idx, gallery, carouselGallery)}
                     aria-label={`មើលរូបភាព ${item.titleKm}`}
                     className="gallery-polaroid-card"
                   >
@@ -425,7 +431,7 @@ export function GallerySection() {
 
                   if (delta === 0) {
                     slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--active';
-                    handleClick = () => setActiveIndex(gallery.length + idx);
+                    handleClick = () => openLightbox(idx, carouselGallery);
                   } else if (delta === -1) {
                     slideClass = 'gallery-coverflow-slide gallery-coverflow-slide--prev';
                     handleClick = carouselPrev;
@@ -444,12 +450,13 @@ export function GallerySection() {
                       type="button"
                       onClick={handleClick}
                       className={slideClass}
-                      aria-label={photo.titleKm}
+                      aria-label={photo.altKm}
                       tabIndex={Math.abs(delta) <= 1 ? 0 : -1}
                     >
                       <img
                         src={photo.src}
-                        alt={photo.titleKm}
+                        alt={photo.altKm}
+                        style={{ objectPosition: photo.objectPosition }}
                         loading={isNear ? 'eager' : 'lazy'}
                         decoding="async"
                       />
@@ -490,7 +497,7 @@ export function GallerySection() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={activePhoto.titleEn}
+            aria-label={activePhoto.altKm ?? activePhoto.titleKm}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -608,7 +615,7 @@ export function GallerySection() {
                 >
                   <img
                     src={activePhoto.src}
-                    alt={activePhoto.titleKm}
+                    alt={activePhoto.altKm ?? activePhoto.titleKm}
                     style={{
                       maxHeight: '72dvh',
                       maxWidth: '100%',
@@ -620,12 +627,14 @@ export function GallerySection() {
                     }}
                   />
                   <figcaption style={{ textAlign: 'center', marginTop: '0.95rem' }}>
-                    <p
-                      className="kh-serif"
-                      style={{ fontSize: '1.08rem', color: '#F5E6B8', fontWeight: 600 }}
-                    >
-                      {activePhoto.titleKm}
-                    </p>
+                    {activePhoto.titleKm && (
+                      <p
+                        className="kh-serif"
+                        style={{ fontSize: '1.08rem', color: '#F5E6B8', fontWeight: 600 }}
+                      >
+                        {activePhoto.titleKm}
+                      </p>
+                    )}
                     <p
                       className="kh-body"
                       style={{ fontSize: '0.88rem', color: 'rgba(230,201,122,0.86)' }}

@@ -1,0 +1,82 @@
+.venue-map {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  height: clamp(280px, 46vw, 390px);
+  overflow: hidden;
+  background: #28330c;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+}
+
+.venue-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.venue-map__callout {
+  /* In the initial embed the pin tip is 3 CSS pixels below the map center. */
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 3px);
+  transform: translateY(-100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.venue-map__callout svg {
+  overflow: visible;
+}
+
+.venue-map__callout path {
+  stroke: #880e25;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 1px #fff8de);
+}
+
+.venue-map__up {
+  display: none;
+}
+
+.venue-map__callout img {
+  position: absolute;
+  width: 220px;
+  max-width: none;
+  left: 94px;
+  top: 0;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 3px 3px rgba(65, 12, 20, 0.25));
+}
+
+@container (max-width: 656px) {
+  .venue-map__side {
+    display: none;
+  }
+
+  .venue-map__up {
+    display: block;
+  }
+
+  .venue-map__callout img {
+    --badge-width: min(clamp(176px, 35cqw, 216px), 100cqw - 24px);
+    width: var(--badge-width);
+    left: min(32px, 50cqw - var(--badge-width) - 12px);
+    top: -14px;
+  }
+}
+
+.venue-map__recenter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffdf87;
+  border-radius: 50%;
+  background: #750b20;
+  color: #fff8de;
+  box-shadow: 0 2px 5px rgba(65, 12, 20, 0.25);
+}
