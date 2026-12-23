@@ -74,7 +74,7 @@ export function CountdownSection() {
         <SectionReveal>
           <div className="countdown-heading">
             <h2 className="countdown-heading__title">ថ្ងៃរៀបមង្គលការ</h2>
-            <p className="countdown-heading__date">{dateTime.displayDateKm}</p>
+            {/* <p className="countdown-heading__date">{dateTime.displayDateKm}</p> */}
           </div>
         </SectionReveal>
 

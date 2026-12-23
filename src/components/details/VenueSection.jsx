@@ -80,13 +80,13 @@ export function VenueSection() {
       <div className="section-inner" style={{ maxWidth: '780px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+            {/* <span className="eyebrow kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
               ទីកន្លែងរៀបចំកម្មវិធី
-            </span>
+            </span> */}
             <h2>ទីតាំងប្រារព្ធពិធី</h2>
-            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
+            {/* <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
               កន្លែងជួបជុំភ្ញៀវកិត្តិយស និងក្រុមគ្រួសារទាំងសងខាងប្រកបដោយក្ដីសោមនស្សរីករាយ
-            </p>
+            </p> */}
             <KhmerDivider maxWidth={280} />
           </div>
         </SectionReveal>

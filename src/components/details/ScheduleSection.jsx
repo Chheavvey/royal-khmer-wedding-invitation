@@ -31,13 +31,13 @@ export function ScheduleSection() {
       <div className="section-inner" style={{ maxWidth: '820px' }}>
         <SectionReveal>
           <div className="section-heading">
-            <span className="kh-serif" style={{ letterSpacing: '0.04em', color: 'rgba(245, 230, 184, 0.85)' }}>
+            {/* <span className="kh-serif" style={{ letterSpacing: '0.04em', color: 'rgba(245, 230, 184, 0.85)' }}>
               លំដាប់កម្មវិធីប្រពៃណី
-            </span>
+            </span> */}
             <h2>កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
-            <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
+            {/* <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
               កាលវិភាគនៃពិធីប្រពៃណីទាំង ២ ថ្ងៃ និងពិធីពិសាភោជនាហារ
-            </p>
+            </p> */}
             <KhmerDivider maxWidth={300} />
           </div>
         </SectionReveal>

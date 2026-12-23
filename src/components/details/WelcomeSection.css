@@ -221,19 +221,14 @@
 .welcome-details-block {
   max-width: 620px;
   margin: 0.85rem auto 1.25rem;
-  padding: 1.05rem clamp(0.9rem, 3vw, 1.75rem);
-  border-radius: 16px;
-  background: linear-gradient(
-    90deg,
-    rgba(168, 197, 53, 0.08) 0%,
-    rgba(168, 197, 53, 0.16) 50%,
-    rgba(168, 197, 53, 0.08) 100%
-  );
-  border-top: 1px solid rgba(212, 175, 55, 0.55);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  container-type: inline-size;
   font-size: clamp(0.86rem, 2.15vw, 0.98rem);
   color: rgba(247, 250, 238, 0.92);
   line-height: 1.95;
+}
+
+.welcome-details-block p {
+  text-wrap: balance;
 }
 
 .welcome-details-strong {
@@ -241,52 +236,58 @@
   color: var(--gold-light);
 }
 
-/* Classic 3-Part Royal Khmer Date Crest (Month / Weekday - Day - Time / Year) */
+/* Equal side columns keep the date centered between the weekday and time. */
 .welcome-date-crest {
-  max-width: 440px;
-  margin: 0.7rem auto 0.85rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.welcome-date-crest__month {
-  font-size: clamp(0.95rem, 2.5vw, 1.24rem);
-  color: var(--gold-light);
-  line-height: 1.5;
-  margin-bottom: 0.1rem;
-}
-
-.welcome-date-crest__middle {
-  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(0.6rem, 2.5vw, 1.35rem);
+  gap: min(2.45cqi, 0.95rem) min(2.1cqi, 0.85rem);
+  max-width: 540px;
+  margin: 0 auto 1.15rem;
+  padding: clamp(0.9rem, 4cqi, 1.5rem) min(2.25cqi, 1rem);
+  border: var(--border-gold-soft);
+  border-radius: 16px;
+  --gold-accent: linear-gradient(var(--gold-royal), transparent);
+  background:
+    var(--gold-accent) 9% top / 1px 20% no-repeat,
+    var(--gold-accent) 91% top / 1px 20% no-repeat,
+    radial-gradient(ellipse, rgba(168, 197, 53, 0.14), rgba(168, 197, 53, 0.035));
+  color: var(--gold-light);
+  font-family: 'Khmer OS Muol Light', var(--font-kh-display);
+  line-height: 1.5;
+}
+
+.welcome-date-crest__month,
+.welcome-date-crest__year {
+  grid-column: 1 / -1;
+  font-size: clamp(1.1rem, 5.6cqi, 1.65rem);
 }
 
 .welcome-date-crest__wing {
-  padding: clamp(0.32rem, 1vw, 0.48rem) 0.25rem;
-  border-top: 1.2px solid rgba(212, 175, 55, 0.72);
-  border-bottom: 1.2px solid rgba(212, 175, 55, 0.72);
-  font-size: clamp(0.78rem, 2.2vw, 1.04rem);
-  font-weight: 600;
-  color: var(--gold-light);
-  line-height: 1.5;
-  white-space: nowrap;
+  padding-block: 0.54em;
+  border-block: 1px solid rgba(212, 175, 55, 0.75);
+  color: var(--cream-warm);
+  font-family: var(--font-kh-serif);
+  font-size: clamp(0.6875rem, 4cqi, 1.25rem);
+  line-height: 1.65;
+  text-wrap: balance;
 }
 
 .welcome-date-crest__day {
-  font-size: clamp(2.15rem, 6.8vw, 3.45rem);
-  line-height: 1.28;
-  padding: 0 0.15rem;
+  font-size: min(15.6cqi, 5rem);
+  /* Center the raised Khmer numerals between the two gold rules. */
+  transform: translateY(0.11em);
+  color: var(--gold-champagne);
+  background: linear-gradient(165deg, var(--gold-light) 25%, var(--gold-champagne) 55%, var(--gold-royal) 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.welcome-date-crest__year {
-  font-size: clamp(0.96rem, 2.6vw, 1.26rem);
-  color: var(--gold-light);
-  line-height: 1.5;
-  margin-top: 0.12rem;
+@container (max-width: 280px) {
+  .welcome-date-crest__day {
+    font-size: 14cqi;
+  }
 }
 
 .welcome-closing {

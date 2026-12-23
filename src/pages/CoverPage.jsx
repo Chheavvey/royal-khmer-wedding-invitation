@@ -137,7 +137,9 @@ export function CoverPage() {
             <motion.div {...textReveal(0.6)} className="cover-guest-badge">
               <span className="kh-serif cover-guest-badge__label">សូមគោរពអញ្ជើញ</span>
               <strong className="cover-guest-badge__name">
-                {guest.fullName}
+                {guest.fullName?.split(/(\p{Script=Khmer}+)/u).map((part, index) =>
+                  /\p{Script=Latin}/u.test(part) ? <span key={index} lang="en">{part}</span> : part
+                )}
               </strong>
             </motion.div>
           )}

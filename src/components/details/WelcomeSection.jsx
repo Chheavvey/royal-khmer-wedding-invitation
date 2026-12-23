@@ -47,7 +47,6 @@ function buildKhmerDateCrest(iso, displayTimeKm = '') {
   const startTimeRaw = String(displayTimeKm || 'ម៉ោង ៥:០០ ល្ងាច')
     .replace(/^វេលា/, '')
     .split('–')[0]
-    .replace(':០០', '')
     .trim();
 
   return {
@@ -55,7 +54,7 @@ function buildKhmerDateCrest(iso, displayTimeKm = '') {
     weekdayKm: KHMER_WEEKDAYS_FULL[dateObj.getDay()] || 'ថ្ងៃពុធ',
     dayKm: toKhmerNum(d || 20),
     yearKm: toKhmerNum(y || 2027),
-    timeKm: startTimeRaw || 'ម៉ោង ៥ ល្ងាច',
+    timeKm: startTimeRaw || 'ម៉ោង ៥:០០ ល្ងាច',
   };
 }
 
@@ -212,23 +211,20 @@ export function WelcomeSection() {
           <KhmerDivider maxWidth={300} />
 
           {/* Date, Time & Venue Summary */}
-          <div className="welcome-details-block kh-body ">
-            <p>ដែលនឹងប្រព្រឹត្តទៅនៅ</p>
+          <div className="welcome-details-block kh-body">
+            {/* <p>ដែលនឹងប្រព្រឹត្តទៅនៅ</p> */}
 
-            {/* Classic 3-Part Khmer Royal Date Crest */}
-            <div className="welcome-date-crest" aria-label={dateTime.displayDateKm}>
-              <div className="kh-display welcome-date-crest__month">{dateCrest.monthKm}</div>
-
-              <div className="welcome-date-crest__middle">
-                <div className="kh-serif welcome-date-crest__wing">{dateCrest.weekdayKm}</div>
-                <div className="kh-display champagne-shimmer-text welcome-date-crest__day">
-                  {dateCrest.dayKm}
-                </div>
-                <div className="kh-serif welcome-date-crest__wing">{dateCrest.timeKm}</div>
-              </div>
-
-              <div className="kh-display welcome-date-crest__year">{dateCrest.yearKm}</div>
-            </div>
+            <time
+              className="welcome-date-crest"
+              dateTime={dateTime.iso.slice(0, 10)}
+              aria-label={`${dateTime.displayDateKm} ${dateCrest.timeKm}`}
+            >
+              <span className="welcome-date-crest__month">{dateCrest.monthKm}</span>
+              <span className="welcome-date-crest__wing">{dateCrest.weekdayKm}</span>
+              <span className="welcome-date-crest__day">{dateCrest.dayKm}</span>
+              <span className="welcome-date-crest__wing">{dateCrest.timeKm}</span>
+              <span className="welcome-date-crest__year">{dateCrest.yearKm}</span>
+            </time>
 
             <p>{dateTime.displayLunarKm}</p>
             {/* <p className="welcome-details-strong">{dateTime.displayTimeKm}</p> */}

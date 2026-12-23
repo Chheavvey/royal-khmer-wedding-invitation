@@ -7,6 +7,15 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Rasmela DEMO';
+  src: url('/fonts/Rasmela-DEMO.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A;
+}
+
 .cover-page {
   position: relative;
   min-height: 100dvh;
@@ -200,6 +209,16 @@
   text-shadow: 0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2);
   max-width: 100%;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.cover-guest-badge__name [lang="en"] {
+  font-family: 'Rasmela DEMO', var(--font-en-serif);
+  font-size: clamp(1.5rem, 6.5vw, 1.875rem);
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: #fff4d3;
+  text-shadow: 0 2px 5px rgba(20, 26, 6, 0.7);
 }
 
 .cover-greeting {

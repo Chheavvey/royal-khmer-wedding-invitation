@@ -263,12 +263,12 @@ export function GallerySection() {
       <div className="section-inner">
         <SectionReveal>
           <div className="section-heading">
-            <span
+            {/* <span
               className="kh-serif"
               style={{ letterSpacing: '0.04em', textTransform: 'none' ,color: 'rgba(245, 230, 184, 0.85)' }}
             >
               អនុស្សាវរីយ៍ដ៏ផ្អែមល្ហែម
-            </span>
+            </span> */}
             <h2>កម្រងរូបភាពអនុស្សាវរីយ៍</h2>
             <p
               className="kh-serif"

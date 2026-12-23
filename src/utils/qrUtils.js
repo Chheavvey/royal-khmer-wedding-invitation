@@ -41,9 +41,6 @@ export function buildKhmerShareText(guest, inviteUrl, includeUrl = true) {
     `សូមគោរពអញ្ជើញ៖ ${guest.fullName}`,
     `កាលបរិច្ឆេទ៖ ${dateTime.displayDateKm} (${dateTime.displayTimeKm})`,
     `ទីតាំង៖ ${venue.nameKm}`,
-    includeUrl
-      ? `សូមចុចបើកធៀបអញ្ជើញឌីជីថល និងប័ណ្ណ QR ផ្ទាល់ខ្លួនរបស់លោកអ្នក៖`
-      : `សូមចុចបើកធៀបអញ្ជើញឌីជីថល និងប័ណ្ណ QR ផ្ទាល់ខ្លួនរបស់លោកអ្នកខាងលើ។`,
   ];
   if (includeUrl && inviteUrl) {
     lines.push(inviteUrl);
@@ -60,58 +57,64 @@ export function buildFacebookShareUrl(inviteUrl) {
   return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(inviteUrl)}`;
 }
 
+const qrOptions = {
+  errorCorrectionLevel: 'H',
+  color: { dark: '#1E2609', light: '#FFFDF8' },
+};
+
 export async function generateQrDataUrl(value, size = 280) {
-  return QRCode.toDataURL(value, {
-    width: size,
-    margin: 2,
-    errorCorrectionLevel: 'H',
-    color: {
-      dark: '#1E2609',
-      light: '#FFFDF8',
-    },
-  });
+  return QRCode.toDataURL(value, { ...qrOptions, width: size, margin: 2 });
 }
 
 async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
+  // Keep the layout in design units and render at twice the resolution on every device.
+  const width = 760;
+  const height = 1020;
+  const pixelRatio = 2;
   const qrBoxSize = 270;
-  const qrDataUrl = await generateQrDataUrl(inviteUrl, qrBoxSize);
   const canvas = document.createElement('canvas');
-  canvas.width = 760;
-  canvas.height = 1020;
+  canvas.width = width * pixelRatio;
+  canvas.height = height * pixelRatio;
   const ctx = canvas.getContext('2d');
+  ctx.scale(pixelRatio, pixelRatio);
+  ctx.imageSmoothingQuality = 'high';
 
   // Royal Olive-Velvet Fallback Gradient Background
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
   bgGrad.addColorStop(0, '#2A360D');
   bgGrad.addColorStop(0.5, '#1E2609');
   bgGrad.addColorStop(1, '#151B05');
   ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, width, height);
 
-  // Couple Photo Background (/images/qr-pass-bg.jpg) with cover scaling + dark olive scrim
+  // Couple photo with cover scaling and a dark olive scrim
   try {
     const bgImg = new Image();
-    bgImg.crossOrigin = 'anonymous';
-    await new Promise((resolve, reject) => {
-      bgImg.onload = resolve;
-      bgImg.onerror = reject;
+    bgImg.src = '/images/qr-pass-bg-hd.webp';
+    try {
+      await bgImg.decode();
+    } catch {
       bgImg.src = '/images/qr-pass-bg.jpg';
-    });
+      await bgImg.decode();
+    }
 
-    const scale = Math.max(canvas.width / bgImg.width, canvas.height / bgImg.height);
+    const scale = Math.max(width / bgImg.width, height / bgImg.height);
     const drawW = bgImg.width * scale;
     const drawH = bgImg.height * scale;
-    const drawX = (canvas.width - drawW) / 2;
-    const drawY = canvas.height - drawH;
+    const drawX = (width - drawW) / 2;
+    const drawY = height - drawH;
     ctx.drawImage(bgImg, drawX, drawY, drawW, drawH);
 
-    const scrimGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    const scrimGrad = ctx.createLinearGradient(0, 0, 0, height);
     scrimGrad.addColorStop(0, 'rgba(18, 24, 5, 0.72)');
-    scrimGrad.addColorStop(0.35, 'rgba(20, 27, 6, 0.48)');
+    // Keep the couple's faces clear between the guest name and the QR frame.
+    scrimGrad.addColorStop(0.28, 'rgba(20, 27, 6, 0.48)');
+    scrimGrad.addColorStop(0.37, 'rgba(20, 27, 6, 0.16)');
+    scrimGrad.addColorStop(0.43, 'rgba(20, 27, 6, 0.16)');
     scrimGrad.addColorStop(0.75, 'rgba(20, 27, 6, 0.52)');
     scrimGrad.addColorStop(1, 'rgba(16, 22, 4, 0.76)');
     ctx.fillStyle = scrimGrad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, width, height);
   } catch {
     // Keep fallback Royal Olive-Velvet gradient if background photo fails to load
   }
@@ -119,11 +122,11 @@ async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
   // Outer & Inner Gold Ornamental Borders
   ctx.strokeStyle = '#D4AF37';
   ctx.lineWidth = 4;
-  ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+  ctx.strokeRect(28, 28, width - 56, height - 56);
 
   ctx.strokeStyle = 'rgba(168, 197, 53, 0.55)';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+  ctx.strokeRect(42, 42, width - 84, height - 84);
 
   if (document.fonts?.ready) {
     await document.fonts.ready;
@@ -131,19 +134,19 @@ async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
 
   ctx.textAlign = 'center';
   ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
-  ctx.shadowBlur = 10;
-  ctx.shadowOffsetY = 2;
+  ctx.shadowBlur = 10 * pixelRatio;
+  ctx.shadowOffsetY = 2 * pixelRatio;
 
   // Header Title
   ctx.fillStyle = '#F5E6B8';
   ctx.font = '700 32px "Moul", "Noto Serif Khmer", serif';
-  ctx.fillText(weddingConfig.meta.titleKm, canvas.width / 2, 118);
+  ctx.fillText(weddingConfig.meta.titleKm, width / 2, 118);
 
   ctx.fillStyle = '#CFE088';
   ctx.font = '400 21px "Moul", "Noto Serif Khmer", serif';
   ctx.fillText(
     `${weddingConfig.couple.groom.nameKm}  ♥  ${weddingConfig.couple.bride.nameKm}`,
-    canvas.width / 2,
+    width / 2,
     170
   );
 
@@ -154,27 +157,27 @@ async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
   ctx.strokeStyle = 'rgba(212, 175, 55, 0.75)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.roundRect(76, 212, canvas.width - 152, 120, 20);
+  ctx.roundRect(76, 212, width - 152, 120, 20);
   ctx.fill();
   ctx.stroke();
 
   ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
-  ctx.shadowBlur = 8;
-  ctx.shadowOffsetY = 1;
+  ctx.shadowBlur = 8 * pixelRatio;
+  ctx.shadowOffsetY = pixelRatio;
 
   ctx.fillStyle = '#E6C97A';
   ctx.font = '500 19px "Kantumruy Pro", sans-serif';
-  ctx.fillText('សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស', canvas.width / 2, 254);
+  ctx.fillText('សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស', width / 2, 254);
 
   ctx.fillStyle = '#FFFDF9';
   ctx.font = '400 28px "Khmer OS Muol Pali", "Moulpali", "Moul", "Noto Serif Khmer", serif';
-  ctx.fillText(guest.fullName, canvas.width / 2, 302, canvas.width - 190);
+  ctx.fillText(guest.fullName, width / 2, 302, width - 190);
 
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
 
   // White Ivory QR Frame
-  const qrX = (canvas.width - qrBoxSize) / 2;
+  const qrX = (width - qrBoxSize) / 2;
   const qrY = 492;
 
   ctx.fillStyle = '#FFFDF8';
@@ -185,21 +188,21 @@ async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
   ctx.fill();
   ctx.stroke();
 
-  const qrImg = new Image();
-  await new Promise((resolve, reject) => {
-    qrImg.onload = resolve;
-    qrImg.onerror = reject;
-    qrImg.src = qrDataUrl;
+  const qrCanvas = await QRCode.toCanvas(inviteUrl, {
+    ...qrOptions,
+    width: qrBoxSize * pixelRatio,
+    margin: 4,
   });
-  ctx.drawImage(qrImg, qrX, qrY, qrBoxSize, qrBoxSize);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(qrCanvas, qrX, qrY, qrBoxSize, qrBoxSize);
 
   // Footer Date
   ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
-  ctx.shadowBlur = 10;
-  ctx.shadowOffsetY = 2;
+  ctx.shadowBlur = 10 * pixelRatio;
+  ctx.shadowOffsetY = 2 * pixelRatio;
   ctx.fillStyle = '#F5E6B8';
   ctx.font = '600 22px "Noto Serif Khmer", serif';
-  ctx.fillText(weddingConfig.dateTime.displayDateKm, canvas.width / 2, 886);
+  ctx.fillText(weddingConfig.dateTime.displayDateKm, width / 2, 886);
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
 
@@ -209,18 +212,14 @@ async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
 export async function generateRoyalGuestQrCardBlob(guest, inviteUrl) {
   const canvas = await renderRoyalGuestQrCardCanvas(guest, inviteUrl);
 
-  const MAX_BYTES = 480 * 1024;
-  let blob = null;
-  for (let quality = 0.9; quality >= 0.5; quality -= 0.08) {
-    blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
-    if (blob && blob.size <= MAX_BYTES) break;
-  }
+  const quality = 0.95;
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
 
   const filename = `Wedding-Pass-${guest.guestCode}.jpg`;
   return {
     blob,
     filename,
-    fallbackDataUrl: blob ? null : canvas.toDataURL('image/jpeg', 0.85),
+    fallbackDataUrl: blob ? null : canvas.toDataURL('image/jpeg', quality),
   };
 }
 
@@ -264,7 +263,11 @@ export async function shareGuestInvitationWithQrCard(guest, inviteUrl) {
     return false;
   }
 
-  const title = `${weddingConfig.meta.titleKm} — ${guest.fullName}`;
+  const shareData = {
+    title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
+    // Outlook can drop the separate URL when a photo is attached. Include it once in the body.
+    text: buildKhmerShareText(guest, inviteUrl),
+  };
 
   try {
     const { blob, filename } = await generateRoyalGuestQrCardBlob(guest, inviteUrl);
@@ -274,12 +277,7 @@ export async function shareGuestInvitationWithQrCard(guest, inviteUrl) {
         typeof navigator.canShare === 'function' ? navigator.canShare({ files: [qrFile] }) : true;
       if (canShareWithFiles) {
         try {
-          await navigator.share({
-            title,
-            text: buildKhmerShareText(guest, inviteUrl, true),
-            url: inviteUrl,
-            files: [qrFile],
-          });
+          await navigator.share({ ...shareData, files: [qrFile] });
           return true;
         } catch (err) {
           if (err?.name === 'AbortError') return true;
@@ -291,11 +289,7 @@ export async function shareGuestInvitationWithQrCard(guest, inviteUrl) {
   }
 
   try {
-    await navigator.share({
-      title,
-      text: buildKhmerShareText(guest, inviteUrl, false),
-      url: inviteUrl,
-    });
+    await navigator.share(shareData);
     return true;
   } catch (err) {
     return err?.name === 'AbortError';
