@@ -167,7 +167,7 @@ async function renderRoyalGuestQrCardCanvas(guest, inviteUrl) {
 
   ctx.fillStyle = '#E6C97A';
   ctx.font = '500 19px "Kantumruy Pro", sans-serif';
-  ctx.fillText('សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស', width / 2, 254);
+  ctx.fillText('សូមគោរពអញ្ជើញ', width / 2, 254);
 
   ctx.fillStyle = '#FFFDF9';
   ctx.font = '400 28px "Khmer OS Muol Pali", "Moulpali", "Moul", "Noto Serif Khmer", serif';
