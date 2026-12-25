@@ -260,11 +260,66 @@
     height: 42px;
   }
 
+  /* Lift the whole photo layer when the portrait fills the screen vertically. */
+  .cover-bg-layer {
+    top: -10%;
+    bottom: -1%;
+  }
+
   .cover-bg-image {
     object-position: center 34%;
   }
 
+  .cover-card-frame {
+    padding-bottom: clamp(1rem, 100dvh - 47rem, 4.25rem);
+  }
+
+  .cover-top-header {
+    margin-top: 0.5rem;
+  }
+
   .cover-photo-window {
-    min-height: clamp(230px, 36dvh, 300px);
+    min-height: clamp(225px, 33dvh, 280px);
+  }
+
+  .cover-guest-badge {
+    margin-bottom: 0.25rem;
+    padding-block: 0.3rem;
+  }
+
+  .cover-date-badge {
+    margin: 0.2rem 0 0.4rem;
+    padding-inline: 1rem;
+  }
+
+  .cover-greeting {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Leave room beside the invitation button for the floating music control. */
+  .cover-bottom-content .btn-royal-gold {
+    padding: 0.625rem clamp(0.5rem, 50vw - 10.75rem, 2.1rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .cover-bg-layer {
+    top: -12.5%;
+  }
+
+  .cover-card-frame {
+    padding-inline: 0.675rem;
+  }
+
+  .cover-bottom-content {
+    padding-inline: 0.4rem;
+  }
+
+  .cover-guest-badge {
+    padding-inline: 0.5rem;
+  }
+
+  .cover-bottom-content .btn-royal-gold {
+    margin-inline-end: max(0px, 22rem - 100vw);
   }
 }
