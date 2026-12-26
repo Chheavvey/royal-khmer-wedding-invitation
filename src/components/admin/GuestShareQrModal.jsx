@@ -16,13 +16,12 @@ import {
   buildGuestInvitationUrl,
   buildKhmerShareText,
   buildTelegramShareUrl,
-  copyRoyalGuestQrCardToClipboard,
   downloadRoyalGuestQrCard,
   generateQrDataUrl,
-  shareGuestInvitationWithQrCard,
+  shareGuestInvitation,
 } from '../../utils/qrUtils';
 
-export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
+export function GuestShareQrModal({ guest, showQr, onClose, onMarkSent }) {
   const [customDomain, setCustomDomain] = useState('');
   const [qrUrl, setQrUrl] = useState('');
   const [copiedType, setCopiedType] = useState('');
@@ -30,11 +29,11 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
   const inviteUrl = guest ? buildGuestInvitationUrl(guest, customDomain) : '';
 
   useEffect(() => {
-    if (!guest || !inviteUrl) return;
+    if (!showQr || !inviteUrl) return;
     generateQrDataUrl(inviteUrl, 280)
       .then(setQrUrl)
       .catch(() => setQrUrl(''));
-  }, [guest, inviteUrl]);
+  }, [showQr, inviteUrl]);
 
   if (!guest) return null;
 
@@ -49,19 +48,10 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
   };
 
   const handleNativeShare = async () => {
-    const shared = await shareGuestInvitationWithQrCard(guest, inviteUrl);
+    const shared = await shareGuestInvitation(guest, inviteUrl);
     if (!shared) {
       copyToClipboard(buildKhmerShareText(guest, inviteUrl), 'message');
     }
-  };
-
-  const handleTelegramShare = async () => {
-    const copied = await copyRoyalGuestQrCardToClipboard(guest, inviteUrl);
-    if (copied) {
-      setCopiedType('telegram');
-      setTimeout(() => setCopiedType(''), 3500);
-    }
-    window.open(buildTelegramShareUrl(guest, inviteUrl), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -77,7 +67,7 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
         >
           <div>
             <h2 className="kh-display" style={{ fontSize: '1.15rem', color: 'var(--gold-light)' }}>
-              ធៀបអញ្ជើញផ្ទាល់ខ្លួន និងកូដ QR
+              {showQr ? 'ធៀបអញ្ជើញផ្ទាល់ខ្លួន និងកូដ QR' : 'ចែករំលែកធៀបអញ្ជើញ'}
             </h2>
             <p style={{ fontSize: '0.84rem', color: '#CFE088' }}>
               {guest.fullName} ({guest.guestCode} • {guest.invitedCount} នាក់)
@@ -120,14 +110,16 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
           )}
 
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.55rem' }}>
-            <button
-              type="button"
-              onClick={() => downloadRoyalGuestQrCard(guest, inviteUrl)}
-              className="cms-btn cms-btn--gold"
-            >
-              <Download size={15} />
-              <span>ទាញយកប័ណ្ណ QR ផ្លូវការ (JPG)</span>
-            </button>
+            {showQr && (
+              <button
+                type="button"
+                onClick={() => downloadRoyalGuestQrCard(guest, inviteUrl)}
+                className="cms-btn cms-btn--gold"
+              >
+                <Download size={15} />
+                <span>ទាញយកប័ណ្ណ QR ផ្លូវការ (JPG)</span>
+              </button>
+            )}
 
             <a
               href={buildGuestInvitationPath(guest)}
@@ -182,16 +174,15 @@ export function GuestShareQrModal({ guest, onClose, onMarkSent }) {
             marginBottom: '1rem',
           }}
         >
-          <button
-            type="button"
-            onClick={handleTelegramShare}
+          <a
+            href={buildTelegramShareUrl(guest, inviteUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="cms-btn cms-btn--outline"
           >
-            {copiedType === 'telegram' ? <Check size={15} color="#34D399" /> : <Send size={15} />}
-            <span>
-              {copiedType === 'telegram' ? 'បានចម្លងរូប QR! ចុច Paste ក្នុង Telegram' : 'ផ្ញើតាម Telegram'}
-            </span>
-          </button>
+            <Send size={15} />
+            <span>ផ្ញើតាម Telegram</span>
+          </a>
 
           <a
             href={buildFacebookShareUrl(inviteUrl)}

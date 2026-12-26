@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { useInViewReveal } from '../../hooks/useInViewReveal';
 
 /**
  * Graceful image container with loading shimmer and royal fallback if image path is missing.
  */
 export function LuxuryImage({
   src,
+  srcSet,
   alt,
   className = '',
   style = {},
@@ -13,9 +15,12 @@ export function LuxuryImage({
   fallbackLabel = '',
 }) {
   const [status, setStatus] = useState('loading');
+  const { ref, isVisible } = useInViewReveal({ threshold: 0, rootMargin: '160px 0px' });
+  const upgrade = isVisible && status === 'loaded' && srcSet;
 
   return (
     <div
+      ref={ref}
       className={className}
       style={{
         position: 'relative',
@@ -61,15 +66,16 @@ export function LuxuryImage({
       ) : (
         <img
           src={src}
+          srcSet={upgrade || undefined}
           alt={alt}
           loading="lazy"
-          onLoad={() => setStatus('loaded')}
-          onError={() => setStatus('error')}
+          onLoad={status === 'loading' ? () => setStatus('loaded') : undefined}
+          onError={() => setStatus(upgrade ? 'fallback' : 'error')}
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: status === 'loaded' ? 1 : 0,
+            opacity: status === 'loading' ? 0 : 1,
             transition: 'opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
             ...imgStyle,
           }}

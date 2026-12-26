@@ -223,26 +223,6 @@ export async function generateRoyalGuestQrCardBlob(guest, inviteUrl) {
   };
 }
 
-export async function copyRoyalGuestQrCardToClipboard(guest, inviteUrl) {
-  if (
-    typeof navigator === 'undefined' ||
-    !navigator.clipboard?.write ||
-    typeof ClipboardItem !== 'function'
-  ) {
-    return false;
-  }
-
-  try {
-    const canvas = await renderRoyalGuestQrCardCanvas(guest, inviteUrl);
-    const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-    if (!pngBlob) return false;
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export async function downloadRoyalGuestQrCard(guest, inviteUrl) {
   const { blob, filename, fallbackDataUrl } = await generateRoyalGuestQrCardBlob(guest, inviteUrl);
   const link = document.createElement('a');
@@ -258,38 +238,17 @@ export async function downloadRoyalGuestQrCard(guest, inviteUrl) {
   }
 }
 
-export async function shareGuestInvitationWithQrCard(guest, inviteUrl) {
+export async function shareGuestInvitation(guest, inviteUrl) {
   if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
     return false;
   }
 
-  const shareData = {
-    title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
-    // Outlook can drop the separate URL when a photo is attached. Include it once in the body.
-    text: buildKhmerShareText(guest, inviteUrl),
-  };
-
   try {
-    const { blob, filename } = await generateRoyalGuestQrCardBlob(guest, inviteUrl);
-    if (blob && typeof File === 'function') {
-      const qrFile = new File([blob], filename, { type: 'image/jpeg' });
-      const canShareWithFiles =
-        typeof navigator.canShare === 'function' ? navigator.canShare({ files: [qrFile] }) : true;
-      if (canShareWithFiles) {
-        try {
-          await navigator.share({ ...shareData, files: [qrFile] });
-          return true;
-        } catch (err) {
-          if (err?.name === 'AbortError') return true;
-        }
-      }
-    }
-  } catch {
-    // Fall back to text + URL share below
-  }
-
-  try {
-    await navigator.share(shareData);
+    await navigator.share({
+      title: `${weddingConfig.meta.titleKm} — ${guest.fullName}`,
+      // Keep the link in the message exactly once, including in email clients.
+      text: buildKhmerShareText(guest, inviteUrl),
+    });
     return true;
   } catch (err) {
     return err?.name === 'AbortError';

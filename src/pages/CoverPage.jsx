@@ -25,9 +25,14 @@ export function CoverPage() {
   const { startMusic } = useMusic();
   const { guest, guestSlug } = useGuest();
   const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
+  const [coverStatus, setCoverStatus] = useState('preview');
 
   const { meta, couple, dateTime, messages, images } = weddingConfig;
   const heroBgSrc = images.coverHeroImage || images.couplePortrait || images.coverBackground;
+  // Size the photo for object-fit: cover, including the overscan and slow zoom.
+  const heroSrcSet = coverStatus === 'ready'
+    ? `${images.coverHeroMobile} 1080w, ${heroBgSrc} 1600w, ${images.coverHeroHd} 2000w`
+    : undefined;
 
   const handleOpenInvitation = () => {
     startMusic();
@@ -41,15 +46,18 @@ export function CoverPage() {
   return (
     <main className="cover-page">
       {/* Full-Screen Couple Background Photo with Ken Burns Slow Zoom */}
-      <picture className="cover-bg-layer" aria-hidden="true">
-        <source media="(max-width: 640px)" srcSet={images.coverHeroMobile} />
+      <div className="cover-bg-layer" aria-hidden="true">
         <img
-          src={heroBgSrc}
-          fetchPriority="high"
+          src={images.coverHeroMobile || heroBgSrc}
+          srcSet={heroSrcSet}
+          sizes="max(112vw, 79vh)"
+          onLoad={coverStatus === 'preview' ? () => setCoverStatus('ready') : undefined}
+          onError={() => setCoverStatus('fallback')}
+          fetchPriority={heroSrcSet ? 'low' : 'high'}
           alt={`${couple.groom.nameKm} និង ${couple.bride.nameKm}`}
           className="cover-bg-image animate-ken-burns"
         />
-      </picture>
+      </div>
       <div className="cover-scrim" aria-hidden="true" />
 
       {/* Falling Jasmine Petals & Twinkling Gold Motes */}

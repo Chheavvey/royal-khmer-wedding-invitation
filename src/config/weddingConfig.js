@@ -8,6 +8,7 @@
 const galleryPhoto = (name) => ({
   src: `/images/${name}.webp`,
   previewSrc: `/images/thumbs/${name}.webp`,
+  previewSrcSet: `/images/previews/${name}.webp 2x`,
 });
 
 export const weddingConfig = {
@@ -95,6 +96,7 @@ export const weddingConfig = {
     coverBackground: '/images/cover-bg.webp',
     coverHeroImage: '/images/cover-couple.webp',
     coverHeroMobile: '/images/cover-couple-mobile.webp',
+    coverHeroHd: '/images/VEN78453.webp',
     couplePortrait: '/images/VEN78453.webp',
     venueBanner: '/images/venue-hall.webp',
     gallery: [

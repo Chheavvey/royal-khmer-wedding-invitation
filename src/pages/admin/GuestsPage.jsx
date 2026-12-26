@@ -27,7 +27,7 @@ import {
 import {
   buildGuestInvitationPath,
   buildGuestInvitationUrl,
-  shareGuestInvitationWithQrCard,
+  shareGuestInvitation,
 } from '../../utils/qrUtils';
 import { exportGuestsToCsv, exportGuestsToExcel } from '../../utils/spreadsheetUtils';
 import { GuestFormModal } from '../../components/admin/GuestFormModal';
@@ -62,7 +62,7 @@ export function GuestsPage() {
   // Modals
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingGuest, setEditingGuest] = useState(null);
-  const [sharingGuest, setSharingGuest] = useState(null);
+  const [shareDialog, setShareDialog] = useState(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [deletingGuest, setDeletingGuest] = useState(null);
 
@@ -117,9 +117,9 @@ export function GuestsPage() {
     try {
       const res = await updateGuestInvitationStatus(guest.id, nextStatus);
       setGuests((prev) => prev.map((g) => (g.id === guest.id ? res.guest : g)));
-      if (sharingGuest?.id === guest.id) {
-        setSharingGuest(res.guest);
-      }
+      setShareDialog((dialog) =>
+        dialog?.guest.id === guest.id ? { ...dialog, guest: res.guest } : dialog
+      );
     } catch {
       // Ignore error
     }
@@ -141,9 +141,9 @@ export function GuestsPage() {
 
   const handleShareGuest = async (guest) => {
     const inviteUrl = buildGuestInvitationUrl(guest);
-    const shared = await shareGuestInvitationWithQrCard(guest, inviteUrl);
+    const shared = await shareGuestInvitation(guest, inviteUrl);
     if (!shared) {
-      setSharingGuest(guest);
+      setShareDialog({ guest, showQr: false });
     }
   };
 
@@ -435,7 +435,7 @@ export function GuestsPage() {
                         </a>
                         <button
                           type="button"
-                          onClick={() => setSharingGuest(g)}
+                          onClick={() => setShareDialog({ guest: g, showQr: true })}
                           className="cms-icon-btn"
                           title="បង្ហាញ QR Code"
                         >
@@ -489,11 +489,14 @@ export function GuestsPage() {
       />
 
       {/* Personalized Invitation Link & QR Share Modal */}
-      <GuestShareQrModal
-        guest={sharingGuest}
-        onClose={() => setSharingGuest(null)}
-        onMarkSent={handleToggleInvitationStatus}
-      />
+      {shareDialog && (
+        <GuestShareQrModal
+          guest={shareDialog.guest}
+          showQr={shareDialog.showQr}
+          onClose={() => setShareDialog(null)}
+          onMarkSent={handleToggleInvitationStatus}
+        />
+      )}
 
       {/* CSV / Excel Import Modal */}
       <GuestImportModal

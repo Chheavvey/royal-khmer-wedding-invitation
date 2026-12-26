@@ -155,7 +155,12 @@ function LightboxPhoto({ photo }) {
   return (
     <>
       {showPreview && (
-        <img className="gallery-lightbox-image" src={photo.previewSrc} alt={alt} />
+        <img
+          className="gallery-lightbox-image"
+          src={photo.previewSrc}
+          srcSet={photo.previewSrcSet}
+          alt={alt}
+        />
       )}
       <img
         className="gallery-lightbox-image"
@@ -406,6 +411,7 @@ export function GallerySection() {
                     <div className="gallery-polaroid-media">
                       <LuxuryImage
                         src={item.previewSrc ?? item.src}
+                        srcSet={item.previewSrcSet}
                         alt={item.titleKm}
                         style={{ width: '100%' }}
                         imgStyle={{
@@ -482,6 +488,8 @@ export function GallerySection() {
                       {isNear && (
                         <img
                           src={photo.previewSrc ?? photo.src}
+                          srcSet={carouselVisible && delta === 0 ? photo.previewSrcSet : undefined}
+                          fetchPriority={delta === 0 ? 'auto' : 'low'}
                           alt={photo.altKm}
                           style={{ objectPosition: photo.objectPosition }}
                           loading="lazy"
