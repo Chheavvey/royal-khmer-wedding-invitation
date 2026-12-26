@@ -58,7 +58,7 @@ function VenueMap({ venue }) {
             <circle cy="80" r="4.5" fill="#860d23" stroke="#fff6df" />
             <circle cy="80" r="2.4" fill="#d83227" stroke="#ffdf87" strokeWidth="1.4" />
           </svg>
-          <img src="/images/venue-home.webp" alt="គេហដ្ឋានខាងស្រី" />
+          <img src="/images/venue-home.webp" loading="lazy" alt="គេហដ្ឋានខាងស្រី" />
         </div>
       )}
     </div>

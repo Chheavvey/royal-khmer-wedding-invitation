@@ -194,10 +194,10 @@ export function WelcomeSection() {
 
             <img
               className="welcome-couple-connector"
-              src="/images/couple-connector-gold.png"
+              src="/images/couple-connector-gold.webp"
               alt="ជាគូនឹង"
-              width={1774}
-              height={887}
+              width={512}
+              height={256}
             />
 
             <div>

@@ -5,6 +5,11 @@
  * or RSVP backend settings here without touching component source files.
  */
 
+const galleryPhoto = (name) => ({
+  src: `/images/${name}.webp`,
+  previewSrc: `/images/thumbs/${name}.webp`,
+});
+
 export const weddingConfig = {
   // 1. Wedding Identity & Dates
   meta: {
@@ -24,7 +29,7 @@ export const weddingConfig = {
     displayDateShortEn: '20 . 01 . 2027',
     displayDateKm: 'ថ្ងៃពុធ ទី២០ ខែមករា ឆ្នាំ២០២៧',
     displayLunarKm: 'ត្រូវនឹងថ្ងៃ ១៣កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០',
-    displayTimeEn: '07:00 AM – 10:00 PM',
+    displayTimeEn: '5:00 PM',
     displayTimeKm: 'វេលាម៉ោង ៥:០០ ល្ងាច',
     crestTimeKm: 'ម៉ោង ៥:០០ ល្ងាច',
     timezone: 'Asia/Phnom_Penh',
@@ -87,14 +92,15 @@ export const weddingConfig = {
 
   // 4. Visual Assets (gracefully handled with fallback styling if missing)
   images: {
-    coverBackground: '/images/cover-bg.jpg',
-    coverHeroImage: '/images/cover-couple.jpg',
-    couplePortrait: '/images/VEN78453 copy 2.jpg',
-    venueBanner: '/images/venue-hall.jpg',
+    coverBackground: '/images/cover-bg.webp',
+    coverHeroImage: '/images/cover-couple.webp',
+    coverHeroMobile: '/images/cover-couple-mobile.webp',
+    couplePortrait: '/images/VEN78453.webp',
+    venueBanner: '/images/venue-hall.webp',
     gallery: [
       {
         id: 'royal-portrait',
-        src: '/images/VEN78756 copy 2.jpg',
+        ...galleryPhoto('VEN78756'),
         titleKm: 'ស្នាមញញឹមក្រោមម្លប់នៃប្រាសាទអង្គរវត្ត',
         titleEn: 'Grace Beneath Angkor Wat',
         captionKm: 'ឈរប្រកៀកគ្នាដោយក្ដីស្រឡាញ់ ក្នុងឈុតប្រពៃណីខ្មែរដ៏ប្រណីតមុខប្រាសាទអង្គរវត្ត',
@@ -102,7 +108,7 @@ export const weddingConfig = {
       },
       {
         id: 'prewedding-colonnade',
-        src: '/images/VEN78278 copy 2.jpg',
+        ...galleryPhoto('VEN78278'),
         titleKm: 'តាំងយូស្នេហ៍លើទឹកដីអង្គរ',
         titleEn: 'Golden Sunlit Angkor Lawn',
         captionKm: 'ភាពទន់ភ្លន់ និងសុភាពរាបសារក្រោមពន្លឺថ្ងៃដ៏កក់ក្ដៅ ជាមួយទេសភាពប្រាសាទអង្គរវត្ត',
@@ -110,7 +116,7 @@ export const weddingConfig = {
       },
       {
         id: 'sacred-ceremony',
-        src: '/images/VEN79024 copy 2.jpg',
+        ...galleryPhoto('VEN79024'),
         titleKm: 'និស្ស័យស្នេហ៍ដ៏ផ្អែមល្ហែម',
         titleEn: 'Tender Forehead Embrace',
         captionKm: 'ក្ដីស្រឡាញ់ដ៏ស្មោះស្ម័គ្រ និងភាពកក់ក្ដៅនៃដួងចិត្តទាំងពីរដែលរួមដំណើរជាមួយគ្នា',
@@ -118,7 +124,7 @@ export const weddingConfig = {
       },
       {
         id: 'wedding-rings',
-        src: '/images/VEN79091 copy 2.jpg',
+        ...galleryPhoto('VEN79091'),
         titleKm: 'ខ្សែភ្នែកស្នេហ៍ក្នុងខ្លោងទ្វារបាយ័ន',
         titleEn: 'Gazes Through Bayon Gate',
         captionKm: 'សម្លឹងមើលគ្នាដោយក្ដីស្រឡាញ់យ៉ាងជ្រាលជ្រៅ អមដោយភាពស្កឹមស្កៃនៃប្រាសាទបាយ័ន',
@@ -126,7 +132,7 @@ export const weddingConfig = {
       },
       {
         id: 'grand-ballroom',
-        src: '/images/VEN79207 copy 2.jpg',
+        ...galleryPhoto('VEN79207'),
         titleKm: 'ភាពកក់ក្ដៅលើទឹកដីប្រាសាទបាយ័ន',
         titleEn: 'Together at Bayon Temple',
         captionKm: 'រួមគ្នាឆ្ពោះទៅកាន់អនាគតដ៏ភ្លឺស្វាង ក្រោមស្នាមញញឹមដ៏ស្ងប់សុខនៃប្រាសាទបាយ័ន',
@@ -134,7 +140,7 @@ export const weddingConfig = {
       },
       {
         id: 'twilight-pavilion',
-        src: '/images/VEN78469 copy 2.jpg',
+        ...galleryPhoto('VEN78469'),
         titleKm: 'សិរីមង្គលនៃប្រពៃណីជាតិខ្មែរ',
         titleEn: 'Timeless Khmer Heritage',
         captionKm: 'សម្រស់ឈុតប្រពៃណីខ្មែរ និងសក្ខីភាពនៃសេចក្ដីស្រឡាញ់ដ៏ស្ថិតស្ថេរមុខប្រាសាទអង្គរវត្ត',
@@ -145,74 +151,74 @@ export const weddingConfig = {
     carouselGallery: [
       {
         id: 'carousel-1',
-        src: '/images/VEN78193 copy 2.jpg',
+        ...galleryPhoto('VEN78193'),
         altKm: 'គូស្នេហ៍ឈរក្បែរគ្នាលើវាលស្មៅមុខប្រាសាទអង្គរវត្ត',
         captionKm: 'ស្នាមញញឹមនៃក្ដីស្រឡាញ់ដ៏បរិសុទ្ធ',
       },
       {
         id: 'carousel-2',
-        src: '/images/VEN78328 copy 2.jpg',
+        ...galleryPhoto('VEN78328'),
         altKm: 'កូនកំលោះថើបថ្ពាល់កូនក្រមុំមុខប្រាសាទអង្គរវត្ត',
         captionKm: 'ដំណើររួមគ្នាក្រោមពន្លឺសិរីមង្គល',
       },
       {
         id: 'carousel-3',
-        src: '/images/VEN78453 copy 2.jpg',
+        ...galleryPhoto('VEN78453'),
         altKm: 'កូនកំលោះនិងកូនក្រមុំផ្អែកថ្ងាសគ្នា',
         captionKm: 'ក្ដីស្រឡាញ់ស្ថិតស្ថេរក្រោមម្លប់អង្គរ',
       },
       {
         id: 'carousel-4',
-        src: '/images/VEN78774 copy 2.jpg',
+        ...galleryPhoto('VEN78774'),
         altKm: 'គូស្នេហ៍ក្នុងឈុតប្រពៃណីខ្មែរសម្លឹងមើលគ្នា',
         captionKm: 'ភាពកក់ក្ដៅ និងសុភមង្គលនៃគូស្វាមីភរិយា',
       },
       {
         id: 'carousel-5',
-        src: '/images/VEN78874 copy 2.jpg',
+        ...galleryPhoto('VEN78874'),
         altKm: 'គូស្នេហ៍ក្នុងឈុតពណ៌សក្បែរស្រះទឹកមុខប្រាសាទអង្គរវត្ត',
         captionKm: 'សក្ខីភាពនៃនិស្ស័យស្នេហ៍អស់មួយជីវិត',
       },
       {
         id: 'carousel-6',
-        src: '/images/VEN78756 copy 2.jpg',
+        ...galleryPhoto('VEN78756'),
         altKm: 'កូនកំលោះនិងកូនក្រមុំឈរក្បែរបង្កាន់ដៃថ្មមុខប្រាសាទអង្គរវត្ត',
         captionKm: 'សិរីមង្គលអាពាហ៍ពិពាហ៍ ឈាវវៃ និង កញ្ជនា',
       },
       {
         id: 'carousel-7',
-        src: '/images/AP3I9725.webp',
+        ...galleryPhoto('AP3I9725'),
         altKm: 'គូស្នេហ៍អង្គុយកាន់ដៃគ្នាក្នុងផ្ទះឈើខ្មែរ',
         captionKm: 'ចាប់ដៃគ្នា ក្បែរបាច់ផ្កាឈូក',
       },
       {
         id: 'carousel-8',
-        src: '/images/AP3I9721.webp',
+        ...galleryPhoto('AP3I9721'),
         altKm: 'កូនក្រមុំកាន់ផ្កាឈូកមួយទង កូនកំលោះឈរនៅក្បែរកញ្ចក់',
         captionKm: 'ផ្កាឈូកមួយទង និងស្នាមញញឹមមុខកញ្ចក់',
       },
       {
         id: 'carousel-9',
-        src: '/images/AP3I9799.webp',
+        ...galleryPhoto('AP3I9799'),
         altKm: 'គូស្នេហ៍ពាក់វ៉ែនតាខ្មៅនិងលើកម្រាមដៃពីរ',
         captionKm: 'វ៉ែនតាខ្មៅម្នាក់មួយ សើចសប្បាយជាមួយគ្នា',
       },
       {
         id: 'carousel-10',
-        src: '/images/AP3I9786.webp',
+        ...galleryPhoto('AP3I9786'),
         objectPosition: 'center bottom',
         altKm: 'គូស្នេហ៍កាន់បេះដូងក្រហមម្នាក់មួយនៅមុខផ្កាស',
         captionKm: 'បេះដូងក្រហមពីរ ក្រោមម្លប់ផ្កាស',
       },
       {
         id: 'carousel-11',
-        src: '/images/AP3I9822-2-1.webp',
+        ...galleryPhoto('AP3I9822-2-1'),
         altKm: 'កូនកំលោះនិងកូនក្រមុំឱបគ្នាក្នុងរង្វង់ពន្លឺពណ៌មាស',
         captionKm: 'ឱបគ្នាក្នុងពន្លឺពណ៌មាស',
       },
       {
         id: 'carousel-12',
-        src: '/images/AP3I9813.webp',
+        ...galleryPhoto('AP3I9813'),
         altKm: 'កូនក្រមុំក្នុងរ៉ូបពណ៌សកៀកដៃកូនកំលោះក្នុងឈុតពណ៌ខ្មៅ',
         captionKm: 'កៀកដៃគ្នាដើរទៅមុខអស់មួយជីវិត',
       },

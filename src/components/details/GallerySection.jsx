@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useInViewReveal } from '../../hooks/useInViewReveal';
 import { KhmerDivider } from '../common/KhmerOrnaments';
 import { LuxuryImage } from '../common/LuxuryImage';
 import { SectionReveal } from '../common/SectionReveal';
@@ -146,6 +147,28 @@ function GoldStar({ size = 16, className = '' }) {
   );
 }
 
+function LightboxPhoto({ photo }) {
+  const [loaded, setLoaded] = useState(false);
+  const alt = photo.altKm ?? photo.titleKm;
+  const showPreview = photo.previewSrc && !loaded;
+
+  return (
+    <>
+      {showPreview && (
+        <img className="gallery-lightbox-image" src={photo.previewSrc} alt={alt} />
+      )}
+      <img
+        className="gallery-lightbox-image"
+        src={photo.src}
+        alt={alt}
+        hidden={showPreview}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+      />
+    </>
+  );
+}
+
 export function GallerySection() {
   const { gallery, carouselGallery = [] } = weddingConfig.images;
   const [allLightboxPhotos, setAllLightboxPhotos] = useState([]);
@@ -157,6 +180,7 @@ export function GallerySection() {
   );
   const touchStartX = useRef(null);
   const carouselTouchX = useRef(null);
+  const { ref: carouselRef, isVisible: carouselVisible } = useInViewReveal({ once: false });
   const prefersReducedMotion = useReducedMotion();
 
   const isOpen = activeIndex !== null;
@@ -196,16 +220,16 @@ export function GallerySection() {
     setCarouselIndex((prev) => (prev - 1 + carouselGallery.length) % carouselGallery.length);
   }, [carouselGallery.length]);
 
-  // Auto-advance Coverflow Carousel every 5 seconds (pauses on hover, lightbox open, or reduced motion)
+  // Don't cycle through photos and download new slides while the carousel is off screen.
   useEffect(() => {
-    if (carouselGallery.length <= 1 || isCarouselPaused || isOpen || prefersReducedMotion) {
+    if (!carouselVisible || carouselGallery.length <= 1 || isCarouselPaused || isOpen || prefersReducedMotion) {
       return undefined;
     }
     const timer = setInterval(() => {
       setCarouselIndex((prev) => (prev + 1) % carouselGallery.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [carouselGallery.length, carouselIndex, isCarouselPaused, isOpen, prefersReducedMotion]);
+  }, [carouselVisible, carouselGallery.length, carouselIndex, isCarouselPaused, isOpen, prefersReducedMotion]);
 
   const handleCarouselTouchStart = (e) => {
     carouselTouchX.current = e.touches[0]?.clientX ?? null;
@@ -381,12 +405,13 @@ export function GallerySection() {
                     {/* Photo Aperture (Full Uncropped Image) */}
                     <div className="gallery-polaroid-media">
                       <LuxuryImage
-                        src={item.src}
+                        src={item.previewSrc ?? item.src}
                         alt={item.titleKm}
                         style={{ width: '100%' }}
                         imgStyle={{
                           width: '100%',
                           height: 'auto',
+                          aspectRatio: 'auto 2 / 3',
                           objectFit: 'contain',
                           display: 'block',
                         }}
@@ -414,6 +439,7 @@ export function GallerySection() {
           <SectionReveal delay={0.12}>
             <div className="gallery-coverflow-wrap">
               <div
+                ref={carouselRef}
                 className="gallery-coverflow-stage"
                 onMouseEnter={() => setIsCarouselPaused(true)}
                 onMouseLeave={() => setIsCarouselPaused(false)}
@@ -453,13 +479,15 @@ export function GallerySection() {
                       aria-label={photo.altKm}
                       tabIndex={Math.abs(delta) <= 1 ? 0 : -1}
                     >
-                      <img
-                        src={photo.src}
-                        alt={photo.altKm}
-                        style={{ objectPosition: photo.objectPosition }}
-                        loading={isNear ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
+                      {isNear && (
+                        <img
+                          src={photo.previewSrc ?? photo.src}
+                          alt={photo.altKm}
+                          style={{ objectPosition: photo.objectPosition }}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -613,19 +641,7 @@ export function GallerySection() {
                     margin: 0,
                   }}
                 >
-                  <img
-                    src={activePhoto.src}
-                    alt={activePhoto.altKm ?? activePhoto.titleKm}
-                    style={{
-                      maxHeight: '72dvh',
-                      maxWidth: '100%',
-                      width: 'auto',
-                      borderRadius: '16px',
-                      border: '2px solid rgba(212, 175, 55, 0.65)',
-                      boxShadow: '0 24px 64px rgba(0, 0, 0, 0.7)',
-                      objectFit: 'contain',
-                    }}
-                  />
+                  <LightboxPhoto photo={activePhoto} />
                   <figcaption style={{ textAlign: 'center', marginTop: '0.95rem' }}>
                     {activePhoto.titleKm && (
                       <p

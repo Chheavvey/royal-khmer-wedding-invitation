@@ -447,6 +447,20 @@
   }
 }
 
+.gallery-lightbox-image[hidden] {
+  display: none;
+}
+
+.gallery-lightbox-image {
+  max-height: 72dvh;
+  max-width: 100%;
+  width: auto;
+  border-radius: 16px;
+  border: 2px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  object-fit: contain;
+}
+
 /* ==========================================================================
    3D Coverflow Photo Carousel (Below Polaroid Scrapbook)
    ========================================================================== */

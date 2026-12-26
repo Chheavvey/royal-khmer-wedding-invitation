@@ -41,13 +41,15 @@ export function CoverPage() {
   return (
     <main className="cover-page">
       {/* Full-Screen Couple Background Photo with Ken Burns Slow Zoom */}
-      <div className="cover-bg-layer" aria-hidden="true">
+      <picture className="cover-bg-layer" aria-hidden="true">
+        <source media="(max-width: 640px)" srcSet={images.coverHeroMobile} />
         <img
           src={heroBgSrc}
+          fetchPriority="high"
           alt={`${couple.groom.nameKm} និង ${couple.bride.nameKm}`}
           className="cover-bg-image animate-ken-burns"
         />
-      </div>
+      </picture>
       <div className="cover-scrim" aria-hidden="true" />
 
       {/* Falling Jasmine Petals & Twinkling Gold Motes */}

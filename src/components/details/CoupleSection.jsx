@@ -28,7 +28,7 @@ export function CoupleSection() {
   const brideFather = formatEnglishParent(couple.bride.fatherNameEn, 'Mr.');
   const brideMother = formatEnglishParent(couple.bride.motherNameEn, 'Mrs.');
 
-  const startTimeShort = (dateTime.displayTimeEn || '7:00 AM')
+  const startTimeShort = (dateTime.displayTimeEn || '5:00 PM')
     .split('–')[0]
     .replace(/^0/, '')
     .trim();

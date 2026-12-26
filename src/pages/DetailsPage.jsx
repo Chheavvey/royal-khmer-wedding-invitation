@@ -33,6 +33,7 @@ export function DetailsPage() {
             <div className="invitation-pavilion-bg-sticky">
               <img
                 src={images.coverBackground}
+                fetchPriority="high"
                 alt=""
                 className="invitation-pavilion-bg-img"
               />

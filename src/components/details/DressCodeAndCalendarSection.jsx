@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, Link2, MessageCircle, Search, Send, Share2, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useInViewReveal } from '../../hooks/useInViewReveal';
 import { KbachCorner, KhmerDivider } from '../common/KhmerOrnaments';
 import { SectionReveal } from '../common/SectionReveal';
 
@@ -74,6 +75,10 @@ export function DressCodeAndCalendarSection() {
   const [isSharing, setIsSharing] = useState(false);
   const [copiedField, setCopiedField] = useState('');
   const preloadedQrFileRef = useRef(null);
+  const { ref: sectionRef, isVisible: nearGiftSection } = useInViewReveal({
+    threshold: 0,
+    rootMargin: '800px 0px',
+  });
 
   const handleCopyAccount = async (value, fieldKey) => {
     const clean = String(value || '').replace(/\s+/g, '');
@@ -92,7 +97,7 @@ export function DressCodeAndCalendarSection() {
   useEffect(() => {
     let active = true;
     preloadedQrFileRef.current = null;
-    if (!hasRealQr || !downloadQrHref) return undefined;
+    if (!nearGiftSection || !hasRealQr || !downloadQrHref) return undefined;
 
     fetch(downloadQrHref)
       .then((res) => (res.ok ? res.blob() : null))
@@ -109,7 +114,7 @@ export function DressCodeAndCalendarSection() {
     return () => {
       active = false;
     };
-  }, [hasRealQr, downloadQrHref]);
+  }, [nearGiftSection, hasRealQr, downloadQrHref]);
 
   const shareTargetUrl =
     typeof window !== 'undefined' && downloadQrHref
@@ -176,6 +181,7 @@ export function DressCodeAndCalendarSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="dress-code"
       className="section-shell navy-royal-surface silk-texture"
       style={{
@@ -349,6 +355,7 @@ export function DressCodeAndCalendarSection() {
                   {hasRealQr ? (
                     <img
                       src={weddingGift.qrImage}
+                      loading="lazy"
                       alt={`${weddingGift.bankName} KHQR`}
                       onError={() => setQrFailed(true)}
                       style={{
