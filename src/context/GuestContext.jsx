@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { fetchPublicGuest } from '../services/apiClient';
 import { formatGuestUrlSlug } from '../utils/qrUtils';
@@ -6,69 +6,88 @@ import { formatGuestUrlSlug } from '../utils/qrUtils';
 const GuestContext = createContext({
   guestCode: '',
   guestSlug: '',
+  guestName: '',
   guest: null,
   isLoadingGuest: false,
   refreshGuest: async () => {},
 });
 
 function extractGuestIdentifierFromLocation(pathname, search) {
+  if (pathname.startsWith('/admin')) return '';
   const sp = new URLSearchParams(search || '');
   const queryGuest = (sp.get('guest') || '').trim();
   if (queryGuest) return queryGuest;
 
   const cleanPath = String(pathname || '').replace(/^\/+|\/+$/g, '');
-  if (!cleanPath || cleanPath === 'invitation' || cleanPath.startsWith('admin')) {
+  if (!cleanPath || cleanPath === 'invitation' || cleanPath.includes('/')) return '';
+  try {
+    return decodeURIComponent(cleanPath).trim();
+  } catch {
     return '';
   }
-  if (!cleanPath.includes('/')) {
-    return decodeURIComponent(cleanPath).trim();
+}
+
+// Only reuse the last display name in this tab. RSVP and check-in data always come from the API.
+const NAME_KEY = 'invitation:lastGuestName';
+const NAME_TTL = 10 * 60 * 1000;
+
+function readGuestName(identifier) {
+  if (!identifier) return '';
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(NAME_KEY));
+    if (saved?.identifier === identifier && saved.expires > Date.now() && typeof saved.name === 'string') {
+      return saved.name;
+    }
+  } catch {
+    // Some in-app browsers disable session storage.
   }
   return '';
 }
 
 export function GuestProvider({ children }) {
-  const location = useLocation();
-  const [guestParam, setGuestParam] = useState(() => {
-    if (typeof window === 'undefined') return '';
-    return extractGuestIdentifierFromLocation(window.location.pathname, window.location.search);
-  });
-  const [guest, setGuest] = useState(null);
-  const [isLoadingGuest, setIsLoadingGuest] = useState(false);
+  const { pathname, search } = useLocation();
+  const guestParam = extractGuestIdentifierFromLocation(pathname, search);
+  const cachedName = useMemo(() => readGuestName(guestParam), [guestParam]);
+  const [result, setResult] = useState(null);
+  const pending = useRef(null);
 
-  // Sync guestParam whenever URL ?guest= parameter or /:guestToken path is present
-  useEffect(() => {
-    if (location.pathname.startsWith('/admin')) return;
-    const paramVal = extractGuestIdentifierFromLocation(location.pathname, location.search);
-    if (paramVal) {
-      setGuestParam(paramVal);
-    } else if (location.pathname === '/' && !location.search) {
-      setGuestParam('');
-      setGuest(null);
-    }
-  }, [location.pathname, location.search]);
-
-  const loadGuest = useCallback(async (identifier) => {
-    if (!identifier) {
-      setGuest(null);
+  const refreshGuest = useCallback(async () => {
+    if (!guestParam) {
+      setResult(null);
       return;
     }
-    setIsLoadingGuest(true);
+    const request = fetchPublicGuest(guestParam);
+    pending.current = request;
+    let guest = null;
     try {
-      const res = await fetchPublicGuest(identifier);
-      setGuest(res.guest || null);
+      guest = (await request).guest || null;
     } catch {
-      setGuest(null);
-    } finally {
-      setIsLoadingGuest(false);
+      // Fall back to the generic invitation when the guest cannot be resolved.
     }
-  }, []);
+    if (pending.current !== request) return;
+    pending.current = null;
+    setResult({ identifier: guestParam, guest });
+    try {
+      if (guest?.fullName) {
+        sessionStorage.setItem(NAME_KEY, JSON.stringify({
+          identifier: guestParam, name: guest.fullName, expires: Date.now() + NAME_TTL,
+        }));
+      } else {
+        sessionStorage.removeItem(NAME_KEY);
+      }
+    } catch {
+      // Storage is optional.
+    }
+  }, [guestParam]);
 
   useEffect(() => {
-    loadGuest(guestParam);
-  }, [guestParam, loadGuest]);
+    refreshGuest();
+    return () => { pending.current = null; };
+  }, [refreshGuest]);
 
-  const refreshGuest = useCallback(() => loadGuest(guestParam), [guestParam, loadGuest]);
-
+  const isLoadingGuest = !!guestParam && result?.identifier !== guestParam;
+  const guest = result?.identifier === guestParam ? result.guest : null;
+  const guestName = guest?.fullName || (isLoadingGuest ? cachedName : '');
   const guestSlug = guest ? formatGuestUrlSlug(guest) : formatGuestUrlSlug(guestParam);
   const guestCode = guest?.guestCode || guestParam;
 
@@ -76,11 +95,12 @@ export function GuestProvider({ children }) {
     () => ({
       guestCode,
       guestSlug,
+      guestName,
       guest,
       isLoadingGuest,
       refreshGuest,
     }),
-    [guestCode, guestSlug, guest, isLoadingGuest, refreshGuest]
+    [guestCode, guestSlug, guestName, guest, isLoadingGuest, refreshGuest]
   );
 
   return <GuestContext.Provider value={value}>{children}</GuestContext.Provider>;

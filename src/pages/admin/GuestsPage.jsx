@@ -26,7 +26,7 @@ import {
 } from '../../services/apiClient';
 import {
   buildGuestInvitationPath,
-  buildGuestInvitationUrl,
+  buildGuestShareUrl,
   shareGuestInvitation,
 } from '../../utils/qrUtils';
 import { exportGuestsToCsv, exportGuestsToExcel } from '../../utils/spreadsheetUtils';
@@ -140,7 +140,7 @@ export function GuestsPage() {
   const totalInvitedInView = guests.reduce((sum, g) => sum + (g.invitedCount || 0), 0);
 
   const handleShareGuest = async (guest) => {
-    const inviteUrl = buildGuestInvitationUrl(guest);
+    const inviteUrl = buildGuestShareUrl(guest);
     const shared = await shareGuestInvitation(guest, inviteUrl);
     if (!shared) {
       setShareDialog({ guest, showQr: false });

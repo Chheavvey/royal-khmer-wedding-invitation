@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
-import { getDatabaseEngineInfo, initDatabase, query, withTransaction } from './db.js';
+import { getDatabaseEngineInfo, initDatabase, query, queryPublicGuest, withTransaction } from './db.js';
 import { authenticateAdminPassword, requireAdminAuth } from './auth.js';
 import { decodeGuestToken } from './guestToken.js';
 import {
@@ -141,7 +141,7 @@ export function extractGuestCodeFromQrInput(rawInput = '') {
   }
 }
 
-async function findGuestRowByIdentifier(txOrQuery, rawInput) {
+async function findGuestRowByIdentifier(txOrQuery, rawInput, { includeLatestRsvp = false } = {}) {
   const rawIdentifier = extractGuestCodeFromQrInput(rawInput);
   if (!rawIdentifier) return null;
 
@@ -151,16 +151,32 @@ async function findGuestRowByIdentifier(txOrQuery, rawInput) {
   const hyphenNormalized = identifier.replace(/\s+/g, '-');
   const spaceNormalized = identifier.replace(/-+/g, ' ').replace(/\s+/g, ' ').trim();
 
-  const res = await txOrQuery(
-    `${GUEST_SELECT_SQL}
+  const lookup = `${GUEST_SELECT_SQL}
      WHERE UPPER(g.guest_code) = UPPER($1)
         OR LOWER(TRIM(g.full_name)) = LOWER($1)
         OR LOWER(TRIM(g.full_name)) = LOWER($2)
         OR LOWER(REGEXP_REPLACE(TRIM(g.full_name), '\\s+', '-', 'g')) = LOWER($3)
      ORDER BY CASE WHEN UPPER(g.guest_code) = UPPER($1) THEN 0 ELSE 1 END, g.id ASC
-     LIMIT 1`,
-    [identifier, spaceNormalized, hyphenNormalized]
-  );
+     LIMIT 1`;
+
+  const sql = includeLatestRsvp ? `
+    SELECT guest.*, (
+      SELECT json_build_object(
+        'id', r.id,
+        'name', r.respondent_name,
+        'attendance', r.attendance,
+        'guests', r.attendees_count,
+        'message', r.message,
+        'createdAt', r.submitted_at
+      )
+      FROM rsvp_responses r
+      WHERE r.guest_id = guest.id
+      ORDER BY r.submitted_at DESC, r.id DESC
+      LIMIT 1
+    ) AS latest_rsvp
+    FROM (${lookup}) guest
+  ` : lookup;
+  const res = await txOrQuery(sql, [identifier, spaceNormalized, hyphenNormalized]);
 
   return res.rows[0] || null;
 }
@@ -216,20 +232,12 @@ app.get('/api/public/guests/:code', async (req, res, next) => {
       return res.status(400).json({ error: 'លេខកូដ ឬឈ្មោះភ្ញៀវមិនត្រឹមត្រូវ។' });
     }
 
-    const row = await findGuestRowByIdentifier(query, identifier);
+    const row = await findGuestRowByIdentifier(queryPublicGuest, identifier, { includeLatestRsvp: true });
     if (!row) {
       return res.status(404).json({ error: 'រកមិនឃើញព័ត៌មានភ្ញៀវកិត្តិយសនេះទេ។' });
     }
 
     const guest = mapGuestRow(row);
-    const rsvpRes = await query(
-      `SELECT id, respondent_name, attendance, attendees_count, message, submitted_at
-       FROM rsvp_responses
-       WHERE guest_id = $1
-       ORDER BY submitted_at DESC
-       LIMIT 1`,
-      [guest.id]
-    );
 
     return res.json({
       guest: {
@@ -243,16 +251,7 @@ app.get('/api/public/guests/:code', async (req, res, next) => {
         confirmedCount: guest.confirmedCount,
         checkedIn: guest.checkedIn,
         checkedInAt: guest.checkedInAt,
-        latestRsvp: rsvpRes.rows[0]
-          ? {
-              id: rsvpRes.rows[0].id,
-              name: rsvpRes.rows[0].respondent_name,
-              attendance: rsvpRes.rows[0].attendance,
-              guests: Number(rsvpRes.rows[0].attendees_count),
-              message: rsvpRes.rows[0].message,
-              createdAt: rsvpRes.rows[0].submitted_at,
-            }
-          : null,
+        latestRsvp: row.latest_rsvp,
       },
     });
   } catch (err) {

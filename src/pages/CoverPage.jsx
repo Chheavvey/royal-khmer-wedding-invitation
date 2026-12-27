@@ -23,7 +23,7 @@ const textReveal = (delay = 0) => ({
 export function CoverPage() {
   const navigate = useNavigate();
   const { startMusic } = useMusic();
-  const { guest, guestSlug } = useGuest();
+  const { guestName, guestSlug, isLoadingGuest } = useGuest();
   const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
   const [coverStatus, setCoverStatus] = useState('preview');
 
@@ -70,7 +70,7 @@ export function CoverPage() {
       {/* Main Royal Ornamental Open-Window Invitation Frame */}
       <motion.section
         aria-label="ក្របសំបុត្រអញ្ជើញ"
-        initial={{ opacity: 0, scale: 0.96 }}
+        initial={guestSlug ? false : { opacity: 0, scale: 0.96 }}
         animate={{
           opacity: isOpeningEnvelope ? 0 : 1,
           scale: isOpeningEnvelope ? 0.95 : 1,
@@ -97,7 +97,7 @@ export function CoverPage() {
             {...textReveal(0.22)}
             className="kh-display"
             style={{
-              fontSize: 'clamp(1.25rem, 3.8vw, 1.85rem)',
+              fontSize: 'clamp(1.75rem, 4.8vw, 1.85rem)',
               color: 'var(--gold-light)',
               marginTop: '0.2rem',
             }}
@@ -113,7 +113,7 @@ export function CoverPage() {
               marginTop: '0.15rem',
             }}
           >
-            {meta.subtitleKm}
+            {/* {meta.subtitleKm} */}
           </motion.p>
         </div>
 
@@ -122,36 +122,32 @@ export function CoverPage() {
 
         {/* Bottom Translucent Gold-Trimmed Couple Details & CTA */}
         <div className="cover-bottom-content">
-          <motion.div {...textReveal(0.45)}>
-            <div
-              className="kh-display champagne-shimmer-text"
-              style={{
-                fontSize: 'clamp(1.3rem, 3.8vw, 1.85rem)',
-                lineHeight: 1.9,
-                color: '#FFFFFF',
+          <div
+            className="kh-display champagne-shimmer-text"
+            style={{
+              fontSize: 'clamp(1.3rem, 3.8vw, 1.85rem)',
+              lineHeight: 1.9,
+              color: '#FFFFFF',
               textShadow: '0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2)',
-              }}
-            >
-              {couple.groom.nameKm}{' '}
-              <span style={{ fontSize: '0.98em', margin: '0 0.28rem', WebkitTextFillColor: '#f1d0d0' }}>♥</span>{' '}
-              {couple.bride.nameKm}
-            </div>
-          </motion.div>
+            }}
+          >
+            {couple.groom.nameKm}{' '}
+            <span style={{ fontSize: '0.98em', margin: '0 0.28rem', WebkitTextFillColor: '#f1d0d0' }}>♥</span>{' '}
+            {couple.bride.nameKm}
+          </div>
 
           <KhmerDivider maxWidth={260} />
 
-         
-
-          {/* Personalized Guest Honorific Badge (shown when opened via ?guest=GUEST_ID) */}
-          {guest && (
-            <motion.div {...textReveal(0.6)} className="cover-guest-badge">
+          {/* Reserve the name line while the first lookup is in flight. */}
+          {(guestName || isLoadingGuest) && (
+            <div className="cover-guest-badge">
               <span className="kh-serif cover-guest-badge__label">សូមគោរពអញ្ជើញ</span>
-              <strong className="cover-guest-badge__name">
-                {guest.fullName?.split(/(\p{Script=Khmer}+)/u).map((part, index) =>
+              <strong className="cover-guest-badge__name" aria-live="polite" aria-busy={!guestName}>
+                {guestName ? guestName.split(/(\p{Script=Khmer}+)/u).map((part, index) =>
                   /\p{Script=Latin}/u.test(part) ? <span key={index} lang="en">{part}</span> : part
-                )}
+                ) : <span aria-hidden="true">…</span>}
               </strong>
-            </motion.div>
+            </div>
           )}
            {/* Wedding Date Pill */}
           <motion.div {...textReveal(0.55)} className="cover-date-badge">
@@ -189,7 +185,7 @@ export function CoverPage() {
       <RoyalEnvelopeModal
         isOpen={isOpeningEnvelope}
         onComplete={handleEnvelopeComplete}
-        guestName={guest?.fullName}
+        guestName={guestName}
       />
     </main>
   );

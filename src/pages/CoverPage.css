@@ -201,11 +201,11 @@
 
 .cover-guest-badge__name {
   font-family: 'Khmer OS Muol Light', var(--font-kh-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
   font-weight: 400;
   line-height: 1.9;
   letter-spacing: 0.01em;
-  color: #e0f4e0;
+  color: #fff4d3;
   text-shadow: 0 2px 14px rgba(20, 26, 6, 0.45), 0 0 20px rgba(255, 255, 255, 0.2);
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -214,10 +214,8 @@
 
 .cover-guest-badge__name [lang="en"] {
   font-family: 'Rasmela DEMO', var(--font-en-serif);
-  font-size: clamp(1.5rem, 6.5vw, 1.875rem);
   line-height: 1.4;
   letter-spacing: normal;
-  color: #fff4d3;
   text-shadow: 0 2px 5px rgba(20, 26, 6, 0.7);
 }
 

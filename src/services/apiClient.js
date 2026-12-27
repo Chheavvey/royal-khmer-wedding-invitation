@@ -53,8 +53,16 @@ async function requestJson(url, options = {}) {
 }
 
 // Public Invitation & RSVP API
+const guestLookups = new Map();
+
 export function fetchPublicGuest(guestCode) {
-  return requestJson(`/api/public/guests/${encodeURIComponent(guestCode)}`);
+  // Share only concurrent requests, never an old RSVP response.
+  if (!guestLookups.has(guestCode)) {
+    const request = requestJson(`/api/public/guests/${encodeURIComponent(guestCode)}`, { priority: 'high' })
+      .finally(() => guestLookups.delete(guestCode));
+    guestLookups.set(guestCode, request);
+  }
+  return guestLookups.get(guestCode);
 }
 
 export function fetchPublicWishes() {

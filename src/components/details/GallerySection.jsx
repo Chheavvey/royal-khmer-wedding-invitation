@@ -298,7 +298,12 @@ export function GallerySection() {
             >
               អនុស្សាវរីយ៍ដ៏ផ្អែមល្ហែម
             </span> */}
-            <h2>កម្រងរូបភាពអនុស្សាវរីយ៍</h2>
+            <h2
+              className="kh-display"
+              style={{color: 'var(--gold-light)', fontSize: 'clamp(1.38rem, 3.6vw, 1.95rem)', lineHeight: 1.8}} 
+            >
+              កម្រងរូបភាពអនុស្សាវរីយ៍
+            </h2>
             <p
               className="kh-serif"
               style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}

@@ -34,7 +34,12 @@ export function ScheduleSection() {
             {/* <span className="kh-serif" style={{ letterSpacing: '0.04em', color: 'rgba(245, 230, 184, 0.85)' }}>
               លំដាប់កម្មវិធីប្រពៃណី
             </span> */}
-            <h2>កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
+            <h2
+              className="kh-display"
+              style={{color: 'var(--gold-light)', fontSize: 'clamp(1.38rem, 3.6vw, 1.95rem)', lineHeight: 1.8}} 
+            >
+              កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍
+            </h2>
             {/* <p className="kh-serif" style={{ fontSize: '0.96rem', color: 'rgba(245, 230, 184, 0.85)' }}>
               កាលវិភាគនៃពិធីប្រពៃណីទាំង ២ ថ្ងៃ និងពិធីពិសាភោជនាហារ
             </p> */}

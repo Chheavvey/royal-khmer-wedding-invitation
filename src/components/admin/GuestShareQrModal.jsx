@@ -14,6 +14,7 @@ import {
   buildFacebookShareUrl,
   buildGuestInvitationPath,
   buildGuestInvitationUrl,
+  buildGuestShareUrl,
   buildKhmerShareText,
   buildTelegramShareUrl,
   downloadRoyalGuestQrCard,
@@ -26,14 +27,15 @@ export function GuestShareQrModal({ guest, showQr, onClose, onMarkSent }) {
   const [qrUrl, setQrUrl] = useState('');
   const [copiedType, setCopiedType] = useState('');
 
-  const inviteUrl = guest ? buildGuestInvitationUrl(guest, customDomain) : '';
+  const inviteUrl = guest ? buildGuestShareUrl(guest, customDomain) : '';
+  const qrTarget = showQr && guest ? buildGuestInvitationUrl(guest, customDomain) : '';
 
   useEffect(() => {
-    if (!showQr || !inviteUrl) return;
-    generateQrDataUrl(inviteUrl, 280)
+    if (!qrTarget) return;
+    generateQrDataUrl(qrTarget, 280)
       .then(setQrUrl)
       .catch(() => setQrUrl(''));
-  }, [showQr, inviteUrl]);
+  }, [qrTarget]);
 
   if (!guest) return null;
 
@@ -113,7 +115,7 @@ export function GuestShareQrModal({ guest, showQr, onClose, onMarkSent }) {
             {showQr && (
               <button
                 type="button"
-                onClick={() => downloadRoyalGuestQrCard(guest, inviteUrl)}
+                onClick={() => downloadRoyalGuestQrCard(guest, qrTarget)}
                 className="cms-btn cms-btn--gold"
               >
                 <Download size={15} />

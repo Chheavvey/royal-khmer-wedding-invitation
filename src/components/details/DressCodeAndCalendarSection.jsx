@@ -196,7 +196,11 @@ export function DressCodeAndCalendarSection() {
             {/* <span className="kh-serif" style={{ letterSpacing: '0.04em', textTransform: 'none' ,color: 'rgba(247, 250, 238, 0.88)' }}>
               <Shirt size={14} /> ពណ៌សម្លៀកបំពាក់
             </span> */}
-            <h2>{dressCode.titleKm}</h2>
+            <h2
+              className="kh-display"
+              style={{color: 'var(--gold-light)', fontSize: 'clamp(1.38rem, 3.6vw, 1.95rem)', lineHeight: 1.8}} 
+            >
+              {dressCode.titleKm}</h2>
             <KhmerDivider maxWidth={280} />
             <p
               className="kh-body"

@@ -34,6 +34,12 @@ export function buildGuestInvitationUrl(guestOrString, customOrigin = '') {
   return slug ? `${origin}/${slug}` : origin;
 }
 
+// Use one stable revision for new shares so old cached previews can refresh.
+// The guest path, printed QR codes and exports keep their original URLs.
+export function buildGuestShareUrl(guest, customOrigin = '') {
+  return `${buildGuestInvitationUrl(guest, customOrigin)}?v=2`;
+}
+
 export function buildKhmerShareText(guest, inviteUrl, includeUrl = true) {
   const { couple, dateTime, venue } = weddingConfig;
   const lines = [

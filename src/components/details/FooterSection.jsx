@@ -49,9 +49,9 @@ export function FooterSection() {
           {couple.bride.nameKm}
         </h2>
 
-        <p className="kh-serif" style={{ fontSize: '0.94rem', color: 'var(--gold-champagne)', marginTop: '0.45rem' }}>
+        {/* <p className="kh-serif" style={{ fontSize: '0.94rem', color: 'var(--gold-champagne)', marginTop: '0.45rem' }}>
           {dateTime.displayDateKm} • {dateTime.displayTimeKm}
-        </p>
+        </p> */}
 
         <KhmerDivider maxWidth={260} />
 
@@ -64,7 +64,7 @@ export function FooterSection() {
             margin: '0 auto 0.45rem',
           }}
         >
-          វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយស និងសុភមង្គលដ៏ធំធេងបំផុតសម្រាប់គ្រួសារយើងខ្ញុំទាំងពីរ។
+          វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយស និងសុភមង្គលដ៏ធំធេងបំផុតសម្រាប់គ្រួសារយើងខ្ញុំទាំងពីរ
         </p>
         <p
           className="kh-serif"
@@ -107,7 +107,7 @@ export function FooterSection() {
         </div>
 
         {/* Navigation Actions */}
-        <div
+        {/* <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -133,7 +133,7 @@ export function FooterSection() {
             <ArrowUp size={15} />
             <span className="kh-body">ឡើងទៅខាងលើ</span>
           </button>
-        </div>
+        </div> */}
 
         {/* <p className="kh-body" style={{ fontSize: '0.78rem', color: 'rgba(230, 201, 122, 0.65)' }}>
           {meta.hashtag} • រៀបចំដោយក្ដីស្រឡាញ់ និងការគោរពប្រពៃណីជាតិខ្មែរ •{' '}

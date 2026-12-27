@@ -794,6 +794,36 @@ async function seedInitialData() {
   }
 }
 
+function databaseUrl() {
+  return (process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_PRISMA_URL || '').trim();
+}
+
+function getVercelPool() {
+  if (pgPool) return pgPool;
+  const connectionString = databaseUrl();
+  if (!connectionString) {
+    throw new Error(
+      'DATABASE_URL is required on Vercel. Add it in Project Settings > Environment Variables.'
+    );
+  }
+  pgPool = new Pool(buildPgConfig(connectionString));
+  engineType = 'pg';
+  return pgPool;
+}
+
+// An existing production database can serve the invitation in one round trip.
+// A fresh database still goes through the usual schema/seed setup and retry.
+export async function queryPublicGuest(text, params) {
+  if (process.env.VERCEL && !initPromise) {
+    try {
+      return await getVercelPool().query(text, params);
+    } catch (error) {
+      if (error.code !== '42P01') throw error; // undefined_table
+    }
+  }
+  return query(text, params);
+}
+
 export async function initDatabase() {
   if (initPromise) return initPromise;
 
@@ -804,23 +834,10 @@ export async function initDatabase() {
       ? fs.readFileSync(schemaPath, 'utf8')
       : FALLBACK_SCHEMA_SQL;
 
-    const connectionString = (
-      process.env.DATABASE_URL ||
-      process.env.POSTGRES_URL ||
-      process.env.POSTGRES_PRISMA_URL ||
-      ''
-    ).trim();
-
-    const isVercel = Boolean(process.env.VERCEL);
-
-    // Vercel must use a real PostgreSQL database.
-    if (isVercel && !connectionString) {
-      throw new Error(
-        'DATABASE_URL is required on Vercel. Add it in Project Settings > Environment Variables.'
-      );
-    }
-
-    if (connectionString) {
+    const connectionString = databaseUrl();
+    if (process.env.VERCEL) {
+      getVercelPool();
+    } else if (connectionString) {
       let pool;
 
       try {
