@@ -81,7 +81,9 @@ Sign in and open **សកម្មភាពលើធៀប** at `/admin/activity
 
 The admin preview buttons add `?preview=1` to exclude tests. Send guests the normal Share or QR link. A forwarded link attributes activity to the original invitation. These counts cannot establish the viewer's identity. Requests can be blocked or missed if the viewer leaves early.
 
-Database initialization adds `invitation_events` to existing databases. Each record holds the guest reference, action, server timestamp, approximate device category and a per-action retry key. The table does not retain IP addresses or raw user agents. Deleting a guest removes their activity. Tracking starts after deployment.
+Database initialization adds `invitation_events` and migrates existing rows in place. Each record holds the guest reference, action, server timestamp, approximate device category and a per-action retry key. New visits and opens also include the mobile model and OS version when the browser supplies them. Earlier entries keep their original device category. The table does not retain IP addresses or raw user agents. Deleting a guest removes their activity.
+
+The latest device and history show browser-reported details, which may be incomplete or masked. Android can report a manufacturer code such as `Samsung SM-S918B`. iPhones commonly report only `iPhone` and an iOS version. The invitation requests Android model and platform version once per page when supported and records the event even if this request fails.
 
 ## Installation & Run Commands
 
