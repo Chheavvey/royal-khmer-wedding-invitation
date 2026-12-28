@@ -24,6 +24,10 @@ test('reports only available device details and ignores redacted or invalid valu
     { type: 'phone', model: null, os: 'Android 14' });
   assert.deepEqual(getDeviceInfo('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X) Mobile'),
     { type: 'phone', model: 'iPhone', os: 'iOS 17.5.1' });
+  assert.deepEqual(getDeviceInfo('Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Version/26.0 Mobile/15E148 Safari/604.1'),
+    { type: 'phone', model: 'iPhone', os: 'iOS' });
+  assert.deepEqual(getDeviceInfo('Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Version/18.6 Mobile/15E148 Safari/604.1'),
+    { type: 'phone', model: 'iPhone', os: 'iOS 18.6' });
   assert.deepEqual(getDeviceInfo('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Safari/605', true),
     { type: 'tablet', model: 'iPad', os: 'iPadOS' });
   assert.deepEqual(getDeviceInfo('Mozilla/5.0 (Windows NT 10.0)', false, { model: 'SM-XX' }),

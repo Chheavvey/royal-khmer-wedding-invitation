@@ -38,7 +38,10 @@ export function getDeviceInfo(ua, tablet, hints) {
     const family = ipad ? 'iPad' : /iPod/i.test(ua) ? 'iPod' : 'iPhone';
     // Some in-app browsers include a hardware model code. Safari usually reports only the family.
     const model = ua.match(/\b(?:iPhone|iPad|iPod)\d{1,2},\d{1,2}\b/)?.[0] || family;
-    const release = version(ua.match(/\bOS ([\d_.]+) like Mac OS X/i)?.[1].replaceAll('_', '.'));
+    // Safari 26+ freezes the OS field at 18_6. Version/ is the browser version.
+    const safariMajor = Number(ua.match(/\bVersion\/(\d+)\b/i)?.[1]);
+    const release = safariMajor >= 26 ? null
+      : version(ua.match(/\bOS ([\d_.]+) like Mac OS X/i)?.[1].replaceAll('_', '.'));
     const os = ipad ? 'iPadOS' : 'iOS';
     return { type, model, os: release ? os + ' ' + release : os };
   }
