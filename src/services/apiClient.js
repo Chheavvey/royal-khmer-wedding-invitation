@@ -69,14 +69,37 @@ export function fetchPublicWishes() {
   return requestJson('/api/public/wishes');
 }
 
+// Chromium can hide the real Android model/version in the user agent.
+// A denied or slow request must still allow the visit to be recorded.
+async function readAndroidHints() {
+  let timer;
+  try {
+    const data = navigator.userAgentData;
+    if (data?.platform !== 'Android' || !data.getHighEntropyValues) return;
+    const result = await Promise.race([
+      data.getHighEntropyValues(['model', 'platformVersion']),
+      new Promise((resolve) => { timer = setTimeout(resolve, 150); }),
+    ]);
+    if (result) return { model: result.model, platformVersion: result.platformVersion };
+  } catch {
+    // The server can still use the regular user agent.
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+let deviceHints;
+
 export async function recordInvitationActivity(token, type) {
   // A new key per action makes a retry safe without identifying a device across visits.
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const eventKey = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
   const tablet = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  deviceHints ??= readAndroidHints();
+  const hints = await deviceHints;
   const send = () => requestJson(`/api/public/guests/${encodeURIComponent(token)}/activity`, {
     method: 'POST',
-    body: JSON.stringify({ type, eventKey, tablet }),
+    body: JSON.stringify({ type, eventKey, tablet, hints }),
     keepalive: true,
   });
   try {

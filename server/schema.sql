@@ -60,3 +60,7 @@ CREATE TABLE IF NOT EXISTS invitation_events (
 );
 CREATE INDEX IF NOT EXISTS idx_invitation_events_guest_type
   ON invitation_events(guest_id, event_type, id DESC);
+
+ALTER TABLE invitation_events
+  ADD COLUMN IF NOT EXISTS device_model VARCHAR(64),
+  ADD COLUMN IF NOT EXISTS device_os VARCHAR(32);

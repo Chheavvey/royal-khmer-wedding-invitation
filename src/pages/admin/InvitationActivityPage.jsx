@@ -19,11 +19,17 @@ const localTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Phnom_Penh', dateStyle: 'short', timeStyle: 'medium', hour12: false,
 });
 
-function Device({ type }) {
+function Device({ activity }) {
+  const { device: type, model, os } = activity;
   if (!type) return '—';
   if (!devices[type]) return 'មិនស្គាល់';
   const [label, Icon] = devices[type];
-  return <span className="activity-device"><Icon size={16} aria-hidden="true" />{label}</span>;
+  return (
+    <span className="activity-device">
+      <Icon size={16} aria-hidden="true" />
+      <span>{model || label}{os && <small>{os}</small>}</span>
+    </span>
+  );
 }
 
 function ActivityTime({ value }) {
@@ -71,7 +77,7 @@ function GuestHistory({ guest, type, onClose }) {
         <ul>
           {events.map((event) => (
             <li key={event.id}>
-              <Device type={event.device} />
+              <Device activity={event} />
               <ActivityTime value={event.recordedAt} />
             </li>
           ))}
@@ -185,7 +191,7 @@ export default function InvitationActivityPage() {
                     <tr key={g.id} className={g[type].count ? '' : 'activity-unseen'}>
                       <td><strong>{g.fullName}</strong><small>{g.guestCode}</small></td>
                       <td><span className={g[type].count ? 'cms-badge cms-badge--sent' : 'activity-muted'}>{g[type].count} ដង</span></td>
-                      <td><Device type={g[type].device} /></td>
+                      <td><Device activity={g[type]} /></td>
                       <td><ActivityTime value={g[type].lastAt} /></td>
                       <td>
                         {g[type].count > 0 && (
@@ -203,6 +209,7 @@ export default function InvitationActivityPage() {
           </section>
           <p className="activity-note">
             «ចូលតាមតំណ» រាប់ពេលទំព័រធៀបផ្ទាល់ខ្លួនបង្ហាញលើអេក្រង់។ «បើកធៀប» រាប់ពេលចុចប៊ូតុងបើកសំបុត្រអញ្ជើញ។
+            {' '}ម៉ូដែល និងកំណែប្រព័ន្ធបង្ហាញតាមព័ត៌មានដែលកម្មវិធីរុករកផ្ដល់ឱ្យ។
           </p>
         </>
       )}

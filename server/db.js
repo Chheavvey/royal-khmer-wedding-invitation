@@ -493,6 +493,10 @@ CREATE TABLE IF NOT EXISTS invitation_events (
 );
 CREATE INDEX IF NOT EXISTS idx_invitation_events_guest_type
   ON invitation_events(guest_id, event_type, id DESC);
+
+ALTER TABLE invitation_events
+  ADD COLUMN IF NOT EXISTS device_model VARCHAR(64),
+  ADD COLUMN IF NOT EXISTS device_os VARCHAR(32);
 `;
 
 const DEFAULT_GROUPS = [
@@ -823,13 +827,13 @@ function getVercelPool() {
 }
 
 // An existing production database can serve the invitation in one round trip.
-// A fresh database still goes through the usual schema/seed setup and retry.
+// Missing tables or new columns trigger schema setup and one retry.
 export async function queryPublicGuest(text, params) {
   if (process.env.VERCEL && !initPromise) {
     try {
       return await getVercelPool().query(text, params);
     } catch (error) {
-      if (error.code !== '42P01') throw error; // undefined_table
+      if (error.code !== '42P01' && error.code !== '42703') throw error;
     }
   }
   return query(text, params);
