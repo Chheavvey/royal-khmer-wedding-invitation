@@ -69,6 +69,23 @@ export function fetchPublicWishes() {
   return requestJson('/api/public/wishes');
 }
 
+export async function recordInvitationActivity(token, type) {
+  // A new key per action makes a retry safe without identifying a device across visits.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const eventKey = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const tablet = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  const send = () => requestJson(`/api/public/guests/${encodeURIComponent(token)}/activity`, {
+    method: 'POST',
+    body: JSON.stringify({ type, eventKey, tablet }),
+    keepalive: true,
+  });
+  try {
+    await send();
+  } catch (error) {
+    if (!error.status || error.status >= 500) await send();
+  }
+}
+
 export function submitPublicRsvp(payload) {
   return requestJson('/api/public/rsvp', {
     method: 'POST',
@@ -91,6 +108,16 @@ export function fetchAdminSession() {
 // Admin Dashboard & Groups API
 export function fetchAdminDashboard() {
   return requestJson('/api/admin/dashboard', { auth: true });
+}
+
+export function fetchInvitationActivity() {
+  return requestJson('/api/admin/activity', { auth: true });
+}
+
+export function fetchInvitationHistory(guestId, type, before) {
+  const params = new URLSearchParams({ type });
+  if (before) params.set('before', before);
+  return requestJson(`/api/admin/activity/${guestId}?${params}`, { auth: true });
 }
 
 export function fetchGuestGroups() {

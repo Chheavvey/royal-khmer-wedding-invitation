@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Activity,
   Database,
   ExternalLink,
   LayoutDashboard,
@@ -19,6 +20,7 @@ import '../../styles/cms.css';
 const navItems = [
   { to: '/admin', end: true, labelKm: 'ផ្ទាំងគ្រប់គ្រងទូទៅ', icon: LayoutDashboard },
   { to: '/admin/guests', end: false, labelKm: 'គ្រប់គ្រងភ្ញៀវកិត្តិយស', icon: Users },
+  { to: '/admin/activity', end: false, labelKm: 'សកម្មភាពលើធៀប', icon: Activity },
   { to: '/admin/rsvps', end: false, labelKm: 'ការឆ្លើយតប RSVP', icon: MessageSquareHeart },
   { to: '/admin/checkin', end: false, labelKm: 'ស្កេនវត្តមាន (Check-in)', icon: QrCode },
 ];

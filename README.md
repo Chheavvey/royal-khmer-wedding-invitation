@@ -72,6 +72,17 @@ Edit `src/config/weddingConfig.js` to update:
 - Background music (`mode: 'audio'` for local audio or `mode: 'youtube'` with `youtubeVideoId`)
 - RSVP guest limit, deadline, and optional backend `apiEndpoint`
 
+## Invitation activity
+
+Sign in and open **សកម្មភាពលើធៀប** at `/admin/activity`. Select a metric, search by name or code, and open **ប្រវត្តិ** to see individual events in Cambodia time. Use **ធ្វើបច្ចុប្បន្នភាព** to refresh.
+
+- **ចូលតាមតំណ** counts a new navigation to a personalized invitation when the guest resolves and the page becomes visible. Reloading, navigating back, requesting metadata and returning to the cover within the same document do not count as new visits.
+- **បើកធៀប** counts presses of the envelope button. A direct visit to the details page only records a visit.
+
+The admin preview buttons add `?preview=1` to exclude tests. Send guests the normal Share or QR link. A forwarded link attributes activity to the original invitation. These counts cannot establish the viewer's identity. Requests can be blocked or missed if the viewer leaves early.
+
+Database initialization adds `invitation_events` to existing databases. Each record holds the guest reference, action, server timestamp, approximate device category and a per-action retry key. The table does not retain IP addresses or raw user agents. Deleting a guest removes their activity. Tracking starts after deployment.
+
 ## Installation & Run Commands
 
 ```bash

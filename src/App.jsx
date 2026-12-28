@@ -19,6 +19,7 @@ const DashboardPage = lazy(() =>
 const GuestsPage = lazy(() =>
   import('./pages/admin/GuestsPage').then((m) => ({ default: m.GuestsPage }))
 );
+const InvitationActivityPage = lazy(() => import('./pages/admin/InvitationActivityPage'));
 const RsvpManagementPage = lazy(() =>
   import('./pages/admin/RsvpManagementPage').then((m) => ({ default: m.RsvpManagementPage }))
 );
@@ -52,6 +53,7 @@ function AppShell() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<DashboardPage />} />
             <Route path="guests" element={<GuestsPage />} />
+            <Route path="activity" element={<InvitationActivityPage />} />
             <Route path="rsvps" element={<RsvpManagementPage />} />
             <Route path="checkin" element={<CheckinPage />} />
           </Route>

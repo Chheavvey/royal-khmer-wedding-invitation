@@ -7,6 +7,7 @@ import cors from 'cors';
 import { getDatabaseEngineInfo, initDatabase, query, queryPublicGuest, withTransaction } from './db.js';
 import { authenticateAdminPassword, requireAdminAuth } from './auth.js';
 import { decodeGuestToken } from './guestToken.js';
+import { invitationActivity } from './invitationActivity.js';
 import {
   normalizeNameKey,
   normalizePhoneKey,
@@ -24,6 +25,7 @@ const PORT = Number(process.env.PORT) || 3001;
 
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
+app.use('/api', invitationActivity);
 
 function mapGuestRow(row) {
   if (!row) return null;

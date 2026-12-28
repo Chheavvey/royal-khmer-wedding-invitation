@@ -425,11 +425,11 @@ export function GuestsPage() {
                     <td className="no-print" style={{ textAlign: 'right' }}>
                       <div style={{ display: 'inline-flex', gap: '0.38rem' }}>
                         <a
-                          href={buildGuestInvitationPath(g)}
+                          href={`${buildGuestInvitationPath(g)}?preview=1`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="cms-icon-btn"
-                          title="បើកមើលធៀបអញ្ជើញភ្ញៀវនេះ"
+                          title="មើលធៀបសាកល្បង (មិនរាប់ស្ថិតិ)"
                         >
                           <ExternalLink size={15} />
                         </a>

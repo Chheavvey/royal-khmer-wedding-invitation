@@ -23,7 +23,7 @@ const textReveal = (delay = 0) => ({
 export function CoverPage() {
   const navigate = useNavigate();
   const { startMusic } = useMusic();
-  const { guestName, guestSlug, isLoadingGuest } = useGuest();
+  const { guestName, guestSlug, isLoadingGuest, recordOpen } = useGuest();
   const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
   const [coverStatus, setCoverStatus] = useState('preview');
 
@@ -35,8 +35,10 @@ export function CoverPage() {
     : undefined;
 
   const handleOpenInvitation = () => {
+    if (isOpeningEnvelope) return;
     startMusic();
     setIsOpeningEnvelope(true);
+    recordOpen();
   };
 
   const handleEnvelopeComplete = useCallback(() => {
@@ -97,7 +99,7 @@ export function CoverPage() {
             {...textReveal(0.22)}
             className="kh-display"
             style={{
-              fontSize: 'clamp(1.75rem, 4.8vw, 1.85rem)',
+              fontSize: 'clamp(1.75rem, 3.8vw, 1.85rem)',
               color: 'var(--gold-light)',
               marginTop: '0.2rem',
             }}

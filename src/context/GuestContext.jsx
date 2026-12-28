@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useLocation } from 'react-router-dom';
 import { fetchPublicGuest } from '../services/apiClient';
 import { formatGuestUrlSlug } from '../utils/qrUtils';
+import { useInvitationActivity } from './useInvitationActivity';
 
 const GuestContext = createContext({
   guestCode: '',
@@ -10,6 +11,7 @@ const GuestContext = createContext({
   guest: null,
   isLoadingGuest: false,
   refreshGuest: async () => {},
+  recordOpen: () => {},
 });
 
 function extractGuestIdentifierFromLocation(pathname, search) {
@@ -88,8 +90,10 @@ export function GuestProvider({ children }) {
   const isLoadingGuest = !!guestParam && result?.identifier !== guestParam;
   const guest = result?.identifier === guestParam ? result.guest : null;
   const guestName = guest?.fullName || (isLoadingGuest ? cachedName : '');
-  const guestSlug = guest ? formatGuestUrlSlug(guest) : formatGuestUrlSlug(guestParam);
+  const linkSlug = formatGuestUrlSlug(guestParam);
+  const guestSlug = guest ? formatGuestUrlSlug(guest) : linkSlug;
   const guestCode = guest?.guestCode || guestParam;
+  const recordOpen = useInvitationActivity(linkSlug, guest?.guestCode ? guestSlug : '');
 
   const value = useMemo(
     () => ({
@@ -99,8 +103,9 @@ export function GuestProvider({ children }) {
       guest,
       isLoadingGuest,
       refreshGuest,
+      recordOpen,
     }),
-    [guestCode, guestSlug, guestName, guest, isLoadingGuest, refreshGuest]
+    [guestCode, guestSlug, guestName, guest, isLoadingGuest, refreshGuest, recordOpen]
   );
 
   return <GuestContext.Provider value={value}>{children}</GuestContext.Provider>;

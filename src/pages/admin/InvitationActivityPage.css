@@ -1,0 +1,162 @@
+.activity-heading,
+.activity-caption,
+.activity-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.activity-heading h1,
+.activity-heading h2 {
+  color: var(--gold-light);
+  font-size: clamp(1.12rem, 2.4vw, 1.55rem);
+  overflow-wrap: anywhere;
+}
+
+.activity-heading h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.15rem;
+}
+
+.activity-note,
+.activity-history p,
+.activity-history small,
+.activity-list small,
+.activity-muted {
+  display: block;
+  font-size: 0.82rem;
+  color: #cbd2ac;
+}
+
+.activity-note {
+  margin: 0.5rem 0 1.2rem;
+}
+
+.activity-page [role="alert"] {
+  color: #fecaca;
+  margin-bottom: 0.75rem;
+}
+
+.activity-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
+  margin-bottom: 1.15rem;
+}
+
+.activity-options .cms-kpi-card {
+  position: relative;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--gold-light);
+  text-align: left;
+  padding: clamp(0.8rem, 2vw, 1.25rem);
+}
+
+.activity-options [aria-pressed="true"] {
+  background: linear-gradient(115deg, #46541b, #2d370f);
+  border-color: #e2bf4d;
+  box-shadow: inset 0 -3px #d4af37;
+}
+
+.activity-label,
+.activity-device {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.activity-label { font-weight: 700; }
+.activity-device svg { color: #e6ca73; }
+.activity-check { position: absolute; right: 1rem; top: 1.1rem; color: #f9df87; }
+.activity-count { color: #fffdf9; }
+.activity-count strong {
+  font: 700 clamp(1.65rem, 3vw, 2.15rem)/1.25 var(--font-en-sans);
+}
+
+.activity-list {
+  padding: 0;
+  overflow: hidden;
+}
+
+.activity-filters {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr minmax(17rem, 32%);
+  gap: 0.75rem;
+}
+
+.activity-filters label { position: relative; }
+.activity-filters label svg {
+  color: #e6ca73;
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.activity-filters input { padding-left: 2.25rem; }
+.activity-filters > * { min-width: 0; }
+.activity-caption {
+  color: #cbd2ac;
+  padding: 0 1.15rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+.activity-caption span:first-child { color: #dff09e; }
+.activity-empty { padding: 2rem 1rem; text-align: center; }
+.activity-list .cms-table { min-width: 0; }
+.activity-list td:first-child { overflow-wrap: anywhere; }
+.activity-list td:last-child,
+.activity-list th:last-child { text-align: right; }
+.activity-list td .cms-btn { padding: 0.3rem 0.75rem; font-size: 0.8rem; }
+.activity-page time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.activity-history {
+  margin: auto;
+  padding: 0;
+  max-width: min(32rem, 92vw);
+}
+
+.activity-history::backdrop {
+  background: rgba(10, 14, 3, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.activity-history > div { padding: clamp(1rem, 3vw, 1.6rem); }
+.activity-history ul { margin: 0.7rem 0; }
+.activity-history li {
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  font-size: 0.84rem;
+  padding: 0.7rem 0;
+}
+
+.activity-history small { margin-top: 0.75rem; }
+
+@media (max-width: 740px), (min-width: 961px) and (max-width: 1100px) {
+  .activity-filters { grid-template-columns: minmax(0, 1fr); }
+  .activity-list thead { display: none; }
+  .activity-list table, .activity-list tbody { display: block; }
+  .activity-list tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.45rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+  }
+  .activity-list .cms-table td { padding: 0; border: 0; }
+  .activity-list td:nth-child(2) { justify-self: end; }
+  .activity-list td:nth-child(3), .activity-list td:nth-child(4) { grid-column: 1; font-size: 0.78rem; }
+  .activity-list td:last-child { grid-column: 2; grid-row: 2 / span 2; }
+  .activity-list .activity-unseen td:nth-child(n+3) { display: none; }
+}
+@media (max-width: 540px) {
+  .activity-heading .cms-btn { padding: 0.4rem 0.65rem; font-size: 0.76rem; }
+  .activity-label { font-size: 0.88rem; gap: 0.35rem; }
+  .activity-check { display: none; }
+  .activity-caption { gap: 0.25rem; }
+  .activity-history li { font-size: 0.77rem; }
+}

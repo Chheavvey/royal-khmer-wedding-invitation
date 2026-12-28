@@ -49,3 +49,14 @@ CREATE INDEX IF NOT EXISTS idx_guests_att_status ON guests(attendance_status);
 CREATE INDEX IF NOT EXISTS idx_rsvp_guest_id ON rsvp_responses(guest_id);
 CREATE INDEX IF NOT EXISTS idx_rsvp_submitted_at ON rsvp_responses(submitted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_checkins_at ON guest_checkins(checked_in_at DESC);
+
+CREATE TABLE IF NOT EXISTS invitation_events (
+  id SERIAL PRIMARY KEY,
+  event_key UUID NOT NULL UNIQUE,
+  guest_id INTEGER NOT NULL REFERENCES guests(id) ON DELETE CASCADE,
+  event_type VARCHAR(8) NOT NULL CHECK (event_type IN ('visit', 'open')),
+  device_type VARCHAR(10) NOT NULL CHECK (device_type IN ('phone', 'tablet', 'desktop', 'other')),
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_invitation_events_guest_type
+  ON invitation_events(guest_id, event_type, id DESC);

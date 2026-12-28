@@ -124,13 +124,14 @@ export function GuestShareQrModal({ guest, showQr, onClose, onMarkSent }) {
             )}
 
             <a
-              href={buildGuestInvitationPath(guest)}
+              href={`${buildGuestInvitationPath(guest)}?preview=1`}
+              title="មើលធៀបសាកល្បង (មិនរាប់ស្ថិតិ)"
               target="_blank"
               rel="noopener noreferrer"
               className="cms-btn cms-btn--outline"
             >
               <ExternalLink size={15} />
-              <span>បើកមើលធៀបភ្ញៀវនេះ</span>
+              <span>មើលធៀបសាកល្បង</span>
             </a>
           </div>
         </div>
