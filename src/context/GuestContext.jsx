@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { fetchPublicGuest } from '../services/apiClient';
+import { formatGuestName } from '../utils/guestName';
 import { formatGuestUrlSlug } from '../utils/qrUtils';
 import { useInvitationActivity } from './useInvitationActivity';
 
@@ -89,7 +90,7 @@ export function GuestProvider({ children }) {
 
   const isLoadingGuest = !!guestParam && result?.identifier !== guestParam;
   const guest = result?.identifier === guestParam ? result.guest : null;
-  const guestName = guest?.fullName || (isLoadingGuest ? cachedName : '');
+  const guestName = formatGuestName(guest?.fullName || (isLoadingGuest ? cachedName : ''));
   const linkSlug = formatGuestUrlSlug(guestParam);
   const guestSlug = guest ? formatGuestUrlSlug(guest) : linkSlug;
   const guestCode = guest?.guestCode || guestParam;

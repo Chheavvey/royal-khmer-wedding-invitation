@@ -149,7 +149,11 @@ export function WelcomeSection() {
           </div>
 
           {/* Ceremony Title */}
-          <h1 className="kh-display welcome-invite-heading">{meta.titleKm}</h1>
+          <h1 className="kh-display welcome-invite-heading"
+          style={{
+            fontSize: 'clamp(1.45rem, 3.8vw, 1.85rem)',
+          }}
+          >{meta.titleKm}</h1>
 
           {/* Two-Column Parents Row */}
           <div className="welcome-parents-grid">
