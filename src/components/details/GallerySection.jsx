@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Pause, Play, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { useInViewReveal } from '../../hooks/useInViewReveal';
 import { KhmerDivider } from '../common/KhmerOrnaments';
 import { LuxuryImage } from '../common/LuxuryImage';
 import { SectionReveal } from '../common/SectionReveal';
 import './GallerySection.css';
+
+const CAROUSEL_INTERVAL_MS = 3_000;
+const LIGHTBOX_INTERVAL_MS = 6_000;
 
 // Asymmetric Polaroid scrapbook presets (rotation angles & subtle ornaments)
 const POLAROID_LAYOUT_PRESETS = [
@@ -178,6 +181,7 @@ export function GallerySection() {
   const { gallery, carouselGallery = [] } = weddingConfig.images;
   const [allLightboxPhotos, setAllLightboxPhotos] = useState([]);
   const [activeIndex, setActiveIndex] = useState(null);
+  const [isLightboxPaused, setIsLightboxPaused] = useState(false);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
@@ -194,6 +198,7 @@ export function GallerySection() {
   const openLightbox = (index, photos, extras = []) => {
     const sources = new Set(photos.map((photo) => photo.src));
     setAllLightboxPhotos([...photos, ...extras.filter((photo) => !sources.has(photo.src))]);
+    setIsLightboxPaused(Boolean(prefersReducedMotion));
     setActiveIndex(index);
   };
 
@@ -204,12 +209,12 @@ export function GallerySection() {
   }, []);
 
   const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === null ? 0 : (prev + 1) % allLightboxPhotos.length));
+    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % allLightboxPhotos.length));
   }, [allLightboxPhotos.length]);
 
   const goPrev = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? 0 : (prev - 1 + allLightboxPhotos.length) % allLightboxPhotos.length
+      prev === null ? null : (prev - 1 + allLightboxPhotos.length) % allLightboxPhotos.length
     );
   }, [allLightboxPhotos.length]);
 
@@ -225,16 +230,21 @@ export function GallerySection() {
     setCarouselIndex((prev) => (prev - 1 + carouselGallery.length) % carouselGallery.length);
   }, [carouselGallery.length]);
 
+  // Restart the delay after manual navigation and stop when the lightbox closes.
+  useEffect(() => {
+    if (activeIndex === null || isLightboxPaused || allLightboxPhotos.length <= 1) return;
+    const timer = setTimeout(goNext, LIGHTBOX_INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [activeIndex, isLightboxPaused, allLightboxPhotos.length, goNext]);
+
   // Don't cycle through photos and download new slides while the carousel is off screen.
   useEffect(() => {
     if (!carouselVisible || carouselGallery.length <= 1 || isCarouselPaused || isOpen || prefersReducedMotion) {
       return undefined;
     }
-    const timer = setInterval(() => {
-      setCarouselIndex((prev) => (prev + 1) % carouselGallery.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [carouselVisible, carouselGallery.length, carouselIndex, isCarouselPaused, isOpen, prefersReducedMotion]);
+    const timer = setTimeout(carouselNext, CAROUSEL_INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [carouselVisible, carouselGallery.length, carouselIndex, isCarouselPaused, isOpen, prefersReducedMotion, carouselNext]);
 
   const handleCarouselTouchStart = (e) => {
     carouselTouchX.current = e.touches[0]?.clientX ?? null;
@@ -532,7 +542,7 @@ export function GallerySection() {
         )}
       </div>
 
-      {/* Full-Screen Interactive Lightbox (Preserved Intact) */}
+      {/* Full-Screen Interactive Lightbox */}
       <AnimatePresence>
         {isOpen && activePhoto && (
           <motion.div
@@ -588,23 +598,20 @@ export function GallerySection() {
                 {activeIndex + 1} / {allLightboxPhotos.length}
               </span>
 
-              <button
-                type="button"
-                onClick={closeLightbox}
-                aria-label="Close gallery lightbox"
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: 'rgba(54, 70, 17, 0.9)',
-                  border: '1px solid rgba(212, 175, 55, 0.6)',
-                  color: '#F5E6B8',
-                  display: 'grid',
-                  placeItems: 'center',
-                }}
-              >
-                <X size={20} />
-              </button>
+              <div className="gallery-lightbox-actions">
+                {allLightboxPhotos.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setIsLightboxPaused((paused) => !paused)}
+                    aria-label={isLightboxPaused ? 'Play slideshow' : 'Pause slideshow'}
+                  >
+                    {isLightboxPaused ? <Play size={18} /> : <Pause size={18} />}
+                  </button>
+                )}
+                <button type="button" onClick={closeLightbox} aria-label="Close gallery lightbox">
+                  <X size={20} />
+                </button>
+              </div>
             </div>
 
             {/* Image Stage */}

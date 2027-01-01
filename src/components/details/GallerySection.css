@@ -447,6 +447,22 @@
   }
 }
 
+.gallery-lightbox-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.gallery-lightbox-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(54, 70, 17, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: #F5E6B8;
+}
+
 .gallery-lightbox-image[hidden] {
   display: none;
 }
